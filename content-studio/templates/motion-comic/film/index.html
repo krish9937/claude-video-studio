@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="ui/fonts_film.css" />
+<style>
+@font-face {
+  font-family: 'Bangers';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/Bangers.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Comic Neue';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/fonts/ComicNeue.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="motion-kit.js"></script>
+<script src="ui/ui_bundle.js"></script>
+<script src="caps.js"></script>
+<script src="geo.js"></script>
+<script src="vot.js"></script>
+<style>
+  :root { --org: #ff6200; --yel: #ffd23f; --sky: #3fa9f5; --ink: #111111; --cream: #fff6e5; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); font-family: "Comic Neue", "Inter", sans-serif; }
+  #paper { position: absolute; inset: 0; background-color: var(--cream);
+    background-image: radial-gradient(rgba(255,98,0,.10) 1.6px, transparent 1.9px); background-size: 14px 14px; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 940px; overflow: hidden; perspective: 2200px; }
+  .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 940px; overflow: hidden; }
+  .panel { position: absolute; left: 28px; top: 24px; width: 1864px; height: 892px; border: 7px solid var(--ink); overflow: hidden; background: #111; }
+  .cam { position: absolute; left: 0; top: 0; width: 1850px; height: 878px; transform-origin: 50% 50%; }
+  .vid, .frz { position: absolute; left: -7px; top: -85px; width: 1864px; height: 1048.5px; max-width: none; display: block; }
+  .ht { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+    background-image: radial-gradient(rgba(17,17,17,.55) 1.3px, transparent 1.7px); background-size: 9px 9px; }
+  .rig { position: absolute; }
+  /* comic lettering */
+  .stamp { position: absolute; font-family: "Bangers", sans-serif; font-size: 118px; letter-spacing: 3px; color: var(--org);
+    -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--yel), 9px 9px 0 var(--ink);
+    white-space: nowrap; transform-origin: 50% 50%; pointer-events: none; z-index: 30; }
+  .stamp.sm { font-size: 78px; -webkit-text-stroke: 4px var(--ink); text-shadow: 4px 4px 0 var(--yel), 6px 6px 0 var(--ink); }
+  .cbox { position: absolute; background: var(--yel); border: 5px solid var(--ink); padding: 10px 22px 12px; font: 700 40px "Comic Neue", sans-serif;
+    color: var(--ink); box-shadow: 7px 7px 0 var(--ink); white-space: nowrap; z-index: 25; transform-origin: 0 0; }
+  .bubble { position: absolute; background: #fff; border: 4px solid var(--ink); border-radius: 30px; padding: 14px 26px; font: 600 34px "Poppins", "Inter", sans-serif;
+    color: var(--ink); box-shadow: 6px 6px 0 var(--ink); white-space: nowrap; z-index: 20; transform-origin: 0% 100%; }
+  .bubble::after { content: ""; position: absolute; left: 34px; bottom: -22px; width: 30px; height: 30px; background: #fff; border-right: 4px solid var(--ink); border-bottom: 4px solid var(--ink); transform: skewX(30deg) rotate(45deg) scale(.7); }
+  .bubble small { display: block; font: 600 20px "Poppins", sans-serif; color: #777; margin-bottom: 2px; }
+  .pin { position: absolute; width: 84px; height: 110px; transform-origin: 50% 100%; z-index: 22; }
+  /* comic phone */
+  .cphone { position: absolute; width: 410px; height: 856px; border-radius: 58px; background: #111; padding: 14px; z-index: 10; }
+  .cphone .hts { position: absolute; left: 22px; top: 26px; width: 410px; height: 856px; border-radius: 58px; z-index: -1;
+    background-image: radial-gradient(var(--ink) 2.2px, transparent 2.6px); background-size: 11px 11px; }
+  .cphone .scr { position: relative; width: 382px; height: 828px; border-radius: 44px; overflow: hidden; background: #fff; }
+  .cphone .isl { position: absolute; left: 136px; top: 12px; width: 110px; height: 32px; border-radius: 16px; background: #000; z-index: 50; }
+  .cphone .gl { position: absolute; inset: 0; border-radius: 44px; pointer-events: none; z-index: 60; opacity: 0;
+    background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.35) 47%, rgba(255,255,255,0) 58%); }
+  .pgO { position: absolute; left: 0; top: 0; width: 430px; height: 932px; transform-origin: 0 0; transform: scale(0.8884); }
+  .pgH { position: absolute; left: 0; top: 0; width: 430px; height: 932px; overflow: hidden; }
+  .burst { position: absolute; left: -400px; top: -700px; width: 2720px; height: 2720px; transform-origin: 50% 50%;
+    background: repeating-conic-gradient(from 0deg, var(--yel) 0deg 9deg, #ffe58a 9deg 18deg); }
+  .burstdots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,98,0,.35) 2px, transparent 2.5px); background-size: 16px 16px; }
+  .label { position: absolute; font: 700 34px "Comic Neue", sans-serif; color: var(--ink); background: #fff; border: 4px solid var(--ink); border-radius: 14px;
+    padding: 8px 18px; box-shadow: 5px 5px 0 var(--ink); white-space: nowrap; z-index: 26; transform-origin: 0 50%; }
+  .label::before { content: ""; position: absolute; left: -46px; top: 50%; width: 44px; height: 4px; background: var(--ink); }
+  .card { position: absolute; background: #fff; border: 6px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); border-radius: 22px; overflow: hidden; }
+  .hflash { position: absolute; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; pointer-events: none; z-index: 40; opacity: 0;
+    background-image: radial-gradient(var(--yel) 7px, transparent 7.5px); background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(circle, #000 0%, #000 45%, transparent 70%); mask-image: radial-gradient(circle, #000 0%, #000 45%, transparent 70%); }
+  .conf { position: absolute; width: 16px; height: 26px; z-index: 35; }
+  /* captions band */
+  #capband { position: absolute; left: 0; top: 940px; width: 1920px; height: 140px; background: var(--cream); border-top: 3px solid var(--ink); z-index: 100; }
+  #cap { position: absolute; left: 960px; top: 22px; transform-origin: 50% 50%; white-space: nowrap; display: none; }
+  #cap .box { display: inline-block; font: 700 54px "Comic Neue", sans-serif; color: var(--ink); padding: 10px 30px 14px; border: 5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink); background: var(--yel); }
+  #cap.chr .box { background: #fff; border-radius: 34px; }
+  #cap .tag { display: none; position: absolute; left: -16px; top: -20px; font: 400 26px "Bangers", sans-serif; letter-spacing: 2px; color: #fff; background: var(--ink);
+    padding: 2px 12px; transform: rotate(-4deg); }
+  #cap.chr .tag { display: block; }
+  /* scene-specific */
+  .slice { position: absolute; left: 28px; top: 24px; width: 1864px; height: 892px; overflow: hidden; }
+  .slice .in { position: absolute; left: 7px; top: 7px; width: 1850px; height: 878px; overflow: hidden; }
+  #locPin { position: absolute; left: 0; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; }
+  #locPin .lp { min-width: 300px; font: 700 38px "Comic Neue", sans-serif; background: #fff; border: 5px solid var(--ink); border-radius: 16px; padding: 6px 20px; box-shadow: 6px 6px 0 var(--ink); white-space: nowrap; position: relative; }
+  #mapCard { position: absolute; left: 70px; top: 60px; width: 470px; z-index: 25; transform-origin: 0 0; }
+  #mapCard .mimg { position: relative; width: 470px; height: 273px; border: 5px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--cream); box-shadow: 8px 8px 0 var(--ink); }
+  #mapCard .mimg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #mapCard .ml { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font: 700 30px "Poppins", sans-serif; background: #fff; border: 4px solid var(--ink); border-radius: 12px; padding: 4px 16px; white-space: nowrap; z-index: 3; }
+  #clock { position: absolute; left: 300px; top: 330px; z-index: 30; text-align: center; }
+  #clock .face { font: 400 92px "Bangers", sans-serif; letter-spacing: 3px; color: #fff; background: var(--ink); border: 6px solid var(--ink); border-radius: 20px; padding: 6px 26px; box-shadow: 8px 8px 0 var(--org); white-space: nowrap; position: relative; display: inline-block; min-width: 330px; }
+  #clock .cap2 { font: 700 30px "Comic Neue", sans-serif; margin-top: 12px; }
+  #themeChip { position: absolute; left: 1250px; top: 120px; font: 400 64px "Bangers", sans-serif; letter-spacing: 2px; background: var(--ink); color: #fff; border-radius: 16px; padding: 6px 26px; z-index: 30; white-space: nowrap; box-shadow: 8px 8px 0 var(--org); }
+  #themeChip b { color: var(--yel); font-weight: 400; }
+  #addr { position: absolute; left: 1230px; top: 430px; z-index: 30; display: flex; align-items: center; gap: 14px; background: #fff; border: 5px solid var(--ink); border-radius: 44px; padding: 14px 30px; box-shadow: 8px 8px 0 var(--ink); font: 600 40px "Poppins", sans-serif; white-space: nowrap; }
+  #addr .tick { width: 50px; height: 50px; border-radius: 50%; background: #16a34a; border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+  .bcard { position: absolute; width: 300px; height: 76px; border: 4px solid var(--ink); border-radius: 18px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 18px; font: 600 28px "Poppins", sans-serif; box-shadow: 6px 6px 0 var(--ink); z-index: 35; }
+  .bcard i { width: 46px; height: 46px; border-radius: 12px; background: var(--org); display: flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font: 700 26px "Poppins"; }
+  #ctaPhone { position: absolute; left: 1370px; top: 120px; width: 330px; height: 690px; border-radius: 48px; background: #111; padding: 12px; z-index: 30; }
+  #ctaPhone .scr { position: relative; width: 306px; height: 666px; border-radius: 36px; overflow: hidden; background: var(--cream); }
+  #ctaShadow { position: absolute; left: 1360px; top: 800px; width: 360px; height: 46px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); z-index: 29; }
+  #ctaLogo { position: absolute; left: 33px; top: 200px; width: 240px; }
+  #ctaUrl { position: absolute; left: 20px; right: 20px; top: 330px; text-align: center; font: 600 30px "Poppins", sans-serif; color: var(--ink); background: #fff; border: 4px solid var(--ink); border-radius: 30px; padding: 12px 0; height: 66px; }
+  #ctaBtn { position: absolute; left: 16px; right: 16px; top: 430px; text-align: center; white-space: nowrap; font: 700 27px "Poppins", sans-serif; color: #fff; background: var(--org); border: 4px solid var(--ink); border-radius: 34px; padding: 16px 0; box-shadow: 0 6px 0 var(--ink); transform-origin: 50% 50%; }
+  #ctaRing { position: absolute; left: 153px; top: 470px; width: 60px; height: 60px; margin: -30px; border-radius: 50%; border: 6px solid var(--org); opacity: 0; }
+  #tumble { position: absolute; left: 0; top: 0; width: 170px; height: 170px; z-index: 18; }
+  #momoFly { position: absolute; left: 0; top: 0; width: 200px; height: 170px; z-index: 45; transform-origin: 50% 50%; }
+  #feet { position: absolute; left: 1430px; top: 560px; width: 380px; height: 250px; border: 6px solid var(--ink); background: #111; overflow: hidden; box-shadow: 9px 9px 0 var(--ink); z-index: 24; transform-origin: 50% 100%; }
+  #feet video { position: absolute; max-width: none; }
+  #insCard { position: absolute; left: 430px; top: 56px; width: 1010px; z-index: 20; }
+  #insCard .hd { font: 400 54px "Bangers", sans-serif; letter-spacing: 2px; background: var(--org); color: #fff; border: 6px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 6px 26px; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+  #insCard .bd { position: relative; background: #fff; border: 6px solid var(--ink); border-radius: 0 0 22px 22px; box-shadow: 12px 12px 0 var(--ink); overflow: hidden; height: 728px; }
+  #rowsO { position: absolute; left: 12px; top: 14px; width: 680px; transform-origin: 0 0; }
+  #menuRing { position: absolute; border: 7px solid var(--org); border-radius: 22px; opacity: 0; z-index: 5; box-shadow: 0 0 0 4px #fff; }
+  #pickO { position: absolute; left: 0; top: 0; width: 768px; transform-origin: 0 0; }
+  #pickCard { position: absolute; left: 110px; top: 210px; width: 500px; height: 420px; z-index: 25; }
+  #qrO { position: absolute; left: 16px; top: 160px; width: 350px; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="72.6" data-width="1920" data-height="1080" data-fps="60">
+  <div id="paper"></div>
+  <div id="stage">
+
+    <!-- J: CTA (drive-off) -->
+    <div id="sJ" class="scene">
+      <div class="panel"><div class="cam" id="camJ">
+        <img class="frz" src="assets/frz/C5.jpg" alt="" />
+        <video id="vC5" class="vid clip" src="assets/clips/C5.mp4" data-start="65.15" data-duration="5.0" data-track-index="11" muted playsinline></video>
+      </div></div>
+      <div id="ctaShadow"></div>
+      <div id="ctaPhone"><div class="scr">
+        <img id="ctaLogo" src="assets/img/logo.svg" alt="" />
+        <div id="ctaUrl"></div>
+        <div id="ctaBtn">Claim your name →</div>
+        <div id="ctaRing"></div>
+      </div></div>
+    </div>
+
+    <!-- K: showcase -->
+    <div id="sK" class="scene">
+      <div class="burst" id="burstK" style="background:repeating-conic-gradient(from 0deg, #8fd0ff 0deg 9deg, #bfe6ff 9deg 18deg)"></div><div class="burstdots"></div>
+      <div class="rig" id="rigK" style="left:755px;top:42px">
+        <div class="cphone" id="phK"><div class="hts"></div><div class="scr" id="scrK"><div class="isl"></div><div class="gl" id="glK"></div></div></div>
+      </div>
+      <div id="themeChip">THEME <b id="thN">1</b> / 41</div>
+      <div id="pickCard" class="card"><div id="pickO"></div></div>
+      <div id="addr"><span id="addrT">lnkutm.me/rajumomos</span><span class="tick" id="addrTick"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="stamp sm" id="stQR" style="left:1240px;top:600px">YOUR QR!</div>
+    </div>
+
+    <!-- I: proof -->
+    <div id="sI" class="scene">
+      <div class="panel"><div class="cam" id="camI">
+        <img class="frz" src="assets/frz/C9.jpg" alt="" />
+        <video id="vC9" class="vid clip" src="assets/clips/C9.mp4" data-start="54.85" data-duration="5.0" data-track-index="10" muted playsinline></video>
+        <div class="ht" id="htI" style="opacity:.35"></div>
+      </div></div>
+      <div id="insCard"><div class="hd">TAPS TONIGHT</div><div class="bd"><div id="rowsO"></div><div id="menuRing"></div></div></div>
+      <div class="stamp" id="stPow" style="left:1470px;top:200px">POW!</div>
+      <div class="cbox" id="cbMenu" style="left:1480px;top:400px;font-size:36px">Menu: 486 taps</div>
+    </div>
+
+    <!-- H: payoff -->
+    <div id="sH" class="scene">
+      <div class="panel"><div class="cam" id="camH">
+        <img class="frz" src="assets/frz/C4.jpg" alt="" />
+        <video id="vC4" class="vid clip" src="assets/clips/C4.mp4" data-start="50.3" data-duration="2.4" data-track-index="8" muted playsinline></video>
+      </div></div>
+      <div id="feet"><img id="feetFrz" src="assets/frz/C4.jpg" alt="" style="position:absolute;max-width:none" /><video id="vC4f" class="clip" src="assets/clips/C4.mp4" data-start="51.0" data-duration="1.7" data-track-index="9" muted playsinline></video></div>
+      <div class="stamp" id="stFirst" style="left:180px;top:90px">WOO-HOO!</div>
+      <div id="momoFly"><svg viewBox="0 0 200 170" width="200" height="170"><path d="M20 120 C 10 70 60 30 100 20 C 140 30 190 70 180 120 C 160 150 40 150 20 120Z" fill="#fbe7c2" stroke="#111" stroke-width="8"/><path d="M100 22 L 100 60 M70 36 C 80 50 86 60 92 70 M130 36 C 120 50 114 60 108 70 M50 60 C 66 70 76 78 86 84 M150 60 C 134 70 124 78 114 84" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M40 125 C 80 140 120 140 160 125" stroke="#e8c98f" stroke-width="8" fill="none"/></svg></div>
+    </div>
+
+    <!-- G: edit -->
+    <div id="sG" class="scene">
+      <div class="panel"><div class="cam" id="camG">
+        <img class="frz" src="assets/frz/C8.jpg" alt="" />
+        <video id="vC8" class="vid clip" src="assets/clips/C8.mp4" data-start="44.67" data-duration="3.4" data-track-index="7" muted playsinline></video>
+        <div class="ht" id="htG"></div>
+      </div></div>
+      <div id="mapCard"><div class="mimg"><img id="mapA" src="assets/img/map_night.svg" alt="" /><img id="mapB" src="assets/img/map_office.svg" alt="" style="clip-path:circle(0% at 50% 60%)" /><div class="ml" id="mapL">Night Market · Gate 2</div></div></div>
+      <div class="stamp" id="stSame" style="left:1080px;top:600px">SAME QR!</div>
+    </div>
+
+    <!-- F2: the real Link in Bio page -->
+    <div id="sPage" class="scene">
+      <div class="burst" id="burstF"></div><div class="burstdots"></div>
+      <div class="rig" id="rigF" style="left:755px;top:42px">
+        <div class="cphone" id="phF"><div class="hts"></div><div class="scr" id="scrF"><div class="isl"></div><div class="gl" id="glF"></div></div></div>
+      </div>
+      <div id="clock"><div class="face" id="clockT">5:59 PM</div><div class="cap2">Tonight's special</div></div>
+      <div class="label" id="lb1" style="left:1240px;top:300px">📍 Today's spot</div>
+      <div class="label" id="lb2" style="left:1240px;top:520px">🥟 Full menu</div>
+      <div class="label" id="lb3" style="left:1240px;top:700px">💬 Order on WhatsApp</div>
+      <div class="stamp sm" id="stPop1" style="left:1500px;top:230px">POP!</div>
+      <div class="stamp sm" id="stPop2" style="left:1540px;top:450px">POP!</div>
+      <div class="stamp sm" id="stPop3" style="left:1600px;top:630px">POP!</div>
+      <div class="hflash" id="hfF" style="left:470px;top:380px"></div>
+    </div>
+
+    <!-- F: scan -->
+    <div id="sF" class="scene">
+      <div class="panel"><div class="cam" id="camF">
+        <img class="frz" src="assets/frz/C7.jpg" alt="" />
+        <video id="vC7" class="vid clip" src="assets/clips/C7.mp4" data-start="34.75" data-duration="2.2" data-track-index="6" muted playsinline></video>
+      </div></div>
+    </div>
+
+    <!-- E: turn -->
+    <div id="sE" class="scene">
+      <div class="panel"><div class="cam" id="camE">
+        <img class="frz" src="assets/frz/C3.jpg" alt="" />
+        <video id="vC3" class="vid clip" src="assets/clips/C3.mp4" data-start="29.85" data-duration="2.25" data-track-index="5" muted playsinline></video>
+      </div></div>
+      <div class="stamp" id="stSlap" style="left:1300px;top:120px">SLAP!</div>
+      <div class="stamp sm" id="stDone" style="left:1420px;top:640px">DONE ✓</div>
+      <div class="hflash" id="hfE" style="left:1330px;top:330px"></div>
+    </div>
+
+    <!-- D: pain -->
+    <div id="sD" class="scene">
+      <div class="panel"><div class="cam" id="camD">
+        <img class="frz" src="assets/frz/C6.jpg" alt="" />
+        <video id="vC6" class="vid clip" src="assets/clips/C6.mp4" data-start="20.75" data-duration="5.0" data-track-index="4" muted playsinline></video>
+        <div class="bubble" id="dm1" style="left:900px;top:160px"><small>+91 98•• ••• 210</small>Where are you?? 😩</div>
+        <div class="bubble" id="dm2" style="left:1040px;top:330px"><small>Ananya</small>Menu?</div>
+        <div class="bubble" id="dm3" style="left:860px;top:500px"><small>Rohit (office)</small>Can I order for 6?</div>
+        <div class="bubble" id="dm4" style="left:1080px;top:650px"><small>+91 99•• ••• 044</small>bhaiya location pls 🙏</div>
+      </div></div>
+      <div class="stamp" id="stBz1" style="left:150px;top:560px">BZZT!</div>
+      <div class="stamp" id="stBz2" style="left:600px;top:70px">BZZT!</div>
+    </div>
+
+    <!-- C: gag -->
+    <div id="sC" class="scene">
+      <div class="panel"><div class="cam" id="camC">
+        <img class="frz" id="frzC" src="assets/frz/C2.jpg" alt="" />
+        <video id="vC2" class="vid clip" src="assets/clips/C2.mp4" data-start="13.05" data-duration="3.25" data-track-index="3" muted playsinline></video>
+        <div class="ht" id="htC"></div>
+        <svg id="tumble" viewBox="0 0 170 170"><g fill="none" stroke-linecap="round"><ellipse cx="85" cy="85" rx="46" ry="22" transform="rotate(0 85 85)" stroke="#111" stroke-width="4"/><ellipse cx="85" cy="85" rx="53" ry="33" transform="rotate(20 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="60" ry="44" transform="rotate(40 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="67" ry="25" transform="rotate(60 85 85)" stroke="#111" stroke-width="4"/><ellipse cx="85" cy="85" rx="48" ry="36" transform="rotate(80 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="55" ry="47" transform="rotate(100 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="62" ry="28" transform="rotate(120 85 85)" stroke="#111" stroke-width="4"/><ellipse cx="85" cy="85" rx="69" ry="39" transform="rotate(140 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="50" ry="50" transform="rotate(160 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="57" ry="31" transform="rotate(180 85 85)" stroke="#111" stroke-width="4"/><ellipse cx="85" cy="85" rx="64" ry="42" transform="rotate(200 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="71" ry="23" transform="rotate(220 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="52" ry="34" transform="rotate(240 85 85)" stroke="#111" stroke-width="4"/><ellipse cx="85" cy="85" rx="59" ry="45" transform="rotate(260 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="66" ry="26" transform="rotate(280 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="47" ry="37" transform="rotate(300 85 85)" stroke="#111" stroke-width="4"/><ellipse cx="85" cy="85" rx="54" ry="48" transform="rotate(320 85 85)" stroke="#8a5a2b" stroke-width="3"/><ellipse cx="85" cy="85" rx="61" ry="29" transform="rotate(340 85 85)" stroke="#8a5a2b" stroke-width="3"/><path d="M60 70 L 52 58 M110 64 L 122 52 M120 104 L 134 112 M56 108 L 42 118 M85 40 L 85 26" stroke="#5a3a1a" stroke-width="4"/></g></svg>
+      </div></div>
+      <div class="stamp sm" id="stHuh" style="left:930px;top:110px">?!</div>
+      <div class="cbox" id="cbGag" style="left:70px;top:60px">Bunty. Wrong spot. Again.</div>
+    </div>
+
+    <!-- B: spots (three panels) -->
+    <div id="sB" class="scene">
+      <div id="pB1" class="slice"><div class="in" id="inB1"><img class="frz" src="assets/frz/C2a.jpg" alt="" /><video id="vC2a" class="vid clip" src="assets/clips/C2a.mp4" data-start="7.3" data-duration="2.4" data-track-index="1" muted playsinline></video></div></div>
+      <div id="pB2" class="slice"><div class="in" id="inB2"><img class="frz" src="assets/frz/C2b.jpg" alt="" /><video id="vC2b" class="vid clip" src="assets/clips/C2b.mp4" data-start="11.15" data-duration="2.4" data-track-index="2" muted playsinline></video></div></div>
+      <div id="pB3" class="slice"><div class="in" id="inB3"><img class="frz" src="assets/frz/C2c.jpg" alt="" /><video id="vC2c" class="vid clip" src="assets/clips/C2c.mp4" data-start="12.1" data-duration="1.45" data-track-index="12" muted playsinline></video></div></div>
+      <svg id="gutB" width="1920" height="940" style="position:absolute;left:0;top:0;z-index:15;pointer-events:none"><path id="gutPath" d="" fill="none" stroke="#111" stroke-width="7"/></svg>
+      <div id="locPin"><svg width="60" height="80" viewBox="0 0 84 110"><path d="M42 106 C 30 80 4 60 4 38 A 38 38 0 1 1 80 38 C 80 60 54 80 42 106Z" fill="#ff6200" stroke="#111" stroke-width="7"/><circle cx="42" cy="38" r="14" fill="#fff" stroke="#111" stroke-width="6"/></svg><div class="lp" id="locL">College gate</div></div>
+    </div>
+
+    <!-- A: hook -->
+    <div id="sA" class="scene">
+      <div class="panel" id="panelA"><div class="cam" id="camA">
+        <img class="frz" src="assets/frz/C1.jpg" alt="" />
+        <video id="vC1" class="vid clip" src="assets/clips/C1.mp4" data-start="0" data-duration="5.0" data-track-index="0" muted playsinline></video>
+      </div></div>
+      <div id="pinsA"></div>
+    </div>
+  </div>
+
+  <div id="capband"><div id="cap"><span class="tag" id="capTag">RAJU</span><span class="box" id="capBox"></span></div></div>
+  <div id="driver" class="clip" data-start="0" data-duration="72.6" data-track-index="13" style="position:absolute;width:1px;height:1px;opacity:0"></div>
+</div>
+<script src="film.js"></script>
+<script>
+  MK.ready(() => {
+    const tl = window.buildFilm();
+    MK.finish(tl);
+    window.__timelines["main"] = tl;
+  });
+</script>
+</body>
+</html>

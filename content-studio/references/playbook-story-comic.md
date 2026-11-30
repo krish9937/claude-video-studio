@@ -5,6 +5,9 @@ This is the benchmark for any animated, character-led product promo (SaaS or loc
 illustrated look made with Higgsfield. Build notes (Kling, QR tracking, voice swaps, RAM) are in `production-lessons.md`
 2026-11-28 → 11-30; this file is the **recipe for why it worked**. The full one-shot brief that produced it lives on the user's
 Desktop (`linkutm-PROMPT-momo-truck-comic-GPU.md`). Copy its structure for the next one.
+**Companion file:** `playbook-story-motion-comic.md` = HOW to build it: the 15-step pipeline, every error from this build with
+its prevention (Kling ref-sheet splices, QR tracking ROIs, GSAP render order, 3D black frames, voice swaps, masked words,
+RAM limits) and the QA gates. Reusable scripts: `templates/motion-comic/`.
 
 Film facts: 16:9, 3840×2160, 60 fps, 72.6 s, −12.4 LUFS / −1.5 dBTP, ~284 Higgsfield credits (13 Kling 4.0 clips + 22 Nano
 Banana Pro images), 3 ElevenLabs voices, everything app-related code-built.

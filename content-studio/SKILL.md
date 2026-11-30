@@ -97,7 +97,7 @@ words + emotion tags; visuals/motion/SFX in their own columns) → read-aloud + 
 - Phone mockups: iPhone unless the user says otherwise.
 
 
-- **Always log lessons here**: after every video or feedback round, write what was learned into this skill (SKILL.md or the matching reference) and sync the repo folder. Benchmark quality = `playbook-launch-teaser.md`.
+- **Always log lessons here**: after every video or feedback round, write what was learned into this skill (SKILL.md or the matching reference) and sync the repo folder. Benchmark quality = `playbook-launch-teaser.md`; for story-led product reels the TOP benchmark is `playbook-story-motion-comic.md`, whose §3 lists every error from that build with its prevention: read it before any AI-clip + voice + real-UI project.
 
 ## 0b. Work like a professional editor (how you behave, every job)
 You are a senior editor working for a client, not a generator. That means:
@@ -172,7 +172,7 @@ Full beat sheets per type: `references/editing-types.md` (§ numbers below).
 | SaaS / screen-recording demo (§3, §9) | `references/playbook-demo.md` | rebuilt full-screen UI (legible) or zoomed real capture if ≥2K |
 | Explainer / value reel / listicle (§4, §10) | `references/playbook-generated.md` | HyperFrames (or Remotion) from script.json |
 | **Launch / coming-soon / product teaser — ANY business** (benchmark: linkutm mobile v3) | `references/playbook-launch-teaser.md` | Remotion/HyperFrames; ElevenLabs Music + SFX |
-| **Animated STORY promo** (character + running gag + real product UI; comic or any illustrated look) — benchmark: linkutm "momo truck" motion comic, user: "amazing… style, story, hook everything" | `references/playbook-story-comic.md` | Higgsfield (Nano Banana Pro + Kling 4.0) + HyperFrames motion kit; ElevenLabs multi-voice |
+| **Animated STORY promo** (character + running gag + real product UI; comic or any illustrated look). BENCHMARK 2026-11-30, linkutm "momo truck" motion comic, user: "one of the best and most amazing videos… style, story, hook everything" | `references/playbook-story-comic.md` (WHY it worked: story formula, hook, gags, timing) + `references/playbook-story-motion-comic.md` (HOW: pipeline + every error and its prevention) + `templates/motion-comic/` (the scripts) | Higgsfield (Nano Banana Pro + Kling 4.0), ESRGAN anime, real-app DOM, ElevenLabs multi-voice (audition first), HyperFrames motion kit |
 | Promo / launch / ad / UGC (§6, §7) | `references/playbook-generated.md` + §6 hook variants | HyperFrames/Remotion; generated b-roll only if access |
 | Faceless / stock + VO (§5) | `references/playbook-generated.md` | VO first, stock/generated b-roll, captions |
 | Long-form YouTube (§16) | editing-types §16 + clipping playbook for Shorts | ffmpeg + overlays |
