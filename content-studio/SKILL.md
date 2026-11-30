@@ -172,6 +172,7 @@ Full beat sheets per type: `references/editing-types.md` (§ numbers below).
 | SaaS / screen-recording demo (§3, §9) | `references/playbook-demo.md` | rebuilt full-screen UI (legible) or zoomed real capture if ≥2K |
 | Explainer / value reel / listicle (§4, §10) | `references/playbook-generated.md` | HyperFrames (or Remotion) from script.json |
 | **Launch / coming-soon / product teaser — ANY business** (benchmark: linkutm mobile v3) | `references/playbook-launch-teaser.md` | Remotion/HyperFrames; ElevenLabs Music + SFX |
+| **Animated STORY promo** (character + running gag + real product UI; comic or any illustrated look) — benchmark: linkutm "momo truck" motion comic, user: "amazing… style, story, hook everything" | `references/playbook-story-comic.md` | Higgsfield (Nano Banana Pro + Kling 4.0) + HyperFrames motion kit; ElevenLabs multi-voice |
 | Promo / launch / ad / UGC (§6, §7) | `references/playbook-generated.md` + §6 hook variants | HyperFrames/Remotion; generated b-roll only if access |
 | Faceless / stock + VO (§5) | `references/playbook-generated.md` | VO first, stock/generated b-roll, captions |
 | Long-form YouTube (§16) | editing-types §16 + clipping playbook for Shorts | ffmpeg + overlays |

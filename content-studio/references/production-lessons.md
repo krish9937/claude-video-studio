@@ -792,3 +792,10 @@ Built from linkutm-PROMPT-momo-truck-comic-GPU.md. Higgsfield 283.75 of 333.25 c
 - **Speaker-change collision check:** Raju's "Done." (energy 34.35-34.65) was masked by the narrator line placed at 34.45 because
   whisper word ends were early. Place each line AFTER the previous speaker's ENERGY end (+0.1 s), then transcribe the full VO
   track and diff against the script to catch any masked word before rendering.
+
+## 2026-11-30: USER VERDICT on the momo-truck motion comic: "amazing… style, story, hook everything"
+Laptop-side review → `references/playbook-story-comic.md` (the reusable recipe) + a SKILL route row + a style-catalog row.
+What made it land: a physical everyday problem; an anchor object (the QR sticker) visible from frame 0; a running-gag side
+character with setup → payoff; real code-built app beats on sunburst backgrounds; a gag or onomatopoeia stamp every ~5–8 s; a
+product showcase before a CTA on a moving shot; a 3-voice cast with an Indian narrator on multilingual v2 (auditioned by ear).
+Default to this shape for animated product stories.

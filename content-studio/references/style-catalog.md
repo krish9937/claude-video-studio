@@ -12,7 +12,8 @@ Read this when picking a direction; each row points to the deep reference + the 
 | 5 | @grafigator showreel | **motion showreel**: decode intro, word-per-beat, dot grids, metaballs, UI assembly, HUD | `references/style-motion-showreel.md`, `ig5` | — |
 | 6 | "Radar" waitlist promo | **framed narrated promo**: kinetic blur-in words, UI cards, map + counter, CTA pill | `style-motion-showreel.md` (variant), `ig6` | `LinkutmPromoRadar.tsx` |
 | 7 | Heinz reel (user's own footage) | talking head + whiteboard | `playbook-talking-head.md` | `HeinzReel.tsx` |
-| 8 | "Motion Designing is cooked" (Cevox) | **3D Bauhaus showreel**: numbered-chapter HUD, colour-per-section, travelling red-dot motif, shape match-cuts, word-does-what-it-says, primitive swarm | `references/style-motion-showreel.md` (2nd ref), `D:\codes\workef-reels\DeF8z3XoLdh\VISUAL-NOTES.md` | — |
+| 8 | "Motion Designing is cooked" (Cevox) | **3D Bauhaus showreel**: numbered-chapter HUD, colour-per-section, travelling red-dot motif, shape match-cuts, word-does-what-it-says, primitive swarm | `references/style-motion-showreel.md` (2nd ref), `D:\codes\work
+ef-reels\DeF8z3XoLdh\VISUAL-NOTES.md` | — |
 
 ## B. Formats built and their verdicts
 | Style | When | Key techniques | Comp | Verdict |
@@ -23,6 +24,7 @@ Read this when picking a direction; each row points to the deep reference + the 
 | **User-reel edit: doodles above head** | creator footage | per-shot grade + mirroring, case-file/whiteboard paper panel above the head, sticker captions, whiteboard highlighter (removed after the point), tape unroll, no subs on Hindi lines | `HeinzReel.tsx` | "rest all is good" |
 | Radar-style promo v1/v2 | brand promo | kinetic text → v2: captions + UI labels, fill the frame | `LinkutmPromoRadar(V2).tsx` | v2 still "too technical" |
 | **Value promo (problem-solving)** | non-technical buyers | famous-quote hook, torn banknote, mini real-looking UIs, coins/budget bar, scoreboard, budget sliders | `LinkutmPromoValue.tsx` | accepted |
+| **Animated story promo: motion comic** (current story benchmark) | any product with a relatable person | comic/halftone Higgsfield clips, running-gag side character, anchor object visible at frame 0, onomatopoeia stamps every ~5–8 s, freeze-frame caption gags, real code-built app on sunburst backgrounds, showcase beat, CTA on a moving shot, 3-voice cast (`playbook-story-comic.md`) | HyperFrames (GPU machine) | **"amazing… style, story, hook everything"** (2026-11-30) |
 | **Storytelling 16:9 (consumer)** | SMB/consumer | persona story, illustrated world + character moods, chat-bubble subtitles | `LinkutmCafeStory.tsx` | posted (IG/X/YT/LI copy written) |
 | B2B cinematic product promo | B2B (product) | real-time 3D ring (three.js), glass panels in 3D perspective, gold dust, light sweeps | — | superseded (client is a SERVICE) |
 | B2B story with cartoons | — | — | — | ✗ "cartoonish" for B2B |
