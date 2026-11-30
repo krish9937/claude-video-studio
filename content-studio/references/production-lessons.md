@@ -784,3 +784,11 @@ Built from linkutm-PROMPT-momo-truck-comic-GPU.md. Higgsfield 283.75 of 333.25 c
   line start (uniform atempo <= 1.15 only if it would hit the next line), then RETIME the picture to the voice: captions from
   the new word alignment + a VOT anchor table (film/vot.js) driving every in-line beat (stamps, clock flip, rewrites, CTA press)
   and SFX cues -> 4K re-render. Never time a voice to an old voice's cues; time the picture to the voice.
+- **Narrator recast (user: "not happy with narrator's voice and expressions").** Auditioned 6 popular Indian female library
+  voices (shared-voices API: gender=female, accent=indian, language=en, sort=usage_character_count_1y) x {v3 stability 0 + tags,
+  multilingual v2 expressive} + 1 Gemini take, same 3 sentences, numeric pre-check (words, tags read, pitch range). User picked
+  **Monika Sogam - Deep and Natural (2zRM7PkgwBPiau2jvVXc) on multilingual_v2** (stab .35 / sim .9 / style .65 / boost).
+  All lines whisper-verified with auto-retake. SFX cues now read film/vot.js too, so a voice swap moves them with the words.
+- **Speaker-change collision check:** Raju's "Done." (energy 34.35-34.65) was masked by the narrator line placed at 34.45 because
+  whisper word ends were early. Place each line AFTER the previous speaker's ENERGY end (+0.1 s), then transcribe the full VO
+  track and diff against the script to catch any masked word before rendering.
