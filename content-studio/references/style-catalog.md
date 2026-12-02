@@ -34,6 +34,7 @@ ef-reels\DeF8z3XoLdh\VISUAL-NOTES.md` | — |
 | **Device-frame outro** (MacBook → iPhone → iPad → line-up) | proof / "we built this" ending | CSS space-grey frames, desktop capture re-flowed into phone/tablet crops, VO-anchored springs (`templates/Devices.tsx`) | — | delivered |
 | **Hinglish VO** (user- or Gemini-made) | Indian SMB audience | Roman-Hinglish kinetic subtitles, script aligned to audio (`scripts/align_script_to_audio.py`), Gemini TTS (`scripts/gemini_tts.py`) | — | delivered |
 | **English VO + Arabic subtitles** | Gulf / Arabic market | one Arabic line per spoken sentence, RTL word reveal, Almarai + Amiri gold accents (`templates/RtlSubtitles.tsx`) | — | delivered |
+| **Bold colour fields + product glimpse** (linkutm typographic, 2026-12-02) | fast 9:16 problem→product reel | full-bleed orange/ink/cream field per beat, huge fitted Mona Sans type, 8 distinct transitions, cream typewriter caption band, the REAL app UI rebuilt from frontend source (Create-link dialog, Analytics Traffic Sources) mid-reel, SIGN UP → logo plate → FREE stamp CTA; Tarini v3 | `work\linkutm-typographic\film` | "done" (approved v4) |
 
 ## C. Subtitle styles used (never reuse the last one by default — ask)
 dark typewriter strip · chat bubbles · Roman-Hinglish kinetic words · Arabic RTL line reveal · sticker captions · elegant lower-third · kinetic spoken words (Radar / fluid) ·
