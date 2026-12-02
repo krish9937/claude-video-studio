@@ -799,3 +799,29 @@ What made it land: a physical everyday problem; an anchor object (the QR sticker
 character with setup → payoff; real code-built app beats on sunburst backgrounds; a gag or onomatopoeia stamp every ~5–8 s; a
 product showcase before a CTA on a moving shot; a 3-voice cast with an Indian narrator on multilingual v2 (auditioned by ear).
 Default to this shape for animated product stories.
+
+## 2026-12-02: linkutm "Which one actually brought you visitors?" (typographic reel), approved ("done") after 4 rounds
+- **USER on the 3D type studio test: "style is very off, texts are overlapping… no emotion… make it fast… readable… better visuals".**
+  Three.js extruded-type physics looked busy, and words collided. Rebuilt as **Bold colour fields**: one full-bleed field per beat
+  (orange / ink / cream), one idea per frame, type fitted to width (`fit()`) and centred, entrances 0.15-0.3 s, each line held
+  until its beat ends. Offer the style as a picked option (AskUserQuestion) with the voice and script choices in the SAME round.
+- **Voice "no emotion" -> 5-voice audition; user picked Tarini (aAzJB4KWAzCZrJSxdt5x) on eleven_v3, stability 0, inline tags.**
+  Raw takes ran ~46 s. Energy-verified pause tightening (keep 0.16 s, protected story pauses) + atempo 1.15 gives 36.8 s, word-perfect.
+- **CTA change ("just say linkutm" -> "Sign up on linkutm, and use linkutm for free!"):** don't regenerate the whole VO. Make 3 takes
+  of the new line only, cut the body at the quietest 20 ms window before the old last word, tighten + same atempo + match RMS to
+  the body's last 6 s, 0.22 s breath, then re-whisper the WHOLE track (word match must stay 1.000). Then RETIME the picture:
+  beats.json anchors, captions, one extra music bar (music_edit REP+2) and the SFX cues, all from the new word times.
+- **Brand logo on its own brand colour vanishes** (the orange half of the linkutm mark on the orange field). Put it on a cream plate
+  with an ink offset shadow. Never recolour the logo.
+- **USER: "show a glimpse of the linkutm product".** Rebuild the REAL app UI from the frontend source
+  (work\linkutm-frontend-staging): `create-link-dialog.tsx` (Create New Link, Destination URL, UTM/Custom tabs, Quick Apply Template,
+  Campaign, Source, Medium, orange "Create link") and `analytics-overview.tsx` + `traffic-sources.tsx` (Total Clicks / Unique Visitors
+  tiles, Traffic Sources with Referrer/Source/Medium/Campaign tabs, count + % + orange rail). Inter from rsms/inter v4 woff2, primary
+  #E8602C. Place it inside the reel's style (6 px ink border + hard shadow), and drive typed fields from t in the driver (seek-safe).
+  Platform logos are banned by the brief, so use the app's coloured-dot fallback.
+- **Inter makes "lnkutm" read as "Inkutm"** (l and I look alike). Set short links in JetBrains Mono.
+- **Product rows dropped from above cross the dialog mid-fall.** Rise rows from below (y +240, back.out) when a card sits above them.
+- **Captions:** clamp the last chunk's end to the film end, or the strip goes blank on the final hold. Split CTA captions at the
+  comma ("Sign up on linkutm," / "and use linkutm for free!").
+- Render 1440x2560 @60 with `-w 1`: about 4 min on the RTX 3060 laptop. Gates: qa.py PASS (-14.0 LUFS, TP -2.0), motion_qa PASS,
+  QR scanned from an MP4 frame (cv2), 100 % crop check of the smallest UI text.
