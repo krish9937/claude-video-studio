@@ -850,4 +850,8 @@ Default to this shape for animated product stories.
   line, one comment CTA + a follow CTA, since case studies get reach but not follows), ≤ 5 hashtags, a first comment with sources + CC
   BY/BY-SA photo credits, alt text, 5–6 labelled alt hooks (★ pick), posting notes. Build the cover as a 1-second HyperFrames
   composition (same fonts/world as the reel; real cut-outs, no face), extract a frame, and check the 3:4 (0,240,1080,1440) and 4:5
-  (0,285,1080,1350) crops. Watch for props overlapping the title bands.
+  (0,285,1080,1350) crops. Watch for props overlapping the title bands.- **USER: "why does my video have a static noise" (Blendtec v5 → v6).** Cause: `media-use/audio/assets/sfx/glitch-2.mp3` is 3.5 s of
+  near-white static (noise floor -3 dB), and `glitch-1` is 2.6 s. A loudnorm 2nd pass that fell back to **Dynamic** mode
+  (linear=true can't hold TP) then lifted every quiet gap by ~12 dB. Fix/rule: trim every SFX to its useful part with a fade (glitch ≤
+  0.3 s, cinematic whoosh ≤ 1.4 s, bass tails ≤ 1.8 s); check that the SFX track is silent between events (-100 dB); master with a
+  STATIC gain (-14 − measured I) + alimiter, never dynamic loudnorm; QA the gap level between words (final ≈ voice-mix level).
