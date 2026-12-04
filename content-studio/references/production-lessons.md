@@ -845,4 +845,9 @@ Default to this shape for animated product stories.
   layer above the cut-out, below the captions). Keep the voice and the caption band running. List = big item cards that drop on their
   words + tick stickers. Data = a bar chart drawn TO SCALE from the verified claim only (+700% → 1× vs 8×, "Before" / "2 years later",
   no invented in-between points) + arrow draw-on + count-up + impact. Exit with an object move (the card flies into the lens, the bar
-  grows through the frame). Also add idle/glare on every chest card and prop hold ("make the visuals animate a little").
+  grows through the frame). Also add idle/glare on every chest card and prop hold ("make the visuals animate a little").- **Post copy + cover (Blendtec, 2026-12-04):** when the user asks for "content/description + cover", deliver `<reel>_caption.txt` next to
+  the mp4 on the Desktop. It holds the caption (stat hook ≤ 125 chars that takes a different angle from the on-screen hook, payoff
+  line, one comment CTA + a follow CTA, since case studies get reach but not follows), ≤ 5 hashtags, a first comment with sources + CC
+  BY/BY-SA photo credits, alt text, 5–6 labelled alt hooks (★ pick), posting notes. Build the cover as a 1-second HyperFrames
+  composition (same fonts/world as the reel; real cut-outs, no face), extract a frame, and check the 3:4 (0,240,1080,1440) and 4:5
+  (0,285,1080,1350) crops. Watch for props overlapping the title bands.
