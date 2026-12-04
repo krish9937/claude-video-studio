@@ -87,6 +87,8 @@ ALWAYS ask the script angle first (problem-solving / storytelling / technical / 
 Then BUILD it with `references/script-craft.md`: parameters → title first → hook (pattern interrupt → pain → promise, scaled
 to the format) → body framework → write for the ear → engagement patterns → our beat-table format (VO column holds ONLY spoken
 words + emotion tags; visuals/motion/SFX in their own columns) → read-aloud + TTS + "So what?" checks.
+**Hooks:** write 5–7 variants with `references/hook-playbook.md` (STOP→HOLD→PROMISE, 3 agreeing layers, hook types
+per SaaS/B2B/creator, format rules, 12-point rubric; ship ≥8/12) and show the top 2 to the user.
 
 ### 0a. Retention law (user rule, 2026) — the first 2 seconds decide if anyone stays
 - Frame 0 is ALREADY moving and shows the most striking visual of the whole video + a curiosity hook. No calm openers, establishing shots, home screens or slow builds.
