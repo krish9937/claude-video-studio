@@ -825,3 +825,19 @@ Default to this shape for animated product stories.
   comma ("Sign up on linkutm," / "and use linkutm for free!").
 - Render 1440x2560 @60 with `-w 1`: about 4 min on the RTX 3060 laptop. Gates: qa.py PASS (-14.0 LUFS, TP -2.0), motion_qa PASS,
   QR scanned from an MP4 frame (cv2), 100 % crop check of the smallest UI text.
+
+## 2026-12-04 — Blendtec "Will It Blend?" personal reel remake (user footage, HyperFrames, no Higgsfield)
+- **USER: "dont zoom on my face even in the video".** No zoom/punch-in/scale/shake on footage anywhere. Kit transitions that scale
+  their `next` element (`flyIntoLens` 1.25→1, `shatter` 1.15→1) and `impact`/`shake` cams must target GRAPHICS layers only,
+  never the footage clip or the cut-out. A landscape hook clip goes in a native 16:9 "player" frame, never cropped to 9:16.
+- **Hook caption missing at frame 0:** two zero-time `tl.set(d,{autoAlpha:0},0)` + `tl.set(d,{autoAlpha:1},0)` on the same element
+  cancel on seek. Leave the hook chunk visible by CSS, and only hide the other chunks at 0. Also put the caption layer ABOVE the hook
+  world's z-index.
+- **skill mix.py writes AAC:** name the output `.m4a`; a `.wav` name gives a silent file (-70 LUFS). mix.py has no SFX input, so
+  build the SFX track from the SAME word anchors the composition's `at()` uses (same norm()), then do a two-pass loudnorm master
+  (-14 LUFS, TP -1.5) + alimiter.
+- **PowerShell Get-Content/Set-Content re-encodes UTF-8 HTML to cp1252 mojibake (×, →, ·).** Edit compositions with
+  `[IO.File]::ReadAllText/WriteAllText`, Python or the Edit tool. Fix: `t.encode("cp1252").decode("utf-8")`.
+- **HyperFrames has no time-range render:** make the motion test from a `test.html` copy with a shortened root/clip duration and T.
+- Hardware: `-w 8` on 16 threads + RTX 3060, 10.5 s test ≈ 45–60 s. Free CC/PD Commons photos + rembg BiRefNet (CUDA) cut-outs
+  for brand objects. Credit them in project.md. Crop stencil text off cut-outs; swap any photo whose cut-out loses parts.
