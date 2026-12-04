@@ -840,4 +840,9 @@ Default to this shape for animated product stories.
   `[IO.File]::ReadAllText/WriteAllText`, Python or the Edit tool. Fix: `t.encode("cp1252").decode("utf-8")`.
 - **HyperFrames has no time-range render:** make the motion test from a `test.html` copy with a shortened root/clip duration and T.
 - Hardware: `-w 8` on 16 threads + RTX 3060, 10.5 s test ≈ 45–60 s. Free CC/PD Commons photos + rembg BiRefNet (CUDA) cut-outs
-  for brand objects. Credit them in project.md. Crop stencil text off cut-outs; swap any photo whose cut-out loses parts.
+  for brand objects. Credit them in project.md. Crop stencil text off cut-outs; swap any photo whose cut-out loses parts.- **USER (Blendtec v4 → v5): "hide me completely when i say those marble lines and when i am showing percentage increase and show some graph".**
+  On list beats (items named one by one) and data beats (a % or growth claim), cover the speaker with a FULL-SCREEN graphics world (a
+  layer above the cut-out, below the captions). Keep the voice and the caption band running. List = big item cards that drop on their
+  words + tick stickers. Data = a bar chart drawn TO SCALE from the verified claim only (+700% → 1× vs 8×, "Before" / "2 years later",
+  no invented in-between points) + arrow draw-on + count-up + impact. Exit with an object move (the card flies into the lens, the bar
+  grows through the frame). Also add idle/glare on every chest card and prop hold ("make the visuals animate a little").
