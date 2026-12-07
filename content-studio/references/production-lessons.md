@@ -868,3 +868,7 @@ Default to this shape for animated product stories.
   into balanced halves ≤ 30 chars (Barlow Condensed 72 px). Greedy filling leaves orphans ("billions.", "one day.").
 - `transcribe.py <media> <out>` treats `<out>` as a FOLDER (words.json / segments.json / captions.srt inside).
 - A beige product (H100) vanishes on a beige wall: give props behind the head a dark plate.
+## 2026-12-07: Nvidia reel packaging (IG + YouTube description, thumbnails, [keyword] list)
+- "Description + thumbnail for IG and YouTube + keywords in [brackets]" = ONE Desktop .txt: IG caption (hook ≤125 chars, ≤5 hashtags) + pinned sources comment + alt text; YT Shorts title (keyword first, ★ pick) + description with source URLs + 3 hashtags + tags; keywords grouped PRIMARY / SECONDARY / LONG-TAIL, each in [brackets]; posting notes.
+- Thumbnails as 1-second HyperFrames comps (render -w 1, grab the frame at 0.5 s): 1080x1920 cover (title inside the 90,480,900x960 box, check the 3:4 + 4:5 crops) and 1280x720 YT (text left, subject right, nothing in the bottom-right 300x120).
+- No-face cover: use the story's subject (licensed photo cut out with rembg BiRefNet) in front of the REAL data chart. Check that the cutout and labels never cover the key data move (v1 hid the +31.5% spike behind Jensen's head; moving him bottom-left fixed it).
