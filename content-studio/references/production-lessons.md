@@ -855,3 +855,16 @@ Default to this shape for animated product stories.
   (linear=true can't hold TP) then lifted every quiet gap by ~12 dB. Fix/rule: trim every SFX to its useful part with a fade (glitch ≤
   0.3 s, cinematic whoosh ≤ 1.4 s, bass tails ≤ 1.8 s); check that the SFX track is silent between events (-100 dB); master with a
   STATIC gain (-14 − measured I) + alimiter, never dynamic loudnorm; QA the gap level between words (final ≈ voice-mix level).
+## 2026-12-07: Nvidia "one man" personal reel (user selfie, 1440x2560 @60, look A market chart, ticker captions, no Higgsfield)
+- **Facts first:** the script's news claims (CEO resigned / reinstated, market moves) were checked against the SEC 8-Ks + CNBC, and the
+  chart is drawn from REAL daily closes. Yahoo `query1.finance.yahoo.com/v8/finance/chart/<SYM>?period1&period2&interval=1d` works from
+  PowerShell (stooq now serves a JS proof-of-work wall). Put the data source on screen.
+- **1440x2560 builds:** keep the videos at native size on the root, and put the graphics in `.stage` wrappers (1080x1920 units,
+  `transform:scale(4/3)`). Patch motion-kit `rectIn` to divide by the host's scale (`b.width / host.offsetWidth`), or shatter/fold
+  clones land in the wrong place. Pass impact x/y in root px (× 4/3). The 33 s @60 render took ≈ 4.5 min with `-w 6` on the RTX 3060 laptop.
+- **GSAP rotation on SVG ignores CSS transform-origin:** set `svgOrigin:"cx cy"` (gauge needle), or it pivots on its bbox corner
+  and flies out of the dial.
+- **Ticker captions:** chunk clause-first (break at . ? !, and at commas once the clause is ≥ 12 chars), then split long clauses
+  into balanced halves ≤ 30 chars (Barlow Condensed 72 px). Greedy filling leaves orphans ("billions.", "one day.").
+- `transcribe.py <media> <out>` treats `<out>` as a FOLDER (words.json / segments.json / captions.srt inside).
+- A beige product (H100) vanishes on a beige wall: give props behind the head a dark plate.
