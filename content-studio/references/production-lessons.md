@@ -887,3 +887,14 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - **Don't put a sticker behind the speaker's cut-out near the head.** It reads clipped ("0th pass"). If it repeats a card, drop it.
 - `motion_qa.py --comp` takes the project FOLDER, not index.html (the animation map fails with ENOTDIR).
 - **Thumbnails: ALWAYS a new design (user rule).** Never reuse a previous reel's thumbnail layout/formula. The IG cover and each of the 2–3 YT concepts are different designs, built from this reel's own story and look. This replaces "same cover style across a series".
+
+
+## 2026-12-08 · Shopify "$6.8M minute" reel (personal) — receipt world
+- **Same Downloads filename can be NEW footage.** Check duration/hash before assuming it's the last reel's take.
+- **Fact-check spoken numbers against the primary filing** (here Shopify's 8-K). The user said "$8B weekend"; the real figure was $18.1B. The user then asked to cut the WHOLE sentence, not just the number. Offer that option first.
+- **A live counter is a great running set piece for number reels:** a proxy tween from frame 0 at the real rate, with its end value = the speaker's payoff line ("about $5M while you watched").
+- **NEVER rewrite files with PowerShell 5.1 `Get-Content -Raw` / `Set-Content -Encoding utf8`.** It reads UTF-8 as ANSI (·→Â·, ✓→mojibake) and adds a BOM that renders as a white text strip at the top of HyperFrames comps. Edit with the Edit tool or Python (`io.open(..., encoding="utf-8")`).
+- **Anchor `norm()` strips dots:** "$6.8" becomes "$68", so call `at("$68")`.
+- **Frame-0 caption:** don't put `set(autoAlpha:0)` and `fromTo(immediateRender:false)` at the same t=0. The line stays hidden on frame 0. Set chunk 0 visible directly.
+- **SVG pen ring around wrapped text:** put the absolute SVG inside the block element (`li`), not inside an inline span that wraps across lines.
+- **Covers: vertical 9:16 only by default** (user rule), always a new design, no AI look.
