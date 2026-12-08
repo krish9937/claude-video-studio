@@ -881,3 +881,9 @@ Before delivering any cover/thumbnail, check and report: (1) no user face; (2) 9
 ## 2026-12-08: screen-type visuals go FULL-SCREEN, sparingly (user rule)
 User: "no code window [behind me], it should cover the whole screen… when I'm saying like this, cover the whole screen". Then, when the plan went ~70% full-screen: "not this much full screen, for other stuff use what you had planned."
 A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary page, chart) covers the whole frame in front of the speaker; never shrink it to a window behind the head. Cap it at about 3 hero takeovers per ~1 min reel. Every other line keeps the speaker in the real room, with graphics, props and text around or behind the head.
+## 2026-12-08 · vibe-coding reel (personal) + packaging
+- **Typed captions in a flex row lose their spaces.** `display:flex` blockifies each word span and trims its leading " ". Put `white-space:pre` on the word span (or build words with a trailing space inside a non-flex container). Check one caption frame at 100% before the full render.
+- **Elements that "fall away" can come back in a parallel render.** `to` tweens (MK.shake's closing `y:0`, exit drops) record start values lazily, so a worker seeking out of order restored the PANIC/ERROR stickers 20 s after they fell. After every exit, add a hard `tl.set(el, {autoAlpha:0}, exitEnd)`.
+- **Don't put a sticker behind the speaker's cut-out near the head.** It reads clipped ("0th pass"). If it repeats a card, drop it.
+- `motion_qa.py --comp` takes the project FOLDER, not index.html (the animation map fails with ENOTDIR).
+- **Thumbnails: ALWAYS a new design (user rule).** Never reuse a previous reel's thumbnail layout/formula. The IG cover and each of the 2–3 YT concepts are different designs, built from this reel's own story and look. This replaces "same cover style across a series".
