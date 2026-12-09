@@ -34,6 +34,8 @@ Before/After · Confession (+ "curiosity gap" for video).
   before/after, list, contrarian; Pinterest = keyword "how to / ideas for / best X for Y" (no contrarian).
 - A/B: same body, change only the first 1–2 lines, 2–3 weeks apart, compare **rates** not raw
   counts; judge hooks by save rate, comment:like ratio, profile visits.
+- A/B hooks must use **different mechanisms** (e.g. result-first vs objection-first), not one hook reworded; hold cover,
+  length, caption and time constant; decide on 3-s retention, not likes (from Ootto `ab-hook-tester`).
 
 ## 3. Caption anatomy (caption-writer-sms)
 **Hook (before truncation) → Payoff → one platform-native CTA.** The visual stops the scroll; the
@@ -122,9 +124,30 @@ Slide copy carries the value; the caption sets up the swipe and closes with the 
 ## 9. Overrides — our `platforms.md` is newer
 | Pack says | Use instead (platforms.md) |
 |---|---|
-| Instagram 3–10 hashtags | **Hard limit 5** (caption + first comment) since Dec 2025; use 3–5 |
+| Instagram 3–10 hashtags (also Ootto `caption-and-hashtags` "12-15 tiered") | **Hard limit 5** (caption + first comment) since Dec 2025; use 3–5 |
 | `#shorts` "required-ish" for Shorts shelf | No longer required; ≤ 3 hashtags still fine |
 | TikTok caption 2,200 chars | 4,000 in app (2,200 via API); first ~100 visible |
 | Generic posting-time windows | Use the account's own analytics first |
 Also keep our house rules: value-first non-technical copy (`value-scripting.md`), spoken hook in
 the first second, no sales/revenue claims for linkutm, brand speaks as "we".
+
+## 10. House copy pack for YouTube Shorts + Instagram Reels (user rules, Dec 2026; this section wins)
+Deliver per video, in this order (Excel: `scripts/copy_pack_xlsx.py`; txt: one section per video):
+| Field | Rule |
+|---|---|
+| YouTube title | 50-70 chars, keyword/news hook first, a promise the reel pays off |
+| YouTube description | hook line (= spoken hook) -> 1 short paragraph of the story with the real numbers -> the lesson -> **a keyword line** (comma-separated search phrases) -> hashtag line. **No "Source:" line, no source URLs** (user 2026-12-08) |
+| YouTube hashtags | exactly 3, `#shorts` + 2 topic tags |
+| YouTube keywords | ~15-16 phrases as **ONE bracketed, comma-separated list: `[keyword 1, keyword 2, keyword 3]`** (user 2026-12-09; NOT one bracket per keyword, NOT grouped primary/secondary) |
+| Instagram caption | line 1 < 125 chars = the hook/number; 2-3 short lines of payoff + lesson; ONE save/send CTA. Search phrases inside sentences. No sources |
+| Instagram hashtags | **3-5** (hard limit 5, §9), specific > broad |
+| Instagram keywords | ~8 phrases, same single-bracket list format |
+| Optional (only if asked) | first comment with a question, alt text, 2-3 hook variants, cover text |
+- **Plain ASCII** in every text deliverable (no em dashes, arrows, curly quotes, ★; they turn into `â€”`).
+- **Give only what was asked, for the script asked about.** "Caption for this script" = that one script's copy, not a
+  re-dump of every earlier video (user complaint 2026-12-08).
+- Sources and fact-check notes go in chat to the user, never in the posted copy.
+- Shorts vs Reels: Shorts viewers come from search and want the answer stated (title = the searchable claim); Reels/TikTok
+  want the tension first. Never reuse one hashtag set across platforms; export without another platform's watermark
+  (from Ootto `cross-platform-reformatter`).
+- Keyword choice: run `research-and-topics.md` §7 (the search to win, spoken keyword, caption keyword, core vs rotating).

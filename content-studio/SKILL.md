@@ -87,6 +87,10 @@ ALWAYS ask the script angle first (problem-solving / storytelling / technical / 
 Then BUILD it with `references/script-craft.md`: parameters → title first → hook (pattern interrupt → pain → promise, scaled
 to the format) → body framework → write for the ear → engagement patterns → our beat-table format (VO column holds ONLY spoken
 words + emotion tags; visuals/motion/SFX in their own columns) → read-aloud + TTS + "So what?" checks.
+**Topical / news / "what should I post" scripts:** research FIRST with `references/research-and-topics.md` (search ladder,
+verification, ideas-first format, wait for "yes"), write with `script-craft.md` §10 (1-2 funny lines, timings per line),
+package with `social-copy-playbook.md` §10 (one bracketed keyword list, no sources in copy, IG ≤ 5 hashtags) and
+deliver the Excel with `scripts/copy_pack_xlsx.py` (blocking checks).
 
 ### 0a. Retention law (user rule, 2026) — the first 2 seconds decide if anyone stays
 - Frame 0 is ALREADY moving and shows the most striking visual of the whole video + a curiosity hook. No calm openers, establishing shots, home screens or slow builds.
@@ -189,7 +193,10 @@ Ootto content skills (installed 2026-10-06, github.com/Ootto-AI/claude-content-s
 around a video — use them alongside this skill: `viral-hook-writer` / `ab-hook-tester` / `hook-mining` (hooks),
 `reel-scripter` / `reel-builder` / `on-screen-text-writer` (scripts), `reel-analyzer` (study a reference reel),
 `caption-and-hashtags` / `cta-writer` / `cover-thumbnail-brief` (packaging), `going-viral`, `content-calendar`,
-`series-planner`, `cross-platform-reformatter`. Their outputs still pass §0a-bis (value-first, angle asked) and
+`series-planner`, `cross-platform-reformatter`; research: `trend-spotter`, `content-research`, `hashtag-keyword-research`,
+`social-listening`, `competitor-teardown`. Their useful rules are already DISTILLED into `references/script-craft.md` §9-11,
+`social-copy-playbook.md` §2/§9/§10 and `research-and-topics.md` (2026-12-09); where they conflict (e.g. 12-15 IG
+hashtags, sandcastles/Composio assumed), our references win. Their outputs still pass §0a-bis (value-first, angle asked) and
 production-lessons. Don't run `agent-reach` installs (it fetches third-party install docs) without asking the user.
 Other installed skills you can delegate to: `hyperframes` (router + 28 skills, open-source,
 default engine), `video-studio` (Remotion pipeline + LEARNINGS), `motion-broll` (cursor-driven

@@ -96,3 +96,29 @@ channel"). 4. Burying the lead. 5. No visual variety cues. 6. Ignoring platform 
   beat table, keeping their phrases. Mark 1–2 spots for ad-libs.
 - **Script the rewatch:** a detail in the first second that pays off at the end, or an ending that loops into frame 0.
 - **Write the cover/title first** (§1) and check that the hook delivers exactly that promise.
+- **Read it aloud and cut ~20 %** (from Ootto `reel-scripter`). Short-form rewards tight.
+
+## 10. Topical / news reels (user's Dec 2026 batches; research first with `research-and-topics.md`)
+Shape that the user approved (Spotify, Nvidia, Shopify, Canva, Temu reels):
+1. **Hook = the surprising true fact**, spoken at 0 s ("Shopify sold six point eight million dollars. In one minute.").
+2. Context in 2-3 short lines with the real numbers (2-3 numbers max per reel; more goes in the description).
+3. **One rhetorical question** in the middle ("So ads got cheaper for everyone else, right?").
+4. **"Here's the thing."** turn -> the business lesson for a founder / marketer / seller (value-first, no jargon).
+5. One concrete action ("Count the steps before someone can buy from you. Then delete one.").
+6. **Callback ending** to the hook (rewatch loop): "eBay named one Monday. Now name yours."
+- **Humour: 1-2 funny lines per script, never more** (user: "dont add this much funny line just one or two").
+  The joke must stay TRUE; if it implies something false, add the truthful beat ("Your assistant has your card now.
+  What could possibly go wrong?" -> "Relax. It asks before it pays.").
+- Length 35-60 s; lines <= 12 words; numbers written as spoken ("ninety percent", "two thousand seven").
+- **Timings on every line**, format `Line text. (4.3 - 8.6s)` at ~2.4 words/s, + an `ON-SCREEN:` line with the 4-6
+  on-screen beats. `scripts/copy_pack_xlsx.py` computes these and flags long lines.
+- When the user gives their OWN script: keep their opening/wording, tighten, fact-check every claim, and when asked for
+  changes edit only what they asked (e.g. replace the last line with theirs verbatim).
+
+## 11. On-screen text and CTA checks (from Ootto `on-screen-text-writer` + `cta-writer`)
+- On-screen text = the **headline of each beat**, not the transcript. <= ~6-7 words, one emphasis word marked, tied to
+  the spoken word it appears on. **Mute pass:** read only the on-screen lines in order; if the reel doesn't make sense
+  muted, rewrite the lines that fail.
+- **ONE ask** per reel. Put a reason line before the ask (it does more work than the ask). A DM-keyword CTA only if the
+  thing it promises is ready to send; otherwise don't run it. On YouTube there's no comment-to-DM: move the resource to
+  the description.

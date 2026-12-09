@@ -869,7 +869,7 @@ Default to this shape for animated product stories.
 - `transcribe.py <media> <out>` treats `<out>` as a FOLDER (words.json / segments.json / captions.srt inside).
 - A beige product (H100) vanishes on a beige wall: give props behind the head a dark plate.
 ## 2026-12-07: Nvidia reel packaging (IG + YouTube description, thumbnails, [keyword] list)
-- "Description + thumbnail for IG and YouTube + keywords in [brackets]" = ONE Desktop .txt: IG caption (hook ≤125 chars, ≤5 hashtags) + pinned sources comment + alt text; YT Shorts title (keyword first, ★ pick) + description with source URLs + 3 hashtags + tags; keywords grouped PRIMARY / SECONDARY / LONG-TAIL, each in [brackets]; posting notes.
+- "Description + thumbnail for IG and YouTube + keywords in [brackets]" = ONE Desktop .txt: IG caption (hook ≤125 chars, ≤5 hashtags) + pinned sources comment + alt text; YT Shorts title (keyword first, ★ pick) + description with source URLs + 3 hashtags + tags; keywords grouped PRIMARY / SECONDARY / LONG-TAIL, each in [brackets]; posting notes. **SUPERSEDED 2026-12-08/09:** no sources/URLs in posted copy; keywords = ONE list `[kw 1, kw 2, kw 3]` (see `social-copy-playbook.md` §10).
 - Thumbnails as 1-second HyperFrames comps (render -w 1, grab the frame at 0.5 s): 1080x1920 cover (title inside the 90,480,900x960 box, check the 3:4 + 4:5 crops) and 1280x720 YT (text left, subject right, nothing in the bottom-right 300x120).
 - No-face cover: use the story's subject (licensed photo cut out with rembg BiRefNet) in front of the REAL data chart. Check that the cutout and labels never cover the key data move (v1 hid the +31.5% spike behind Jensen's head; moving him bottom-left fixed it).
 ## 2026-12-08: packaging must run the copy skills (user: "did you have seen the script writing and thumbnail creation skill")
@@ -917,3 +917,12 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - CPU laptop: rvm_fast (384×682 → 1080×1920) for 36 s ≈ 1 min; HyperFrames 1080×1920 37 s render ≈ 8 min. Snapshot needs ffmpeg on PATH (`export PATH=/d/codes/work/bin:$PATH`); never pipe `check` into `head` (kills it mid-run).
 - Hinglish transcription: large-v3 language=hi + initial_prompt with brand words gives clean Roman/Devanagari mix; medium was garbage. Ambiguous CTA word ("See you this reel") → re-run the clip with language=en and 2 prompts; caption the likeliest ("Save") and flag it to the user.
 - Music: align the bed's drop to the reveal word ("Rootz" 7.8 s) by offsetting the track start; pad the voice sidechain (`apad`) or the ducked bed stops where the voice ends.
+
+## 2026-12-09 · Topical script batches (tech + ecommerce) + copy-pack rules (user rules)
+- Topics = **current** news (last 7-14 days), researched broadly (not only AI), then narrowed to what was asked; never a topic already delivered. "Are these topics current? change if not" -> two older stories were replaced. Workflow: `research-and-topics.md`.
+- **Ideas first** (hook, funny beat, lesson, news date, references at the end), scripts + Excel only after the user says "yes".
+- Scripts: 1-2 funny lines max, the joke must stay true; timings on every line; numbers spoken; callback ending (`script-craft.md` §10).
+- Copy: keywords as ONE bracketed list `[keyword 1, keyword 2, keyword 3]` (user 2026-12-09; was angry 2026-12-08 when brackets were missing); no "Source:" in descriptions/captions (keywords instead); plain ASCII; give only the copy for the script asked about.
+- Instagram hashtags: v1 of the Excel shipped 8-9 per reel, over the hard limit of 5 in `platforms.md`. `scripts/copy_pack_xlsx.py` now blocks it.
+- X research: x.com is blank in Chrome when not logged in; agent-reach is not installed on the laptop. Techmeme (shows X accounts per story) + Google Trends (India, 7 days, Technology) worked.
+- `ig-caption` / `ig-human` (humanize.py, detect.py, caption.py) named in the 2026-12-08 lesson are NOT in this repo or on the laptop: push them from the device that has them, or use `caption-writer-sms` + social-copy §10 here.
