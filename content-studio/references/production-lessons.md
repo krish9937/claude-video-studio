@@ -926,3 +926,10 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - Instagram hashtags: v1 of the Excel shipped 8-9 per reel, over the hard limit of 5 in `platforms.md`. `scripts/copy_pack_xlsx.py` now blocks it.
 - X research: x.com is blank in Chrome when not logged in; agent-reach is not installed on the laptop. Techmeme (shows X accounts per story) + Google Trends (India, 7 days, Technology) worked.
 - `ig-caption` / `ig-human` (humanize.py, detect.py, caption.py) named in the 2026-12-08 lesson are NOT in this repo or on the laptop: push them from the device that has them, or use `caption-writer-sms` + social-copy §10 here.
+
+## 2026-12-09 Cyber Monday reel (24-Hour Machine)
+- Monospace/VT323 LCD captions overflow on long chunks: shrink-to-fit per line (fontSize = min(84, innerWidth / (chars*0.52))).
+- GSAP 3 has no `className` setter: use `tl.set(el, { attr: { class: "..." } }, t)`.
+- Never let a moving prop (card) end its move on top of a heading; check the END position of every move in the review sheet.
+- Transcribe: run transcribe.py with tools\python-env python and torch\lib on PATH (cublas64_12.dll); positional `media out`.
+- Review the full render with an 18-frame sheet before QA; every defect found (caption clipping, hidden counter, covered heading, label vs line) was invisible to `hyperframes check`.
