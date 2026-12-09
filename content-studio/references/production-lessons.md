@@ -898,3 +898,11 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - **Frame-0 caption:** don't put `set(autoAlpha:0)` and `fromTo(immediateRender:false)` at the same t=0. The line stays hidden on frame 0. Set chunk 0 visible directly.
 - **SVG pen ring around wrapped text:** put the absolute SVG inside the block element (`li`), not inside an inline span that wraps across lines.
 - **Covers: vertical 9:16 only by default** (user rule), always a new design, no AI look.
+
+## 2026-12-09 AI Black Friday reel (agent-cursor co-star)
+- NEVER use a modular LCG `while (set.size < N)` to pick N items: s*37+11 mod 100 cycles short -> infinite loop -> render hangs 10 min with "Runtime.evaluate timed out" (and `check` reports a runtime deadline). Pick deterministically with a bounded for-loop.
+- Keep full-screen hero content ABOVE the caption band (stage y < ~1290); review frames caught tags over "Pay now", "55%", "<1%".
+- Run `hyperframes check` until layout = 0 errors BEFORE the render; content_overlap findings were all real defects.
+- User rule: NO draft/test renders - go straight to the full-quality final (user asked twice why it took so long).
+- Voice boost on request: highpass 80, -3 dB @300 Hz, +3 dB @3.5 kHz, acompressor 3.5:1, level voice alone to -14 LUFS, music 0.05 under it.
+- Last caption needs >= 2 s: keep ~0.5 s real tail after the last word and pull words into the final tag (<= 28 chars).
