@@ -8,7 +8,7 @@ Goal: an agent goes from a brief to a deliverable in minutes. To get there: ask 
 
 1. **Text first, pixels on demand.** The agent works from a packed transcript or script JSON, not from video frames. video-use (browser-use) puts a whole edit's context in about 12 KB of markdown and only renders "timeline_view" filmstrip+waveform PNGs at decision points. Dumping 30k frames would cost about 45M tokens.
 2. **Data → template → render.** New videos come from a JSON script fed to existing scene components. A new video should not mean writing new React or HTML.
-3. **Stills → contact sheet → draft render → final render.** Each stage costs about 10× the previous one. Don't advance to the next stage until the current one passes.
+3. **Stills → contact sheet → final render.** Each stage costs about 10× the previous one. Don't advance to the next stage until the current one passes. (The old "draft render" stage is dropped for this user — no drafts unless asked, content-studio SKILL §8a, 2026-12-09; read any later "draft" step in this file the same way.)
 4. **Silent visual render, mux audio after.** Audio changes (VO, music, ducking) then only need a seconds-long ffmpeg mux, not a re-render.
 5. **Normalize inputs once.** Conform all footage to CFR, a short GOP (or all-intra) and the target fps on ingest. This avoids slow, inaccurate seeks and A/V drift in every later render.
 6. **Gate cheaply, automatically, before the human sees it.** Check decode, frame count, loudness, safe zones, OCR and caption sync. Then show the human a contact sheet plus a 720p draft.

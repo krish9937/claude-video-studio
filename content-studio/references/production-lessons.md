@@ -1,6 +1,28 @@
 
 # Production lessons (consolidated, current rules)
 
+> **Read content-studio SKILL.md §8a first** (de-duplicated 2026-12-10). This file is a dated log: where an older entry
+> here conflicts with §8a (drafts/motion tests, covers/face, voice default, loudness, end cards, zoom on own footage, warm
+> grades, Hindi subtitles, calm motion), **§8a wins**. The 'AI-ish' list below no longer bans bouncy pops or particle/shockwave
+> payoffs — §0m Motion law re-adopted them (2026-11-25).
+
+## Recurring gotchas — CANONICAL (each was logged 2–4 times; merged 2026-12-10)
+- **PowerShell 5.1 + UTF-8 = mojibake.** `Get-Content -Raw` / `Set-Content` (even `-Encoding utf8`) read UTF-8 as ANSI
+  (→ · ✓ … × turn into `Ã…`/`â€¦`) and `-Encoding utf8` adds a BOM that renders as a white strip at the top of HyperFrames
+  comps. Edit sources with the Edit tool, Python (`io.open(..., encoding="utf-8")`) or `[IO.File]::ReadAllText/WriteAllText`
+  with UTF-8 (no BOM). Repair damaged text: `t.encode("cp1252").decode("utf-8")` (repeat per round of damage).
+- **Hook caption must show on frame 0.** Keep the hook chunk visible by CSS and hide only the OTHER chunks at t=0. Never put
+  two zero-time `set`s, or a `set(autoAlpha:0)` + `fromTo(immediateRender:false)`, on the same element at t=0 (they cancel on
+  seek / the hide wins). If the first group must be tweened in, start it at ≥ 0.03 s. Caption layer sits ABOVE the hook
+  world's z-index.
+- **faster-whisper on the Windows GPU machine:** run with `tools\python-env` python and `torch\lib` on PATH; `import torch`
+  BEFORE `from faster_whisper import WhisperModel` (loads `cublas64_12.dll`); if cuBLAS still fails, `CUDA_VISIBLE_DEVICES=-1`
+  (CPU). PyAV ≥ 16 `metadata_errors` TypeError → decode with ffmpeg to f32le / a numpy array and pass that to
+  `model.transcribe()`, or pin `av<16` (`setup-windows-gpu.md`). Hinglish: `language=None` on a re-run of a cut can come back TRANSLATED — take Hindi text from the
+  first-pass Devanagari words and transliterate.
+- **Gemini TTS free tier = 10 requests/day per model** (3.8-flash-tts; 2.5-flash-preview-tts as fallback): batching recipe
+  under "Gemini TTS free tier" below.
+
 Distilled from ~13 rounds of real client feedback on founder reels/webinar clips. These are the
 CURRENT rules; where earlier rounds disagreed, the later decision wins. Read before any build.
 
@@ -41,7 +63,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
   outro was liked once, then replaced by the CTA.)
 
 ## Voice (ElevenLabs)
-- Use the user's OWN clone by name ("Smit voice"), never a similarly-named clone; list voices via
+- Use the clone the project names (SKILL §8a: "Smit" = the linkutm co-founder's clone, NOT the user's), never a similarly-named clone; list voices via
   GET /v1/voices when unsure. Keys must start with `sk_` (key IDs are rejected).
 - Spell acronyms/brands as letters in TTS text ("G A 4", "link U T M"). Use `speed` 1.05–1.2;
   low stability + high style = slow and drawn out. Trim leading silence. Offer 2–3 takes as
@@ -104,7 +126,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
 ## Mixed-language footage (Hindi/English, 2026-10-06 Heinz reel)
 - ALWAYS detect language before cutting: run multilingual faster-whisper (`medium`, language=None) — `medium.en`
   silently turns Hindi into fake English ("I don't know how to say that…") and I cut real words from the hook.
-- User rule: lines spoken in Hindi get NO subtitles (here: the hook); subtitles start after it.
+- ~~User rule: lines spoken in Hindi get NO subtitles~~ — SUPERSEDED 2026-10-26: keep Hindi lines and caption them in Roman script (SKILL §8a).
 - Whiteboard/handwriting in the footage: "pop" it — clip a copy of the real footage around the writing, scale it
   up with a shadow as the words are spoken, and draw a marker ring around it (static camera → fixed regions).
 - Tape/stamp effects: unroll (scaleX from one edge) instead of flying in from off-panel; avoid back-easing overshoot.
@@ -272,7 +294,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
   (only when no render is running). Bundle once per stills batch, keep public/ lean, and put render frames on D:.
 - (reel-05 Spotify) Finger FX: MediaPipe HandLandmarker per frame (`scripts/hand_track.py`), pointing = index extended and middle/ring curled for ≥6 frames;
   launch rings/confetti at the tip and draw a glowing curve from the live fingertip to a context card. Mixed-language talk: detect language per 2.5 s window
-  (faster-whisper detect_language) and suppress captions in Hindi windows. Render stability on a 16 GB laptop: 4K + 5 workers ran out of virtual memory;
+  (faster-whisper detect_language) and caption Hindi windows in Roman script (the old "suppress captions" was superseded, §8a). Render stability on a 16 GB laptop: 4K + 5 workers ran out of virtual memory;
   set FFMPEG_PROCESS_TIMEOUT_MS for long sources, HF_SEGMENTED_CAPTURE=true + --resume, and deliver 1080x1920 downscaled from 4K (sharp, about 3× faster).
   Count-ups: finish them ≥0.5 s before the slide ends so the final number holds on screen.
 - (Spotify reel — TRASHED by the user, 2026-10-13) Captions didn't match the audio: whisper forced to language="en" on Hinglish TRANSLATES instead of
@@ -341,7 +363,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
 - Reference reels on Instagram: WebFetch returns nothing; ask the user to export the file (they used an "igexport" mp4).
 - (Personal-brand Spotify reel, 2026-10-26, "ceiling canvas" depth sandwich) Low-angle desk shots leave a big empty ceiling above the head: use it as the canvas (one paper "hero card" that morphs state per beat, VIP pass dropping from the ceiling on a cord, a wall of story phones, editorial serif type behind the head for the payoff/moral). Hook text handwritten (Permanent Marker) ON the ceiling, fully written at frame 0. Subtitle styles mixed by role (marker hook / minimal lower line / notebook highlighter for the psychology beat / editorial behind head for payoff), verbatim Hinglish in Roman script.
 - iPhone HLG retag: the h264_metadata bsf alone leaves the MP4 `colr` atom as arib-std-b67/bt2020 → also pass `-color_primaries bt709 -color_trc bt709 -colorspace bt709` on the remux, and verify with ffprobe.
-- faster-whisper CUDA on this machine: `import torch` BEFORE `from faster_whisper import WhisperModel` (loads cublas; add_dll_directory alone was not enough). Whole-clip `language=None` on Hinglish can come back TRANSLATED on a re-run of the cut — take Hindi caption text from the first-pass Devanagari words and transliterate.
+- faster-whisper CUDA + Hinglish re-run translation: see "Recurring gotchas" at the top.
 - Short words ("No discount. No gift.") get mis-timed by whisper, so pause-tightening can clip them: check the RMS envelope (50 ms windows) and keep such beats whole (no inner tightening).
 - HyperFrames: measure inline spans with offsetLeft/offsetTop relative to the nearest positioned ancestor (don't add the parent block's offset); anything a later tween fades in (`fromTo opacity 0→1, immediateRender:false`) is VISIBLE before that tween → `gsap.set(..., {opacity:0})` up front. 65 s 1080×1920 with a VP9-alpha cut-out + bg video renders in ~5 min on the RTX 3060 (`--gpu --quality delivery --sdr`).
 - Real stats for Spotify Wrapped (verified 2026-10-26, TechCrunch / Music Week quoting Spotify, Dec 2025): 200M+ engaged users in the first 24 h (2024 took 62 h); 500M+ shares on day one (+41%; includes in-app shares, screenshots, downloads); India among the key growth markets.
@@ -355,54 +377,11 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
 - One-camera "world" reels (template one-camera-feed-world-story-sticker-captions.tsx): lay every beat out as a region of one big canvas, drive a single camera (x, y, zoom keyframes on word times) with motion blur from per-frame camera speed; no cuts/crossfades. Check stills for regions bleeding into neighbouring framings (space regions ≥ 1 view-height apart) and push zoom until UI text ≥ ~30 px on screen.
 - Story-sticker captions: inline span with white background + `box-decoration-break: clone` gives the IG per-line sticker look; first chunk must be visible on frame 0.
 - Lily (ElevenLabs v3) reads ~1.9 words/s with tags: a 50 s reel needs ≤ ~100 words; check credits before multi-take runs.
-- (Eight Creators v2) "Voice not expressive": direct EVERY beat in the Gemini profile (gossip, mocking brag, gasp, whisper, laugh on the comic pause, CAPS for emphasis — template gemini-expressive-profile.txt), audition 3 voices, pick by measured pitch range (Laomedeia 15.8 st > Leda 12.4 > Zephyr 10.6; flat Lily take 12.5). Gemini free tier: 3.8-flash-tts = 10 requests/day; 2.5-flash-preview-tts still works as fallback.
+- (Eight Creators v2) "Voice not expressive": direct EVERY beat in the Gemini profile (gossip, mocking brag, gasp, whisper, laugh on the comic pause, CAPS for emphasis — template gemini-expressive-profile.txt), audition 3 voices, pick by measured pitch range (Laomedeia 15.8 st > Leda 12.4 > Zephyr 10.6; flat Lily take 12.5). (Gemini free-tier limits: "Recurring gotchas" at the top.)
 - "Subtitles blocking the visuals": frame every scene in the top ~3/4 (stage centre y≈700) and give captions their own band (y≈1450–1650) with a paper fade behind — check stills for caption/content overlap before the full render.
 
 ## 2026-10-07 — JewelleryOS v4: client's website source + POS
-- **Client gives website source → use THEIR elements, not approximations.** Copy `public/` assets (logo svg, product renders,
-  icon sets) into `public/<brand>/site/` and rebuild their UI components 1:1 in Remotion (same tokens, copy, formulas —
-  e.g. their PricingConfigurator maths). Shared cards live in `src/jos/SiteCards.tsx`. Brand accent = their headline trick
-  (Instrument Serif italic accent word) applied to kinetic subtitles.
-- **Feature honesty:** check the site copy before naming a feature. JOS "POS" is custom-scoped work → said as
-  "Her billing counter, connected to all of it" + scan → weigh → GST invoice → ripple (stock, CRM, website, report).
-- **Show the real website:** `scripts/site_scroll_capture.mjs` (raw CDP, no puppeteer) scrolls the live site in 600px
-  steps; stitch shot0 + rows 300–900 of each next shot into one long image → scroll it inside a browser frame at the CTA.
-  Tall-window `--screenshot` does NOT work (scroll-reveal/sticky sections stay blank).
-- **Windows App Control started blocking `remotion.exe` (compositor) → "spawn UNKNOWN".** Don't touch security settings;
-  local patch in `node_modules/@remotion/renderer/dist/offthread-video-server.js` wraps startCompositor in try/catch with a
-  stub (backup `.orig`). Works for comps without <OffthreadVideo>. Re-apply after `npm install`. Never run two renders at
-  once (browser connect timeout).
-- **Changing one line of an ElevenLabs take cheaply:** generate only the changed lines (v3), trim silence, loudnorm to
-  the take, splice at word boundaries from the whisper words → re-transcribe → word file → comps re-time themselves.
-- **Hinglish VO supplied by the user (Gemini):** whisper `--lang en` TRANSLATES Hinglish → use it only for sentence
-  boundaries; place the approved Roman-Hinglish script words along voiced RMS time by syllable weight
-  (`D:\codes\work\jewelleryos\hinglish\align.py`). Re-pick anchors on unique words — "aur"/"ek"/"aaj" repeat
-  (bug: `F("aur")` hit "store aur appointment" and skipped a whole scene). Print the anchor list and sanity-check it.
-- **Client widget → video:** copy their real stylesheet (`:host`→`.vai-host`), render the same class markup with fake
-  data, and pin CSS keyframes to the frame: `el.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=frame/fps*1000})`.
-- **Device-frame outro (MacBook → iPhone → iPad → line-up):** `src/jos/Devices.tsx` (CSS space-grey frames +
-  `Crop` helper that re-flows real crops of a desktop full-page capture into phone/tablet layouts) and
-  `src/jos/DeviceShowcase.tsx` (spring "track" of [time, {x,y,scale,rotY}] states per device, VO-anchored).
-  Full-page captures repeat fixed widgets (chat bubble) once per viewport — don't inpaint over content
-  (smears); keep them or ask for a capture with the widget closed. Measure crops on a gridded copy and
-  double-check the grid's y labels (I mis-read one section by 100 px).
-- User asked about render time: offer a 0.5-scale preview first, and final encode with preset medium (not slow).
-- **Arabic subtitles (RTL) over an English VO:** one Arabic line per spoken English sentence (`[firstWord, lastWord, text]`),
-  revealed word-by-word across the sentence, `dir="rtl"`, Almarai 800 + Amiri gold for *accent* groups. Keep the
-  conjunction و attached to its word (never "و *word*"), and glue punctuation tokens onto the previous word.
-- **Gemini TTS:** never quote transcript phrases inside DIRECTOR'S NOTES — it reads them aloud. Describe style generally,
-  then check every take with whisper for extra lines before using it.
-- (reel-02) HyperFrames/GSAP gotchas: tweening x/y/rotation on an SVG <g> that has a `transform="translate()"` attribute
-  REPLACES it — wrap: outer <g transform> + inner animated <g>. For procedural drawing (waves) redraw in the timeline's
-  `onUpdate` (runs after all child tweens), not in a clock tween, or seeks render stale state.
-  Word-pop captions: auto-fit font-size to the frame width after setting text.
-  Never wait on "no chrome.exe" — the user's own browser keeps running; wait on the output file / the render log line instead.
-- (reel-02 v3) User asked for: brand colours (Škoda emerald #0E3A2F + electric #78FAAE), REAL symbols (Fluent Emoji 3D, MIT, +
-  real logos from Commons) not drawn figures, face NOT zoomed → cut the speaker out (`hyperframes remove-background`) and place
-  them ~70% size, low, with visuals behind; "crazy" motion = shakes, punch-ins, shockwave rings, shatter, icon rain, confetti.
-  Perf: remove-background uses ~6% CPU single process (~2 s/frame @1080p) → split into 5 chunks and run in parallel (~2× faster,
-  watch RAM), concat VP9-alpha webms with `-c copy` (alpha survives). 4K render with a transparent webm hit Node heap OOM →
-  `NODE_OPTIONS=--max-old-space-size=7168` + `--low-memory-mode --workers=3`.
+- (De-duplicated 2026-12-10: the JewelleryOS v4 lessons — website source, feature honesty, site scroll capture, App Control, ElevenLabs splice, Hinglish alignment, widget, device outro, Arabic RTL, Gemini notes, reel-02 gotchas — are kept ONCE, generalised, under "2026-10-07 — client gives website source" above.)
 (Recovered 2026-10-28 from branch skills-update-2026-10-08.)
 - (Duolingo reel, 2026-10-27) COLOUR: iPhone HLG footage → use libplacebo (`ffmpeg -init_hw_device vulkan … -vf libplacebo=…:colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:tonemapping=bt.2390`). The user called plain-scale/zscale conversions "too yellow"; libplacebo gave natural skin and white walls. Show a 4-way A/B still (plain / mobius / zscale / libplacebo) when unsure.
 - REAL POSTS WITHOUT A BROWSER: public X posts → `https://cdn.syndication.twimg.com/tweet-result?id=<id>&token=4` returns exact text, created_at, like count, avatar and media (photo URLs + `video_info.variants` mp4s). Find post IDs by scraping news articles that embed them (regex `(twitter|x)\.com/(\w+)/status/(\d+)`). Rebuild each post as a card with verbatim text, real image/video and real counts (label "Real post"); never alter wording. Headless Chrome screenshots of the X embed render blank. Some accounts (e.g. Dua Lipa) return nothing.
@@ -428,7 +407,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
 - Budget recipe that worked: 16:9 keyframe per shot from the brand mascot (gpt_image_2_6 medium 1k, mascot PNG + agent card as --image refs, "no readable text") → hero on Seedance 2.5, supporting shots on Kling Turbo → only ~1.3–2.8 s of each 5 s clip used. Upscale 720p→1080p with lanczos + light unsharp.
 - Kling Turbo clips often break at ~2.5–3 s (sudden re-framing/jump, prop morph); Seedance re-composed the keyframe (centred, eyes closed at frame 0). Build a 4 fps timestamped strip per clip and pick clean windows before editing.
 - Higgsfield preset TTS was used only because no Gemini/ElevenLabs key was available — the user prefers their own Gemini/ElevenLabs voice: ask for the key at intake.
-- Windows tooling: faster-whisper + new PyAV breaks (`metadata_errors` TypeError) → decode with ffmpeg to f32le and pass the numpy array. ffmpeg overlays: `-loop 1 -t` + setpts offset + alpha fade STALLED (0-byte output, 10+ min); single-frame PNG inputs vanish after ~2 s; working pattern = `-loop 1 -framerate FPS -t TOTAL -i png` + `overlay=enable='between(t,a,b)'`.
+- Windows tooling: faster-whisper + new PyAV → "Recurring gotchas" at the top. ffmpeg overlays: `-loop 1 -t` + setpts offset + alpha fade STALLED (0-byte output, 10+ min); single-frame PNG inputs vanish after ~2 s; working pattern = `-loop 1 -framerate FPS -t TOTAL -i png` + `overlay=enable='between(t,a,b)'`.
 - USER VERDICT on the Thig video: "very bad script and also very bad hook" (no remake requested). Causes: I skipped §0a-bis (never asked the script angle, never ran value-scripting.md) and wrote a feature list ("I research / write / publish / help you grow") instead of founder outcomes (time saved, customers, growth); the hook "Hi, I'm Thig, your AI marketing team" is a self-introduction with no curiosity, pain or stakes. Rules: never open on "Hi, I'm <brand>"; open on the viewer's pain or a surprising claim; mascot reels still need a value-first story; show the script + 2-3 hook options as their OWN approval step before spending any credits.
 
 ## 2026-10-28 — THIG promo v1 (16:9 4K60, music-only, OpenMontage stages + HyperFrames/Three.js)
@@ -437,7 +416,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
 - **4K from a 1080p composition:** author 1920×1080, render `--resolution landscape-4k --fps 60 --quality delivery --gpu --browser-gpu --workers 3` (RTX 3060: 2531 frames in 4 m 43 s). WebGL must use `renderer.setPixelRatio(devicePixelRatio)` or the 3D stays 1080p while DOM goes 4K.
 - **3D devices + live DOM UI (approved engine):** Three.js MacBook/iPhone bodies, the real site UI as a DOM div mapped onto the projected screen corners with a homography (matrix3d) every frame — UI stays razor-sharp at 4K (100 % crop checked). Anchor the laptop camera to the REST pose of the screen, then move the body (`my`), otherwise a "rise into frame" is invisible because the camera follows the screen.
 - **Cursor / thumb on a 3D screen:** project virtual UI coords through the same homography (`pt(x,y)`) so the pointer lands exactly on the button at any camera angle. Remember page offsets (nav height) in the virtual coords.
-- **PowerShell 5.1 mojibake trap:** `Get-Content -Raw` + `[IO.File]::WriteAllText` on a UTF-8 file double-encodes →, ·, ✓, “ ” (they turned into ÃƒÆ'… and made buttons huge). Edit composition sources only via Python (utf-8) or the Edit tool; `src\fix_mojibake.py` repairs repeated rounds.
+- PowerShell mojibake (made buttons huge here) → "Recurring gotchas" at the top.
 - **Template outside the project:** keep `index.src.html` + build.py (inlines icons/mascot SVG with id prefixes) in a sibling `src\` folder — a second root HTML with `data-composition-id` in the project fails lint ("Multiple root-level HTML files").
 - **Pre-tween flashes:** with `immediateRender:false`, elements in a later scene sit at their CSS default until their tween starts — give every later element a CSS start state (opacity 0 / clip-path inset) and keep frame-0 tweens immediate so the hook frame is complete.
 - **Debugging a frozen composition:** if every snapshot shows frame 0, the module threw — load the page with puppeteer-core from the npx cache + hyperframes' chrome-headless-shell and print `pageerror` (`src\console.mjs`). Here: a duplicate `const MD`.
@@ -523,7 +502,6 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
   - export at 2x for 4K
 - Glossary slugs don't always match the term (CTR = /glossary/ctr). Read the exact featured-image URL from the page.
 - Verify the user's script against the primary source: Bowman 2009 says ONE team between two blues, not two teams.
-- faster-whisper here: set CUDA_VISIBLE_DEVICES=-1 (cublas64_12.dll missing) or transcription crashes.
 - GSAP: a later caption entrance (fromTo y) resets a y-slide on the same element. Schedule the slide after the entrance, and use a transform (y), never `top` (lint gsap_non_transform_motion).
 - Captions in the top band (y≈170) after the hook keep the stage clear for props and the character bottom-right.
 
@@ -556,11 +534,7 @@ CURRENT rules; where earlier rounds disagreed, the later decision wins. Read bef
 - End card: fade #vig and #grain out when the white CTA card comes in, or its edges go grey.
 
 ## 2026-11-19 — USER RULE: Higgsfield opt-in + credit usage in every plan
-- Always ASK whether to use Higgsfield for the video (yes/no, per video). Default to Higgsfield-free options in the plan
-  until the user says yes.
-- Every plan includes a credits/cost block: tool → use → number of jobs (incl. retakes) → model → estimated credits
-  (Higgsfield via `higgsfield generate cost …` on one representative job × count), plus ElevenLabs / Gemini usage, and a total.
-  Say "estimate". Tools not used = 0 credits.
+- Canonical text lives in SKILL §0d ("Higgsfield: yes or no?" + "Credit usage in EVERY plan"); default to Higgsfield-free options until the user says yes.
 
 
 ## 2026-11-25 — "looks like a PPT": every plan/prompt needs a NAMED motion spec
@@ -610,7 +584,6 @@ ffprobe on PATH; animation-map needs HYPERFRAMES_SKILL_PKG_VERSION + HYPERFRAMES
 - **Real-ESRGAN x4plus smooths away real texture** (satin weave turned painterly on a 100 % crop). For real footage/wallpapers that only need 1080→4K, use RIFE on the GPU for 24→60 fps and a Lanczos 2x + light unsharp. Keep ESRGAN for soft AI plates only, and always A/B a 100 % crop first.
 - **ffmpeg `alimiter` auto-levels to 0 dBFS by default (`level=1`)**, so a "limit=0.68" master still peaked at +0.2 dBFS. Use `aresample=48000,alimiter=limit=0.84:level=0` after `loudnorm=I=-8:TP=-1` → −11.7 LUFS / −1.1 dBTP for a music-only reel.
 - "Wallpaper worlds" engine: full-frame world <video> layers in an oversized wrapper OUTSIDE the shaken stage (shake on the world showed an 18 px edge), Three.js phone on an alpha canvas, the screen as a DOM layer homography-mapped (matrix3d) to the projected glass corners, and transitions as CSS clip-path polygons that start at the projected screen quad and grow past the frame (jagged = rip, sine edge = flood). Seek-safe: everything computed from tl.time() in one onUpdate render.
-- Writing HTML through PowerShell Get-Content/Set-Content without -Encoding utf8 mangled "…" into "â€¦" — use [IO.File]::ReadAllText/WriteAllText with UTF8 or HTML entities.
 - (same reel) "Make the iPhone more like iPhone": the registry vfx-iphone-device GLB is an iPhone 17 Pro-style aluminium unibody. Dress it as a REAL finish (Silver: alu 0xd4d5d6 metal 1 rough 0.3; frosted rear glass cutout 0xe9e9e6 rough 0.42 + clearcoat; lens glass 0x010204 envMapIntensity ~0.55 with light iridescence — brighter lenses read grey/fake; polished rings; antenna bands non-metal), use a studio env with bright softboxes AND dark flags, keep the true thin bezel (~20/1179 px) and island (372x108 at top 34), add a moving glass glare on the screen and a ShadowMaterial floor contact shadow. No shadow = "pasted on". Feather the page screenshot's top edge to kill the status-bar seam.
 - User rule (Bio promo): NO moving backgrounds — plain light studio, still theme wallpapers; motion comes from the phone + FX.
 - (Link in Bio promo v2, self-review fixes the user approved) Desktop UI panels shrunk into 9:16 are unreadable — crop each card to the ONE element that tells the story (countdown digits, start/end dates, the QR, one KPI tile with a live count-up, email rows dropping in) and show it ≥1.5x. Vary framing per section (macro close-up, low side angle, top-down, phone pushed off-frame) instead of "title + centred phone" every time. Replace confetti-triangle debris with glass shards on the drops only + light bloom/rings on small hits. Glow outlines locked to real UI must be measured per theme (text scale changes block positions). Real Hero/Banner header layouts can be captured via a mock-API header param for layout variety in theme swaps.
@@ -673,8 +646,6 @@ ad-libbing from my script. Delivered as a 58 s cut built only from his lines.
   its FIRST word and the NEXT word after it: start = first.s − 0.06, end = next.s − 0.03. **Don't snap cuts to energy
   minima**: ±0.12 s snapping clipped word edges ("tap", "pages", "interesting", "designs", "Claim"). Then re-transcribe
   the cut track and diff it against the intended lines before building anything.
-- faster-whisper + av ≥ 16 → `open() got an unexpected keyword argument 'metadata_errors'`: decode the wav yourself and
-  pass the numpy array to `model.transcribe()`.
 - **Blurry face-cam:** the user asked for graphics instead of his face on the hook. Hook/problem/reveal/CTA = HyperFrames
   graphics (profile phone → fold → "Looks like you." page → card-flip to a grey "Boring lists." phone → shatter →
   Bio Pages reveal); the recording grows out of the phone screen (clip-path inset from the screen rect to full) and
@@ -830,15 +801,11 @@ Default to this shape for animated product stories.
 - **USER: "dont zoom on my face even in the video".** No zoom/punch-in/scale/shake on footage anywhere. Kit transitions that scale
   their `next` element (`flyIntoLens` 1.25→1, `shatter` 1.15→1) and `impact`/`shake` cams must target GRAPHICS layers only,
   never the footage clip or the cut-out. A landscape hook clip goes in a native 16:9 "player" frame, never cropped to 9:16.
-- **Hook caption missing at frame 0:** two zero-time `tl.set(d,{autoAlpha:0},0)` + `tl.set(d,{autoAlpha:1},0)` on the same element
-  cancel on seek. Leave the hook chunk visible by CSS, and only hide the other chunks at 0. Also put the caption layer ABOVE the hook
-  world's z-index.
+- Hook caption missing at frame 0 → "Recurring gotchas" at the top.
 - **skill mix.py writes AAC:** name the output `.m4a`; a `.wav` name gives a silent file (-70 LUFS). mix.py has no SFX input, so
   build the SFX track from the SAME word anchors the composition's `at()` uses (same norm()), then do a two-pass loudnorm master
   (-14 LUFS, TP -1.5) + alimiter.
-- **PowerShell Get-Content/Set-Content re-encodes UTF-8 HTML to cp1252 mojibake (×, →, ·).** Edit compositions with
-  `[IO.File]::ReadAllText/WriteAllText`, Python or the Edit tool. Fix: `t.encode("cp1252").decode("utf-8")`.
-- **HyperFrames has no time-range render:** make the motion test from a `test.html` copy with a shortened root/clip duration and T.
+- **HyperFrames has no time-range render:** (only if the user asks for a test — no drafts, §8a) make the motion test from a `test.html` copy with a shortened root/clip duration and T.
 - Hardware: `-w 8` on 16 threads + RTX 3060, 10.5 s test ≈ 45–60 s. Free CC/PD Commons photos + rembg BiRefNet (CUDA) cut-outs
   for brand objects. Credit them in project.md. Crop stencil text off cut-outs; swap any photo whose cut-out loses parts.- **USER (Blendtec v4 → v5): "hide me completely when i say those marble lines and when i am showing percentage increase and show some graph".**
   On list beats (items named one by one) and data beats (a % or growth claim), cover the speaker with a FULL-SCREEN graphics world (a
@@ -875,9 +842,8 @@ Default to this shape for animated product stories.
 ## 2026-12-08: packaging must run the copy skills (user: "did you have seen the script writing and thumbnail creation skill")
 - Nvidia v1 packaging reused the Blendtec format and skipped the dedicated skills. Their checks then caught: two asks (follow + comment), hook in line 1 of a Reel caption, search terms missing from the caption, no #shorts, unlabelled hooks.
 - ALWAYS for caption/description/title/thumbnail text: (1) `ig-caption` (decide Job A/B; Reels = Job A: line 1 = the ask + context; ONE ask; search phrases in sentences; run `caption.py --keywords`); (2) `ig-human` (`humanize.py` + `detect.py` until PASS; score the prose apart from source/link lists); (3) `caption-writer-sms` for YouTube (title 60-70 chars, Shorts description top <150 chars, `#shorts`, ≤3 hashtags); (4) `hook-writer-sms` for 5-7 hook variants labelled by pattern + ★, with the thumbnail text pairing with the title, not repeating it.
-- Put the linter/humanizer scores in the delivered .txt so the user sees the copy was checked.
 ## 2026-12-08: thumbnail checklist (user: keep it in mind for every reel)
-Before delivering any cover/thumbnail, check and report: (1) no user face; (2) 9:16 title + subject inside (90,480,900x960), with the 3:4 + 4:5 crops checked; (3) YT 1280x720 < 2 MB, bottom-right 300x120 clear; Shorts 1080x1920 < 2 MB; (4) ~4 big words, cover chosen deliberately; (5) **120 px preview test**: render a tiny copy, and drop or enlarge any label, ticker or kicker that turns to clutter; the subject's face must read; (6) **2–3 YouTube thumbnail concepts**, not one; (7) thumbnail text pairs with the title without repeating it; (8) frame 0 carries the hook text; (9) consistent style across a series. The Nvidia reel missed (5) and (6).
+Before delivering any cover/thumbnail, check and report: (1) cover per SKILL §8a (personal reels: user's cut-out from a reel frame + props — the 12-08 "no user face" was replaced 12-09); (2) 9:16 title + subject inside (90,480,900x960), with the 3:4 + 4:5 crops checked; (3) YT 1280x720 < 2 MB, bottom-right 300x120 clear; Shorts 1080x1920 < 2 MB; (4) ~4 big words, cover chosen deliberately; (5) **120 px preview test**: render a tiny copy, and drop or enlarge any label, ticker or kicker that turns to clutter; the subject's face must read; (6) **2–3 YouTube thumbnail concepts** only when YouTube is asked for (default 9:16 only, §8a); (7) thumbnail text pairs with the title without repeating it; (8) frame 0 carries the hook text; (9) a NEW design every reel (replaced "consistent style across a series", 12-08). The Nvidia reel missed (5) and (6).
 ## 2026-12-08: screen-type visuals go FULL-SCREEN, sparingly (user rule)
 User: "no code window [behind me], it should cover the whole screen… when I'm saying like this, cover the whole screen". Then, when the plan went ~70% full-screen: "not this much full screen, for other stuff use what you had planned."
 A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary page, chart) covers the whole frame in front of the speaker; never shrink it to a window behind the head. Cap it at about 3 hero takeovers per ~1 min reel. Every other line keeps the speaker in the real room, with graphics, props and text around or behind the head.
@@ -893,9 +859,7 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - **Same Downloads filename can be NEW footage.** Check duration/hash before assuming it's the last reel's take.
 - **Fact-check spoken numbers against the primary filing** (here Shopify's 8-K). The user said "$8B weekend"; the real figure was $18.1B. The user then asked to cut the WHOLE sentence, not just the number. Offer that option first.
 - **A live counter is a great running set piece for number reels:** a proxy tween from frame 0 at the real rate, with its end value = the speaker's payoff line ("about $5M while you watched").
-- **NEVER rewrite files with PowerShell 5.1 `Get-Content -Raw` / `Set-Content -Encoding utf8`.** It reads UTF-8 as ANSI (·→Â·, ✓→mojibake) and adds a BOM that renders as a white text strip at the top of HyperFrames comps. Edit with the Edit tool or Python (`io.open(..., encoding="utf-8")`).
 - **Anchor `norm()` strips dots:** "$6.8" becomes "$68", so call `at("$68")`.
-- **Frame-0 caption:** don't put `set(autoAlpha:0)` and `fromTo(immediateRender:false)` at the same t=0. The line stays hidden on frame 0. Set chunk 0 visible directly.
 - **SVG pen ring around wrapped text:** put the absolute SVG inside the block element (`li`), not inside an inline span that wraps across lines.
 - **Covers: vertical 9:16 only by default** (user rule), always a new design, no AI look.
 
@@ -911,7 +875,6 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 ## 2026-12-02 — JewelleryOS × Rootz reel (ORNA-style edit of user footage, HyperFrames, no generated media)
 - Reference style learnt from IG DgSBNR8MpaW (ORNA 360): face only in hook + CTA, wall behind the speaker replaced, numbered B-roll list, 50/50 splits, active word in a brand-colour box. "No Higgsfield" → every B-roll beat built as code motion graphics from the brand's REAL assets (ring-builder sketches 2048 px, shape SVGs, ring renders, site photos).
 - HyperFrames scenes MUST be stacking contexts: `.scene { isolation: isolate }`. Without it a z-indexed layer inside the hook scene (falling letters z50, face z60) painted OVER later scenes — invisible in `snapshot`, visible in the MP4.
-- A caption group whose start is exactly 0 never shows (its t=0 hide `set` wins over the show tween): start the first group at ≥ 0.03 s.
 - `MK.shatter` clones the DOM at call time: call it FIRST, keep the target's CSS default = its end state (use the CSS `rotate:` property for static tilts so clones match), and keep animated text (rewrite/typeOn, falling words) OUTSIDE the shattered layer. Class selectors after a shatter also match the clones — use ids/arrays.
 - Measure the matte before layout (head top / width per time from alpha.mp4): framing changed mid-take (head top 610 → 445 px), which decided where the background word, ticket and CTA chips could live.
 - CPU laptop: rvm_fast (384×682 → 1080×1920) for 36 s ≈ 1 min; HyperFrames 1080×1920 37 s render ≈ 8 min. Snapshot needs ffmpeg on PATH (`export PATH=/d/codes/work/bin:$PATH`); never pipe `check` into `head` (kills it mid-run).
@@ -925,11 +888,11 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - Copy: keywords as ONE bracketed list `[keyword 1, keyword 2, keyword 3]` (user 2026-12-09; was angry 2026-12-08 when brackets were missing); no "Source:" in descriptions/captions (keywords instead); plain ASCII; give only the copy for the script asked about.
 - Instagram hashtags: v1 of the Excel shipped 8-9 per reel, over the hard limit of 5 in `platforms.md`. `scripts/copy_pack_xlsx.py` now blocks it.
 - X research: x.com is blank in Chrome when not logged in; agent-reach is not installed on the laptop. Techmeme (shows X accounts per story) + Google Trends (India, 7 days, Technology) worked.
-- `ig-caption` / `ig-human` (humanize.py, detect.py, caption.py) named in the 2026-12-08 lesson are NOT in this repo or on the laptop: push them from the device that has them, or use `caption-writer-sms` + social-copy §10 here.
+- `ig-caption` / `ig-human` (humanize.py, detect.py, caption.py) named in the 2026-12-08 lesson are NOT in this repo (third-party; installed on the GPU machine in `~/.claude/skills`, 2026-09): on a device without them use `caption-writer-sms` + social-copy §10.
 
 ## 2026-12-09 Cyber Monday reel (24-Hour Machine)
 - Monospace/VT323 LCD captions overflow on long chunks: shrink-to-fit per line (fontSize = min(84, innerWidth / (chars*0.52))).
 - GSAP 3 has no `className` setter: use `tl.set(el, { attr: { class: "..." } }, t)`.
 - Never let a moving prop (card) end its move on top of a heading; check the END position of every move in the review sheet.
-- Transcribe: run transcribe.py with tools\python-env python and torch\lib on PATH (cublas64_12.dll); positional `media out`.
+- Transcribe: transcribe.py takes positional `media out` (environment: "Recurring gotchas" at the top).
 - Review the full render with an 18-frame sheet before QA; every defect found (caption clipping, hidden counter, covered heading, label vs line) was invisible to `hyperframes check`.

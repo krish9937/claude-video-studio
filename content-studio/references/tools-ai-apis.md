@@ -227,7 +227,7 @@ Common contract: prompt + optional start/end frame + optional reference images/v
 | Captions styling | Code-rendered (HyperFrames/Remotion) — always available | Submagic / Captions API | — |
 | Audio cleanup | ElevenLabs Voice Isolator / Descript Studio Sound | — | DeepFilterNet, Demucs |
 
-Default for this user (from memory): ElevenLabs (Smit voice, not krish) + ElevenLabs Music; crafted/illustrated visuals over generated video; never Midjourney automation; no face on covers.
+Default for this user: see content-studio SKILL §8a — voice = own recording > Gemini TTS "Leda" > ElevenLabs (v3; Indian voices on multilingual_v2; "Smit" = linkutm co-founder's clone, not the user's); ElevenLabs Music; crafted/illustrated visuals over generated video; never Midjourney automation; covers per §8a (user cut-out + props for personal reels).
 
 ---
 

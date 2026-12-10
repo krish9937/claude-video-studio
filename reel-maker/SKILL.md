@@ -22,4 +22,4 @@ A focused entry into the **content-studio** skill. Load and follow:
 Default shape (30–45 s, 1080×1920 30 fps): spoken hook ≤2.5 s (+ hook text on frame 0) → problem
 (visible failure) → the fix in 2–3 clear steps → payoff → spoken CTA. Visual change every 2–5 s.
 Engine: HyperFrames first (Apache-2.0); Remotion if the project already uses it (check licence).
-Checkpoints: brief → contact sheet → (draft) → final + QA report + platform captions.
+Checkpoints: brief → contact sheet → final + QA report + platform captions (no draft renders unless asked; current rules = content-studio SKILL §8a).

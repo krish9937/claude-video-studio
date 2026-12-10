@@ -1,6 +1,6 @@
 ---
 name: content-studio
-description: The ultimate end-to-end content/video skill — any video, reel, short, clip, promo, explainer, demo, ad, podcast/webinar clip, talking-head edit or long-form YouTube, made by the AI itself. Open-source first (HyperFrames, Remotion, ffmpeg, faster-whisper), paid AI tools (ElevenLabs, Higgsfield, HeyGen, Veo, Kling, OpusClip…) only when the user has them. Fast: ask once, text-first planning, stills → contact sheet → draft → final, silent render + audio mux, automated QA (decode, loudness, safe zones). Includes tested scripts for transcription, auto silence/filler cuts, frame-exact edit lists, lip-synced face tracks, ducked/normalized mixing, platform export and QA. Use for ANY request to make, edit, cut, caption, clip, repurpose or deliver video content for Instagram, TikTok, YouTube, LinkedIn, X or ads.
+description: The ultimate end-to-end content/video skill — any video, reel, short, clip, promo, explainer, demo, ad, podcast/webinar clip, talking-head edit or long-form YouTube, made by the AI itself. Open-source first (HyperFrames, Remotion, ffmpeg, faster-whisper), paid AI tools (ElevenLabs, Higgsfield, HeyGen, Veo, Kling, OpusClip…) only when the user has them. Fast: ask once, text-first planning, stills → contact sheet → final (no draft renders), silent render + audio mux, automated QA (decode, loudness, safe zones). Includes tested scripts for transcription, auto silence/filler cuts, frame-exact edit lists, lip-synced face tracks, ducked/normalized mixing, platform export and QA. Use for ANY request to make, edit, cut, caption, clip, repurpose or deliver video content for Instagram, TikTok, YouTube, LinkedIn, X or ads.
 ---
 
 # content-studio — make great content fast, on your own
@@ -19,7 +19,8 @@ Exception: **glossary reels use ONLY the glossary page's own featured-art theme 
 ## 0. Non-negotiables (read every time)
 1. **Sync first, then read the lessons.** Before ANY job: `git -C <repo> pull --rebase` and `git status -sb`. The copy must not be
    ahead or behind (a diverged repo kept the 2026-11-25 motion lessons off the GPU machine). Then run the sync script and
-   read `references/production-lessons.md`: real client feedback that overrides generic advice. After every lesson: commit + **push**.
+   read **§8a (current rules)** and `references/production-lessons.md`: real client feedback that overrides generic advice
+   (where an older lesson conflicts with §8a, §8a wins). After every lesson: update §8a if a rule changed, commit + **push**.
 2. **Hook at frame 0, spoken.** Voice ≤0.1 s in, motion on screen, and the **first frame already
    shows the hook text** (it's the feed thumbnail). No logo/music/text-only openings.
 3. **Not AI-*looking* (visual bans only):** real faces/voices/footage where possible; speaker's own words + real UI labels on
@@ -43,8 +44,9 @@ Exception: **glossary reels use ONLY the glossary page's own featured-art theme 
    tell the user); HyperFrames is Apache-2.0. Never use unlicensed music. Label realistic AI
    content per platform rules. Clone only the user's own (consented) voice.
 
-10. **Motion law (§0m) is non-negotiable.** Every plan carries a named beat-by-beat motion spec; a 6–10 s motion test of the
-   hardest beats is checked before the full render; `motion_qa.py` must pass.
+10. **Motion law (§0m) is non-negotiable.** Every plan carries a named beat-by-beat motion spec; the
+   hardest beats are checked as stills / an 18-frame review sheet before the full render (no rendered motion test unless the
+   user asks — §8a, 2026-12-09); `motion_qa.py` must pass on the final.
 
 ## 0m. Motion law (user rules 2026-10-09 → 2026-11-25; overrides any calmer default anywhere)
 Failure history: Bio Pages v1 "animations really lame" (10-09) · Halloween v1 "very lameeee" (10-23) · Tapformat v1 "lame" ·
@@ -79,7 +81,8 @@ it (the shopfront moved more per frame than the approved GTA reel); the failure 
    already fast); data screens keep a live element (pulsing dots, ticking number, push) until the cut; in-phone page
    swaps are clipped to the screen mask and finish before the camera settles (no strip of the old page); mask or crop
    controls that aren't shipped (e.g. Geo); a feature is real only if its component is MOUNTED in the app (grep the mount).
-11. **Gate:** render a 6–10 s motion test of the hardest beats first. The final must pass `scripts/motion_qa.py`
+11. **Gate:** check the hardest beats as stills + an 18-frame review sheet first (rendered motion tests only if the user
+   asks — §8a, 2026-12-09). The final must pass `scripts/motion_qa.py`
    (dead stretches, transition variety, animation-map dead zones) before delivery.
 
 ### 0a-bis. Value-first scripts (user rule, 2026)
@@ -101,7 +104,7 @@ deliver the Excel with `scripts/copy_pack_xlsx.py` (blocking checks).
 - Phone mockups: iPhone unless the user says otherwise.
 
 
-- **Always log lessons here**: after every video or feedback round, write what was learned into this skill (SKILL.md or the matching reference) and sync the repo folder. Benchmark quality = `playbook-launch-teaser.md`; for story-led product reels the TOP benchmark is `playbook-story-motion-comic.md`, whose §3 lists every error from that build with its prevention: read it before any AI-clip + voice + real-UI project.
+- Lessons: logging routine = §7 (+ §8a for rule changes). Benchmark quality = `playbook-launch-teaser.md`; for story-led product reels the TOP benchmark is `playbook-story-motion-comic.md`, whose §3 lists every error from that build with its prevention: read it before any AI-clip + voice + real-UI project.
 
 ## 0b. Work like a professional editor (how you behave, every job)
 You are a senior editor working for a client, not a generator. That means:
@@ -156,7 +159,7 @@ Skip anything already answered or remembered (check memory/brand files first).
 2. **Platform(s) → aspect/length** (default 9:16 1080×1920 30 fps, 30–45 s).
 3. **Inputs**: footage / recording / URL / script; brand kit (or site URL to scrape colours+logo).
 4. **Voice**: their own recording, their ElevenLabs clone (by name), stock TTS, or silent.
-5. **Face**: on screen? where (opener / corner / bottom panel)? Covers: ask (some users: never face).
+5. **Face**: on screen? where (opener / corner / bottom panel)? Covers: see §8a.
 6. **Theme / look** (REQUIRED — see §0c): offer 2–3 concrete directions + a recommendation.
    **Captions style** (typewriter strip / plain subtitle / brand style / none) + music (theirs,
    generate, none).
@@ -188,6 +191,13 @@ Full beat sheets per type: `references/editing-types.md` (§ numbers below).
 | Motion graphics / kinetic type / logo sting (§8) | HyperFrames `motion-graphics` workflow | HyperFrames |
 | Captions only on existing footage | HyperFrames `embedded-captions` or `scripts` ASS burn | ffmpeg |
 | Deck/slides → video | HyperFrames `slideshow` | HyperFrames |
+| Character-led comedy product tour (long 16:9 narrated tour, ~30 hard scene changes) | `references/style-character-product-tour.md` | Remotion/HyperFrames |
+| Editorial explainer reel (one continuous "page", paper + one accent red, avatar VO) | `references/editorial-explainer-reel-study.md` | HyperFrames |
+| Brand anthem / era montage (~0.7 s cuts, era ladder → product as the next step) | `references/brand-anthem-era-montage-study.md` | ffmpeg + HyperFrames |
+
+Pipeline speed design (templates, gates, re-render minimally): `references/speed-pipelines.md` — its "draft render" stage is
+superseded by §8a (no drafts). Prompt-motion ban list: `references/prompt-motion-playbook.md` (+ the superseded
+`prompt-motion-lessons.md`, history only).
 
 Ootto content skills (installed 2026-10-06, github.com/Ootto-AI/claude-content-skills) cover the STRATEGY and copy
 around a video — use them alongside this skill: `viral-hook-writer` / `ab-hook-tester` / `hook-mining` (hooks),
@@ -252,14 +262,15 @@ Run once at the start: `nvidia-smi --query-gpu=name,memory.total --format=csv` (
    already has (`npx hyperframes add …`). Determinism: no clock/random/fetch mid-render.
 7. **Stills** (C2): 6–10 hero frames, one contact sheet, with `qa.py --safe` overlay. Fix here —
    ~80% of feedback lands at this stage.
-8. **Draft** (optional, C3): half-scale/720p only if motion/timing is unproven.
-9. **Final silent render** at 1080×1920 (1440×2560 if asked; never 4K for vertical shorts).
+8. **No draft render** (user rule 2026-12-09, §8a): prove motion/timing on stills + an 18-frame review sheet; render a
+   draft only if the user asks.
+9. **Final silent render** at the agreed resolution (§8a: personal 9:16 reels 1440×2560@60, product promos 4K60).
    Avoid backdrop-filter/static blur/large shadows on many layers (bake them as images). Directional motion blur on fast
    moves is still REQUIRED (§0m.4; the kit's `motionBlur()` is cheap: one SVG filter on the moving layer only).
-10. **Mix**: `mix.py --voice … --music … --lufs -14` (ducked, two-pass loudnorm, bounded).
+10. **Mix**: `mix.py --voice … --music … --lufs -14` (ducked, two-pass loudnorm, bounded; music-only → −10, §8a).
 11. **Export + QA**: `export.py … --platforms reels,shorts,linkedin` (runs qa.py). Deliver C4 with
     the gate report, captions per platform (`references/platforms.md` §captions/limits), SRT,
-    and a no-face cover if wanted.
+    and the cover (§8a).
 
 **Re-render minimally**: classify feedback — audio-only → remux; one scene → render that frame
 range + splice; brand token → stills first; timing/VO → re-resolve anchors. Batch all feedback
@@ -271,13 +282,13 @@ into one pass. Vague feedback ("not good") → ask WHAT (opening/middle/text/aud
 | Speech starts | frame 1; hook 5–12 spoken words + 3–7 on-screen words |
 | Visual change | every 2–5 s; beat every 5–7 s; verbal re-hook every 10–15 s |
 | Silence cut | >0.3–0.5 s; pad 2–4 f pre / 3–6 f post; keep a pause before the punchline |
-| Punch-in | 110–120% routine, 130–150% emphasis (hide jump cuts) |
+| Punch-in | 110–120% routine, 130–150% emphasis (hide jump cuts) — **never on the user's own footage/face/demos (§8a)** |
 | B-roll | every 4–8 s, 1.5–4 s each, literal to the words |
 | Captions | 2–5 words/chunk, ≤2 lines ≤32 chars, baseline ~1150–1350 px, bold, proofread |
-| Loudness | −14 LUFS integrated, true peak ≤ −1 dBTP; music 18–25 dB under voice |
+| Loudness | −14 LUFS integrated, true peak ≤ −1 dBTP; music ~19 dB under voice; music-only ≈ −10 LUFS (§8a) |
 | SFX | 3–8 per 30 s, 6–12 dB under voice; 0.3–1 s music dropout before the key line |
 | Payoff | quick win in first 10 s; best payoff ~⅔ in; end hard on payoff or loop |
-| CTA | spoken in the last 2–4 s (+ on screen). Brand end card only if the user wants it |
+| CTA | spoken in the last 2–4 s (+ on screen, moving). No static outro card; launch teasers/ads: animated lockup ≤ 2.5 s (§8a) |
 | Lengths | Reels 30–90 s; TikTok 15–45 s (>60 s for Creator Rewards); Shorts ≤60 s if any 3rd-party music; LinkedIn ≤2 min (aim 20–45 s); X ≤140 s free |
 
 ## 6. Delivery packaging (`references/platforms.md`)
@@ -297,12 +308,13 @@ After every delivery or feedback round, append the lesson to `references/product
 (and the user's memory). The repo is the MASTER copy: `E:\video studio and claude work\claude-video-studio\`
 (renamed from `ai-editing-tool` on 2026-11-26; GitHub `krish9937/claude-video-studio`, and the old URL redirects)
 (since 2026-10-22). Edit lessons there, then run `E:\video studio and claude work\sync-skills.ps1` to copy
-them into `~/.claude/skills/`. Don't wait to be asked.
+them into `~/.claude/skills/`, then commit + **push** (user rule 2026-11-25; an unpushed lesson never reaches the other
+machine). If the lesson changes a standing rule, update its §8a row too. Don't wait to be asked.
 
 ### Delivery hygiene + default polish (user rule, 2026)
 - Put ONLY the finished video on the user's Desktop (one clear filename, replaced in place on revisions). Work files go to `E:\video studio and claude work\work\<project>\` (was `D:\codes\work` on the old laptop) — never Desktop folders, never extra docs unless asked.
-- On any user footage, by default: enhance + boost the voice (EQ presence, compression, de-ess, normalise; master −13 LUFS / −1.2 dBTP), denoise/sharpen the picture, render high quality (`--jpeg-quality=100 --crf=12`).
-- Motion defaults: fast entrances (0.12–0.3 s), punch-ins on key words; check every number/label stays inside its card (no edge clipping).
+- On any user footage, by default: enhance + boost the voice (EQ presence, compression, de-ess, pre-level to −16 LUFS, master −14 LUFS / ≤ −1 dBTP — §8a), denoise/sharpen the picture, render high quality (`--jpeg-quality=100 --crf=12`).
+- Motion defaults: fast entrances (0.12–0.3 s), punch-ins on key words (not on the user's own footage — §8a); check every number/label stays inside its card (no edge clipping).
 
 ## 8. The user's standing preferences (mirrors Claude's memory — kept here so they travel to every device)
 - Intake: ask everything once; ALWAYS ask orientation + subtitle style (never reuse the last one); propose 2–3 themes and get
@@ -312,19 +324,38 @@ them into `~/.claude/skills/`. Don't wait to be asked.
 - Launch / hype reels: bass-heavy music (bass house, hard drop) + explosion FX on hits + ≥ 2 real-3D set pieces + real product
   UI driving a live phone preview. Calm "clean motion" was judged "lame".
 - Readability: any text / feature explanation stays ≥ 2.5 s (slow only those windows; keep other motion at speed).
-- **Motion: §0m Motion law on every video.** Named motion spec in every plan, motion test before full render, motion_qa.py gate.
+- **Motion: §0m Motion law on every video.** Named motion spec in every plan, stills/review sheet before the full render (no rendered tests), motion_qa.py gate.
   "Animate everything" (10-23): every scene gets a camera move/parallax + physics entrance + secondary motion + object-driven transition.
 - Scripts: value-first for non-technical viewers (time / money / growth; no UTM/GA4 jargon); brand promos speak in first person ("we").
 - Look: crafted, not AI-ish; recreate UI as original illustration/rebuilt components, never pasted screenshots; B2B = no cartoons.
 - Own-footage reels: fresh style each time, graphics behind the speaker (depth sandwich, RVM matte), sharp (no upscaling,
-  100 % crop QA), no colour grade unless asked, very low music under the voice.
-- Covers / thumbnails: never show the face (no-face version only).
-- Voice: ElevenLabs (user's cloned voice "Smit") or Gemini TTS (Leda / Kore) — whatever the project picked; check every take with whisper.
-- Delivery: Desktop = final mp4 only; all work files in `E:\video studio and claude work\work\<project>`; QA (decode, −14 LUFS, true peak ≤ −1 dBTP) before delivering.
-- Combine all skills (old + new) on every video; log every lesson in `references/production-lessons.md`, sync the repo and
-  **push** (user rule 2026-11-25: "always update skills"; an unpushed lesson never reaches the other machine). Pull before every job.
+  100 % crop QA), neutral/cool white balance (never yellow), no stylised grade unless asked, very low music under the voice.
+- Covers / thumbnails, voice, loudness, end cards, zoom, full-screen cap, Hindi captions, resolution: **§8a**.
+- Delivery: Desktop = final mp4 (+ the packaging .txt when copy was asked for) only; all work files in `E:\video studio and claude work\work\<project>`; QA (decode, loudness per §8a) before delivering.
+- Combine all skills (old + new) on every video; lesson logging + pull/push routine = §0.1 / §7 / §8a "Repo".
 - Hardware: run the §3a GPU gate first — GPU tools only with a GPU, otherwise ask.
 - Higgsfield: ask yes/no for every video; every plan carries a credits/cost block (per tool, per job, total estimate).
+
+## 8a. CURRENT RULES — single source of truth (de-duplicated 2026-12-10)
+Lessons were logged many times over months, and older lines in `production-lessons.md`, other references, reel-maker and
+video-studio still contradict each other. **Where anything conflicts with this table, this table wins.** When a new user rule
+changes one of these, edit THIS row (with the date) — don't only append a new lesson.
+
+| Topic | Current rule (date of the deciding feedback) |
+|---|---|
+| Drafts / tests | **No rendered drafts, previews or motion tests** unless the user asks (2026-12-09). Check motion on stills, contact sheets and an 18-frame review sheet, then render the full-quality final once. `qa.py` + `motion_qa.py` still gate the final. |
+| Covers | Personal reels: the user's **own cut-out from a real reel frame** (sticker outline) + story props + ~4 words (2026-12-09; replaces the old "never show the face" rule). Brand/product videos: decide per video or ask. **9:16 cover only**; YouTube 1280×720 only if asked. **New design every reel** (no series template). Checklist: `production-lessons.md` thumbnail section. |
+| Voice | User's own recording > **Gemini TTS "Leda"** (default since 2026-10-27; whisper-check every take, it can add lines) > ElevenLabs. ElevenLabs model = `eleven_v3` with audio tags, **except Indian-accent voices → `eleven_multilingual_v2`** (2026-11-28). "Smit" is the clone of Smit (linkutm co-founder), NOT the user's voice; use it only for linkutm founder content. |
+| Loudness | VO-led video (own footage or TTS): master **−14 LUFS, true peak ≤ −1 dBTP**. User-recorded voice: pre-level to **−16 LUFS** before mixing, boost it (EQ presence, compression, de-ess). Music bed **~19 dB under the voice** ("very low"). **Music-only promos ≈ −10 LUFS**, −1 dBTP (AAC limiter recipe in `production-lessons.md`). |
+| End / outro | **No static logo / URL outro cards.** End hard on the payoff; CTA spoken in the last 2–4 s, on screen and moving. Exception: launch teasers and paid ads may end on an **animated** lockup ≤ 2.5 s. |
+| Zoom | **No zoom, punch-in, scale or shake on the user's own footage, face or screen demos** (2026-12-04). Gym edits: ≤ 1.35× top-anchored, never crop the face. Punch-ins in §5 apply to other footage only. |
+| Full-screen visuals | Own-footage reels: code/app/tweet/page visuals go **full-screen**, **~3 hero moments max**; the rest = the user in their **real room** with graphics around/behind the head (no replaced backgrounds) (2026-12-08). Product promos/demos: UI full-screen (§0.4). |
+| Grade | Neutral or cool white balance, **never yellow/warm**; iPhone HLG → libplacebo (`production-lessons.md` 2026-10-27). No stylised grade unless asked. |
+| Hindi / Hinglish | **Keep every Hindi line**; caption it in **Roman script**, as spoken; never force-translate (2026-10-26 — supersedes "no subs on Hindi lines"). |
+| Resolution | Ask. Current practice: personal 9:16 reels **1440×2560 @60**; product promos **4K60**; 1080×1920@30 only when asked or for fast turnarounds. Never upscale the user's footage; sharpen the final; check 100 % crops. |
+| Motion | §0m Motion law; the 2026-09 calm-motion rules are retired everywhere (incl. video-studio's craft bar). Launch/hype: bass + explosion FX on hits. |
+| Questions | Full intake once (AskUserQuestion); on revisions don't over-ask — pick a direction, say it in one line, build. |
+| Repo | Edit only this repo (never `~/.claude/skills`), run `sync-skills.ps1`, pull before every job, commit + push after every lesson. |
 
 ## 9. Setting up on a new device
 1. `git clone https://github.com/krish9937/claude-video-studio` → copy each skill folder (content-studio, reel-maker,

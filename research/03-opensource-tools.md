@@ -283,7 +283,7 @@ Tip: run first with `--export json`/`--stats` (verify flags in `--help` per vers
 | **F5-TTS** | Code MIT, weights **CC-BY-NC-4.0** | Great cloning, non-commercial weights. |
 | **Coqui XTTS-v2** | **CPML (non-commercial)**; Coqui company closed | Cloning, 17 langs; avoid for commercial. Community fork `idiap/coqui-ai-TTS` maintains the code. |
 | Others to evaluate | — | Orpheus, Dia, Sesame CSM, IndexTTS2, Higgs Audio, VibeVoice — check each license. |
-For the user's projects, memory says **ElevenLabs (Smit voice) is the chosen VO** — use local TTS only for scratch/temp VO and timing drafts.
+For the user's projects the VO ladder is in content-studio SKILL §8a (own recording > Gemini "Leda" > ElevenLabs) — use local TTS only for scratch/temp VO and timing.
 
 ### 3.9 Music generation
 - **MusicGen / AudioCraft** (Meta): code MIT, **weights CC-BY-NC-4.0** → not for commercial videos. `pip install audiocraft`; GPU ~16 GB for medium.
