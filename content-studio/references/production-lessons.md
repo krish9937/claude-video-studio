@@ -896,3 +896,13 @@ A SCREEN-type visual (code editor, app UI, tweet or post, document or dictionary
 - Never let a moving prop (card) end its move on top of a heading; check the END position of every move in the review sheet.
 - Transcribe: transcribe.py takes positional `media out` (environment: "Recurring gotchas" at the top).
 - Review the full render with an 18-frame sheet before QA; every defect found (caption clipping, hidden counter, covered heading, label vs line) was invisible to `hyperframes check`.
+
+## 2026-12-10: voice casting the user "really liked" (linkutm "Scan for support", multi-character)
+The full process is in `references/voice-casting.md`, with `scripts/voice_search.py` and `scripts/voice_audition_eval.py`.
+- Cast one voice per role, searched in the shared library per role.
+- Audition on the REAL lines with v3 at stability 0 and emotion tags on every sentence.
+- Run the numeric pre-check (words, tags read aloud, pitch range in semitones), then the user picks by ear.
+- Two short rounds: the second follows their redirect.
+- Final cast: narrator Bella (wrxvN1LZJIfL3HHvffqe), Emma Verity (oW8bn5YtBB89X2nJ0DT9), IT guy James
+  (yBXjgyIwt8fF3slvxWZi), German man Marshal (nzeAacJi50IvxcyDnMXa), all on eleven_v3 at stability 0.
+- Gemini 3.8 flash TTS was tighter on timing but less expressive. Gemini 2.5 Pro TTS returned 429 (free quota used up).
