@@ -312,7 +312,7 @@ them into `~/.claude/skills/`, then commit + **push** (user rule 2026-11-25; an 
 machine). If the lesson changes a standing rule, update its §8a row too. Don't wait to be asked.
 
 ### Delivery hygiene + default polish (user rule, 2026)
-- Put ONLY the finished video on the user's Desktop (one clear filename, replaced in place on revisions). Work files go to `E:\video studio and claude work\work\<project>\` (was `D:\codes\work` on the old laptop) — never Desktop folders, never extra docs unless asked.
+- Deliver into ONE Desktop folder: `Desktop\Reels\<Reel-name>\` (mp4 + cover jpg + description/instagram .txt), one subfolder per reel (user 2026-12-10), replaced in place on revisions. Work files go to `E:\video studio and claude work\work\<project>\` (was `D:\codes\work` on the old laptop) — never Desktop folders, never extra docs unless asked.
 - On any user footage, by default: enhance + boost the voice (EQ presence, compression, de-ess, pre-level to −16 LUFS, master −14 LUFS / ≤ −1 dBTP — §8a), denoise/sharpen the picture, render high quality (`--jpeg-quality=100 --crf=12`).
 - Motion defaults: fast entrances (0.12–0.3 s), punch-ins on key words (not on the user's own footage — §8a); check every number/label stays inside its card (no edge clipping).
 
@@ -331,7 +331,7 @@ machine). If the lesson changes a standing rule, update its §8a row too. Don't 
 - Own-footage reels: fresh style each time, graphics behind the speaker (depth sandwich, RVM matte), sharp (no upscaling,
   100 % crop QA), neutral/cool white balance (never yellow), no stylised grade unless asked, very low music under the voice.
 - Covers / thumbnails, voice, loudness, end cards, zoom, full-screen cap, Hindi captions, resolution: **§8a**.
-- Delivery: Desktop = final mp4 (+ the packaging .txt when copy was asked for) only; all work files in `E:\video studio and claude work\work\<project>`; QA (decode, loudness per §8a) before delivering.
+- Delivery: `Desktop\Reels\<Reel-name>\` = final mp4 + cover + packaging .txt only (2026-12-10); all work files in `E:\video studio and claude work\work\<project>`; QA (decode, loudness per §8a) before delivering.
 - Combine all skills (old + new) on every video; lesson logging + pull/push routine = §0.1 / §7 / §8a "Repo".
 - Hardware: run the §3a GPU gate first — GPU tools only with a GPU, otherwise ask.
 - Higgsfield: ask yes/no for every video; every plan carries a credits/cost block (per tool, per job, total estimate).
@@ -344,7 +344,7 @@ changes one of these, edit THIS row (with the date) — don't only append a new 
 | Topic | Current rule (date of the deciding feedback) |
 |---|---|
 | Drafts / tests | **No rendered drafts, previews or motion tests** unless the user asks (2026-12-09). Check motion on stills, contact sheets and an 18-frame review sheet, then render the full-quality final once. `qa.py` + `motion_qa.py` still gate the final. |
-| Covers | Personal reels: the user's **own cut-out from a real reel frame** (sticker outline) + story props + ~4 words (2026-12-09; replaces the old "never show the face" rule). Brand/product videos: decide per video or ask. **9:16 cover only**; YouTube 1280×720 only if asked. **New design every reel** (no series template). Checklist: `production-lessons.md` thumbnail section. |
+| Covers | **No fixed cover type** (user 2026-12-10: "dont be stuck in one loop… if you think a particular type will be best, go with that"). Each reel: pick the archetype that best sells THIS story — user's cut-out from a reel frame + story props, one hero object close-up, chart cliff, real reel frame + marker circle, big number, artifact (receipt/document) — and never repeat the previous reel's type. Faces are allowed (old no-face rule retired 2026-12-09). Decide yourself, don't ask. ~2–5 words, inside y 300–1600, no real brand logos (use generic marks). **9:16 cover only**; YouTube 1280×720 only if asked. **New design every reel** (no series template). Checklist: `production-lessons.md` thumbnail section. |
 | Voice | User's own recording > **Gemini TTS "Leda"** (default since 2026-10-27; whisper-check every take, it can add lines) > ElevenLabs. ElevenLabs model = `eleven_v3` with audio tags, **except Indian-accent voices → `eleven_multilingual_v2`** (2026-11-28). "Smit" is the clone of Smit (linkutm co-founder), NOT the user's voice; use it only for linkutm founder content. |
 | Loudness | VO-led video (own footage or TTS): master **−14 LUFS, true peak ≤ −1 dBTP**. User-recorded voice: pre-level to **−16 LUFS** before mixing, boost it (EQ presence, compression, de-ess). Music bed **~19 dB under the voice** ("very low"). **Music-only promos ≈ −10 LUFS**, −1 dBTP (AAC limiter recipe in `production-lessons.md`). |
 | End / outro | **No static logo / URL outro cards.** End hard on the payoff; CTA spoken in the last 2–4 s, on screen and moving. Exception: launch teasers and paid ads may end on an **animated** lockup ≤ 2.5 s. |
