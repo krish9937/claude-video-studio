@@ -934,3 +934,15 @@ Cost points (check these on every story reel):
 4. UI scenes over blurred plates went nearly still (54-57, 62-64 s); stray cursor left at the caption at 58 s.
 5. Dated words ("this week") go stale before posting; write the date or "this month".
 6. Ends on the brand name only: add a one-line spoken CTA.
+
+## 2026-12-11: "2026: The Year QR Codes Went Rogue" (linkutm, Higgsfield-only news parody, 9:16 1440x2560@60, 48.5 s)
+- **Seed Audio presets ignore the prompt.** Raina/Soraya/Talia/Naomi (`--voice_type preset`) read their own stock demo lines ("Pancakes first...") even with the line quoted. Only prompt-described voices read your text. A described voice can change between jobs, so **generate the whole narration in ONE job** and cut it at sentence ends; that keeps the voice identical. Real cost ~5 credits for ~85 words (scales with length; `generate cost` says 0.1, which is wrong).
+- Seed Audio narration ran slower than a script budget (~95 words -> 40 s). `atempo 1.10` kept it natural. Budget 2.3 words/s for this voice, not 2.5+.
+- **Kling 3.0 pro sound-on dialogue in Indian English works first try** (4 of 4 lines, Whisper exact; "Bhai", "Arre" pronounced right). Native lip-sync, so dialogue shots play real-time: no DTW needed. 10 cr / 4 s, 12.5 / 5 s; sound off 8.75 / 5 s.
+- **Green phone screens: every GPT Image 2.6 frame obeyed "flat pure chroma green #00FF00, all four corners visible"**, and Kling kept them clean. Build each phone screen as its own HyperFrames comp (1080x2340) and composite: the user asked for code-built UI over AI UI.
+- **Kling may hide a hard cut inside a clip** (S7: phone teleports to the lens at 3.25 s). RIFE then morphs across it for 4 frames. Detect source frame diffs (> 15 and > 3x median) and snap sampling to the real frames at a cut; don't smooth phone-screen corners across it (neighbours within 60 px only). Sell the cut as a punch-in (flash + shake + whoosh) on a strong word.
+- **Faster RIFE: interpolate at source res with factor ceil(2.5 / speed), then upscale only the frames the film samples.** ~2.5x faster than upscale-all-then-RIFE-x5 on 1440x2560.
+- Needed one extra 5 s Kling continuation (start frame = last frame of the dialogue shot) so the closing narrator line had picture: plan a tail shot whenever a line follows the last dialogue.
+- GSAP: a `tl.set(..., 0)` hide followed by a show/fromTo also at exactly 0 left S1 and the first caption invisible in seeks. Don't hide what must be on frame 0; just leave it visible.
+- Small phones in medium shots can't carry a UI demo: zoom into the phone (blurred plate behind) and show the code-built UI full-frame on a tilting device for the product beat, timed so typing lands on "you change where it goes".
+- Ticker band at y 1880-2115 kept faces clear in every shot; a hero phone shoved at the lens still crossed it, so lift that shot (`y -300, scale 1.12` from the top) after the punch-in.
