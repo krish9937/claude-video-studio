@@ -946,3 +946,14 @@ Cost points (check these on every story reel):
 - GSAP: a `tl.set(..., 0)` hide followed by a show/fromTo also at exactly 0 left S1 and the first caption invisible in seeks. Don't hide what must be on frame 0; just leave it visible.
 - Small phones in medium shots can't carry a UI demo: zoom into the phone (blurred plate behind) and show the code-built UI full-frame on a tilting device for the product beat, timed so typing lands on "you change where it goes".
 - Ticker band at y 1880-2115 kept faces clear in every shot; a hero phone shoved at the lens still crossed it, so lift that shot (`y -300, scale 1.12` from the top) after the punch-in.
+
+## Rogue QR 2026 v2 (2026-12-11): "glitches", bad narration, no product demo
+- **Never hand-type clip times.** Black frames came from `data-start`/`data-duration` typed into index.html drifting from the timeline. Generate the stage HTML (gen_film.py) and visibility windows from timeline.json; one beats.json feeds screens, film and mix.
+- **Incoming shot must always cover the frame**: scale >= 1 (or rotate inside >= 1.4x). `scale 0.82` dives, `x:1000` whips and `rotationY 90` card flips all flash black edges.
+- **Phone hero from an in-shot phone = match-cut, not crossfade.** Device opaque from frame 1, sized/placed over the on-screen phone (measure it in a snapshot), which already shows the hero's first frame; only the background fades. A fading device reads as a double exposure.
+- **Result screens open finished and continue**: trim the screen video to its finished state when it appears in a 1 s window; the next shot's composite continues at the exact screen time (offset = trim + time already shown), never restarts.
+- **"Nothing on the phone while scanning"**: when the AI shot's screen faces camera but is unreadable, cut to a full-screen phone hero with a code-built camera viewfinder (paper + QR, brackets lock on the spoken word, result pill, tap).
+- **Product demo = rebuild the real app from its repo** (labels, stat cards, row anatomy, dialog/toast text); camera punch-ins follow the narration beats. Never invent domains: check what the app actually uses (lnkutm.me is the Bio host, not the short-link domain) or show a branded domain.
+- **Cut detector**: a hard cut is an isolated frame-diff spike; a run of spikes is a fast pan (snapping it to source frames makes it judder).
+- **Cutting a story breaks hooks**: re-read every line that promises it ("...wasn't even the weirdest") and trim the dialogue shot at an earlier word instead of regenerating.
+- **Gemini TTS auditions**: free tier gave 6 parallel takes then 429; space requests. Autonoe = bright, playful Indian-English recap voice (user rejected Seed Audio narrator as "very bad").
