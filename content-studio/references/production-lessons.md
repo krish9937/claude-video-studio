@@ -922,3 +922,15 @@ The full process is in `references/voice-casting.md`, with `scripts/voice_search
 - **HyperFrames on Windows: Chrome can crash mid-capture** ("Target closed" → render_cancelled_by_sighup) at random frames. Render with `HF_SEGMENTED_CAPTURE=true` + `--resume` in a retry loop (.cmd launched via Win32_Process Create).
 - **Objects stuck to a surface must not swim.** The user saw the printer sticker sliding. Per-frame ORB homography locked partly onto the moving hand/phone (22 px drift vs the adjacent button), on top of the AI clip's own ~7 px wobble. Fix (no regen): build ONE clean plate from frame 0 and move it only with the surface, using ECC affine on a region the actor never enters, smoothed over ±3 frames, with a feathered margin that covers the AI object's wobble. Result: 2.5 px, 0.44 px max step. Measure against the NEAREST static feature with subpixel template matching; a far reference shows false drift under camera zoom.
 - The retry loop doesn't survive a Chrome crash, because the console close kills the .cmd too. Relaunch the script; `--resume` didn't reuse segments here (it restarted from 0). Budget for 2 renders.
+
+## 2026-12-11: REVIEW of "Scan for support" (laptop side, frames + transcript + gates). Verdict 7.5/10
+Strong: true, surprising story (UK printer stickers + verified Heinz 2015 case), photoreal consistent AI cast, real-looking
+linkutm UI (edit QR -> "QR code updated", same code), loop ending (she scans again: "it's actually support"), -13.8 LUFS / TP -1.5.
+Cost points (check these on every story reel):
+1. The twist landed at 8.8 s and "this actually happened" at 11.4 s; the first 4 s were a mundane "printer's jammed".
+   Open on the twist (scan -> 18+ -> "That is not support") inside 2 s; the set-up can follow.
+2. 73 s with ~3 s of dead air (7.4-8.8, 37.7-39.2) and two proof cases; aim 55-60 s for a reel.
+3. Captions: unspoken words in grey over a bright office = low contrast; sit over the actors (not their own band).
+4. UI scenes over blurred plates went nearly still (54-57, 62-64 s); stray cursor left at the caption at 58 s.
+5. Dated words ("this week") go stale before posting; write the date or "this month".
+6. Ends on the brand name only: add a one-line spoken CTA.
