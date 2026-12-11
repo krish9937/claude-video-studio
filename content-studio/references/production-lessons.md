@@ -906,3 +906,14 @@ The full process is in `references/voice-casting.md`, with `scripts/voice_search
 - Final cast: narrator Bella (wrxvN1LZJIfL3HHvffqe), Emma Verity (oW8bn5YtBB89X2nJ0DT9), IT guy James
   (yBXjgyIwt8fF3slvxWZi), German man Marshal (nzeAacJi50IvxcyDnMXa), all on eleven_v3 at stability 0.
 - Gemini 3.8 flash TTS was tighter on timing but less expressive. Gemini 2.5 Pro TTS returned 429 (free quota used up).
+
+## 2026-12-11: AI-actor lip-sync + render reliability (linkutm "Scan for support", 73 s 9:16)
+- **Seedance 2.5 omni_reference lip-sync re-performs the line**: it re-voices it in a cloned voice, ~10-20 % faster, at 32 kHz and duller. Keep OUR casted take as the audio and **retime the picture to the voice**: DTW on log-mel (our take vs the clip audio), voiced frames only, bridge pauses, cross-check against Whisper word-END anchors, speed clamp 0.4-1.6x, ease ends (>=0.3x, never freeze/jump). Score candidate maps with face-tracked mouth motion vs the voice envelope; DTW won 5 of 6 shots.
+- **Upscale AI clips with `realesr-general-x4v3`**, NOT `realesrgan-x4plus`: ~1 s vs ~6 s a frame on a 3060 and less waxy. Blend 75/25 with lanczos+unsharp, then RIFE to 60 fps.
+- Composite a real QR onto an AI sticker with an ORB homography, blending only near-white pixels. It reads as printed. Occlusion by hand/phone is fine.
+- **Long jobs and renders: launch detached with `Invoke-CimMethod Win32_Process Create`**. A harness background shell is reaped under memory pressure, and a Start-Process child dies when the waiting tool call hits its 10-min timeout (`render_cancelled_parent_exited`). Poll in <=8 min waits.
+- Heavy GPU batches: run in foreground chunks of 2 shots (<10 min each) rather than one long background job.
+- GSAP `tl.call` doesn't fire on seek: drive state (counters, typing, swaps) from an `onUpdate` driver.
+- Lint `duplicate_media_discovery_risk`: repeated `<img>` with the same src. Use CSS `background:url()` for plates, or distinct file copies.
+- motion_qa "nearly still" fires on UI scenes over blurred plates. Give them a real push-in (scale ~1.06, transformOrigin near the top so toasts don't hit the logo) plus a plate parallax. Snapshot the toast moment after any camera change.
+- Copy pack: never promise a lead magnet that doesn't exist ("comment X for the checklist").
