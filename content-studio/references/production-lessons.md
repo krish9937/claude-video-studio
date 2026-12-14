@@ -1002,3 +1002,17 @@ Cost points (check these on every story reel):
   while typing). Use push >= 1.10 and idle rot >= 1.5 deg / y >= 24 px on large flat panels.
 - **Synth music bed works for a VO reel**: 122 BPM bass house in numpy (kick, off-beat sub, clap, hats, stabs) with a
   drop-out on the hero hit and the bass back on the payoff word; SFX hand-placed on every visual hit (~60). 0 credits.
+
+## 2026-12-14 - krish.dothings v1 "very bad" -> v2 Hinglish, 15 scenes (feedback)
+- v1 (one off-white "Wall" world, English VO, typed command-line captions) was called **"very bad... visuals are bad, I want
+  a lot of different visuals and effects"**. For faceless explainer reels: a NEW scene + colour field + effect on every line
+  (~2.5 s each, 15 scenes / 40 s), bright saturated backgrounds, big kinetic type, word-pop captions. One calm world = boring.
+- Faceless personal reels: ask the language. User wanted **Hindi with a little English (Hinglish)**.
+- **Cartesia Hinglish**: send the script in **Devanagari with English words in Latin** + `language: "hi"`; Roman-Hinglish
+  input read worse (Whisper garbled more). Pass text via a UTF-8 file (`@file`), never as a PowerShell argument. Whisper
+  `small` drops whole segments on Hindi: verify takes with `medium` + word_timestamps before choosing.
+- Pause inserts into a take: SORT the insert points (unsorted inserts duplicated audio: 40 s became 55 s).
+- hookscore.py is English-only (Hinglish hook scored 30): don't put its number on screen for a Hindi line.
+- HyperFrames: a clip-path `circle()` tween on a scene did nothing in render (scene stayed blank 4 s). Drive clip-path from a
+  proxy object with onUpdate setting `style.clipPath`. Inline-block per-char typeOn wraps mid-word: one typeOn per line.
+  Shatter of a scene's child: raise that scene's zIndex and make its bg transparent so the next scene shows under the debris.

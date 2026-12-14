@@ -8,11 +8,12 @@ key = os.environ.get("CARTESIA_API_KEY") or dict(l.strip().split("=", 1) for l i
 ap = argparse.ArgumentParser()
 ap.add_argument("voice"); ap.add_argument("out"); ap.add_argument("text")
 ap.add_argument("--model", default="sonic-3"); ap.add_argument("--speed", type=float, default=None)
-ap.add_argument("--emotion", default=None); ap.add_argument("--volume", type=float, default=None)
+ap.add_argument("--emotion", default=None); ap.add_argument("--lang", default="en"); ap.add_argument("--volume", type=float, default=None)
 a = ap.parse_args()
+if a.text.startswith("@"): a.text = pathlib.Path(a.text[1:]).read_text(encoding="utf-8").strip()
 
 body = {"model_id": a.model, "transcript": a.text, "voice": {"mode": "id", "id": a.voice},
-        "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 48000}, "language": "en"}
+        "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 48000}, "language": a.lang}
 gc = {}
 if a.speed: gc["speed"] = a.speed
 if a.emotion: gc["emotion"] = a.emotion
