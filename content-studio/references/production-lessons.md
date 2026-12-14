@@ -980,3 +980,25 @@ Cost points (check these on every story reel):
 - User asked about cost and doing it natively: motion-design is fully native; self-install needs a video model for the
   photoreal "moves by itself" look (native = 2.5D cut-outs or 3D rebuild); a realistic AI talking person cannot be made
   natively. Lead with the native option and state the trade-off.
+
+## 2026-12-14 - krish.dothings faceless reel "Nobody edited this reel." (Cartesia voice, no Higgsfield)
+- **Script asks load content-studio too.** I wrote the first script with only ig-reel; the user asked "did you load the
+  claude skill?". Any script/plan request = pull the repo + script-craft.md + value-scripting.md before writing.
+- **Never claim a number the user can't back.** "Forty videos" (from counting memory notes) was removed by the user
+  ("I don't have 40 videos data"). Only say numbers you measured this session (hook score, note count) or the user gave.
+- **Cartesia TTS** (user key, `sk_car_...`): `scripts/cartesia_tts.py` (POST /tts/bytes, Cartesia-Version 2025-04-16,
+  model sonic-3, wav 48k). Account had no cloned voices, only the shared library (`GET /voices?q=`). Indian voices:
+  Krishna (Indian English), Rohan (Hindi-listed, reads English well; user's pick). **`speed` on sonic-3 made the take
+  LONGER and slurred words**; leave speed default and tighten pauses in the edit. Takes vary a lot: generate 2-4,
+  Whisper-check each ("grays its hook", "DME skill", "notes are my taste" were all rejects), pick the clean one.
+  Whisper hears Indian "reel" as "real": flag it for the user's ear, don't regenerate for it.
+- **faster-whisper CUDA broke** on the RTX 3060 (cublas64_12.dll missing) -> `device="cpu", compute_type="int8"` works.
+- **"Faceless" means none of the user's face anywhere**, including tiles of their old reels: drop those frames.
+- **Typed captions: toggle `display`, not autoAlpha, per character.** Hidden-but-laid-out chars made the caption bar
+  full width with an empty box before the text typed in.
+- **Zooming a whole grid from 8x to show "one becomes many" rendered BLANK mid-move.** Use a separate full-frame hero
+  element that tweens left/top/width/height into its grid slot while the other tiles pop in.
+- **motion_qa counts pixels, not intent:** a 0.6 deg idle + 1.05 push on a big white terminal still FAILED (frozen 1.35 s
+  while typing). Use push >= 1.10 and idle rot >= 1.5 deg / y >= 24 px on large flat panels.
+- **Synth music bed works for a VO reel**: 122 BPM bass house in numpy (kick, off-beat sub, clap, hats, stabs) with a
+  drop-out on the hero hit and the bass back on the payoff word; SFX hand-placed on every visual hit (~60). 0 credits.
