@@ -1016,3 +1016,19 @@ Cost points (check these on every story reel):
 - HyperFrames: a clip-path `circle()` tween on a scene did nothing in render (scene stayed blank 4 s). Drive clip-path from a
   proxy object with onUpdate setting `style.clipPath`. Inline-block per-char typeOn wraps mid-word: one typeOn per line.
   Shatter of a scene's child: raise that scene's zIndex and make its bg transparent so the next scene shows under the debris.
+
+## 2026-12-14 — krish.dothings v3 "Maine naya editor hire kiya" (Hinglish office comedy, ElevenLabs)
+- Hindi/Hinglish ElevenLabs casting: search shared voices with Hindi + male filters, audition 10 takes on the REAL hook lines
+  with eleven_multilingual_v2 (stab .35 / sim .9 / style .65 / boost), Devanagari script with English words in Latin. Whisper
+  medium (hi) + pitch range as a numeric pre-check; the user picks by ear ("Bunty - Punchy" won).
+- Full takes run ~25 % long vs. the word budget: generate 3 takes, keep the one whose transcript is complete, then
+  tighten.py (silencedetect −38 dB; cap pauses 0.3 s, 0.45 s for >1 s pauses) + atempo 1.07: 71 s → 58 s, still natural.
+- Comedy-reel structure that fills 58 s without dead air: running gag (HR "formalities 1/4–4/4" tracker), physical office props
+  (lanyard ID card on a pendulum, envelope flap, rubber stamps with ink splat + shake, torn paper, filing-cabinet slam,
+  whiteboard duster), the real v1 frame on a phone for the "day one was bad" beat, loop back to the opening ID card.
+- HyperFrames gotchas (new): typeOn spans wrap mid-word inside a bubble → one typeOn per line with white-space:nowrap;
+  a fromTo with immediateRender:false leaves the element in its END state before the tween → also gsap.set the start state
+  (whiteboard text, underline, comments showed early); clip-path inset() reveals via a proxy + onUpdate (same as circle()).
+- motion gate caught a 1.5 s dead zone while the comment box waited for the spoken keyword → every hold needs a push on the
+  panel + a pulsing CTA element, even when idle() runs on the parent rig.
+- PowerShell Out-File -Encoding utf8 writes a BOM that crashes caption.py (cp1252) → write with UTF8Encoding($false).
