@@ -957,3 +957,16 @@ Cost points (check these on every story reel):
 - **Cut detector**: a hard cut is an isolated frame-diff spike; a run of spikes is a fast pan (snapping it to source frames makes it judder).
 - **Cutting a story breaks hooks**: re-read every line that promises it ("...wasn't even the weirdest") and trim the dialogue shot at an earlier word instead of regenerating.
 - **Gemini TTS auditions**: free tier gave 6 parallel takes then 429; space requests. Autonoe = bright, playful Indian-English recap voice (user rejected Seed Audio narrator as "very bad").
+
+## Shaking phone screens on green-screen AI clips (2026-12-14) -> `scripts/screen_track.py`
+- **Symptom** (every reel with a code-built screen on a Kling green phone): the inserted screen shakes against the hand.
+- **Cause**: geometry re-detected every frame from the green key (contour -> 4 corners). Fingers over the edge, rounded
+  corners, compression, 2x upscale and RIFE in-between frames move the "corners" a few px per frame; a 5-frame mean
+  (0.07 s) does not remove it. Rogue QR log: up to 6.6 px corner steps at 1440x2560.
+- **Fix**: `screen_track.py` - Lucas-Kanade features on the bezel ring, one **similarity** transform per real source
+  frame (a full homography over-fits and amplifies noise at the far corners), green-key quad used only as a slow
+  drift reference (0.5 s), light smoothing, Catmull-Rom to any output time. Matte still from each frame's green.
+- **Measured** on the Rogue QR clips (p95 corner jerk, source px; includes real hand acceleration):
+  S10 2.5 -> 0.5, S8 4.5 -> 1.3, S9 4.7 -> 2.4, S5 3.3 -> 2.4, S3 7.6 -> 5.4 (fast thrust at camera). 0 track losses.
+- **Use**: track on the ORIGINAL clip frames (before upscale/RIFE), then `quad_at(quads, clip_time * fps, sx, sy)` per
+  output frame. `python screen_track.py report <clip>` before compositing; check a 100% crop.
