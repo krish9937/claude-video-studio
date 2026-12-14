@@ -10,6 +10,8 @@ answer one round of questions and approve a contact sheet. Everything else is yo
 
 Skill folder = `$CS` (this directory). Scripts: `$CS/scripts/` (Python 3, need ffmpeg; run
 `python $CS/scripts/cs_env.py` once to see what's installed). Deep references: `$CS/references/`.
+**Phone/laptop screen inserts on green screens (AI or filmed clips): always `scripts/screen_track.py`** (rigid track on the
+clip's real frames + slow drift correction + interpolation). Per-frame green-corner detection makes the screen shake.
 Studied playbooks to apply on every build: `references/prompt-motion-playbook.md` (brief skeleton + ban list),
 `references/snapcn-lessons.md` (camera-as-world, motion blur, measured text motion, HyperFrames recipes §6) and
 `references/openmontage-lessons.md` (word budget, captions vs headlines, voice cues, sound polish, render QA).

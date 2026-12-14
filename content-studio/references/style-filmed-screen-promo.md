@@ -12,7 +12,7 @@ colours, own characters, own story). Capability VERIFIED: test comp
 | Name | What it is | How we build it |
 |---|---|---|
 | **Screen-in-camera / screen-in-scene** (a.k.a. "filmed screen", "monitor shot") | The video plays on a real device that is filmed, so viewers see the room, the bezel, reflections | Best: play the render full-screen on a laptop and film it with a phone. Fallback: CSS-3D laptop (`perspective` + `rotateX`) in a lit room plate |
-| **Screen replacement / screen insert** | Replacing a filmed device's screen with your render (corner-pin / 4-point track) | ffmpeg `perspective` filter or Remotion `matrix3d` on a filmed plate with a green/blank screen; track corners if handheld |
+| **Screen replacement / screen insert** | Replacing a filmed device's screen with your render (corner-pin / 4-point track) | ffmpeg `perspective` filter or Remotion `matrix3d` on a filmed plate with a green/blank screen; **handheld or AI clip: `scripts/screen_track.py`** (rigid track on the real frames; never per-frame green-corner detection, it shakes) |
 | **Handheld camera simulation** ("camera shake", "phone-cam look") | Small irregular drift, roll and slow push | Sum of 2–3 slow sines on x/y/rotation (≤6 px, ≤0.5°) + 0.5%/s zoom. Never random per-frame jitter |
 | **Hero object / object-led storytelling** | One object carries the whole story and changes state with each beat | A single glossy coin/blob/card whose SIZE + NUMBER change; never cut away from it |
 | **Count-up / count-down ticker** ("rolling number", "odometer") | Numbers animate to their value | `Math.round(interpolate(t, …, easeOut))` with `toLocaleString` |
