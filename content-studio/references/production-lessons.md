@@ -970,3 +970,13 @@ Cost points (check these on every story reel):
   S10 2.5 -> 0.5, S8 4.5 -> 1.3, S9 4.7 -> 2.4, S5 3.3 -> 2.4, S3 7.6 -> 5.4 (fast thrust at camera). 0 track losses.
 - **Use**: track on the ORIGINAL clip frames (before upscale/RIFE), then `quad_at(quads, clip_time * fps, sx, sy)` per
   output frame. `python screen_track.py report <clip>` before compositing; check a 100% crop.
+
+## 2026-12-14 - Basics learned from 3 skill packs + "ask what to use" rule
+- Studied `ai-ugc`, `self-install-reel`, `motion-design-studio` (zips in the laptop's Downloads). Distilled into
+  `basics-motion-design.md` (native motion/sound/render basics, 0 credits), `playbook-self-install.md` (paid Route A
+  ~40-45 Higgsfield credits vs native Route B), `basics-ugc-realism.md` (real-creator measurements, voice direction,
+  pause cuts, dry chain, iPhone look; AI personas only on request). Each file ends with its conflicts vs SKILL 8a.
+- User rule: "before creating anything ... always ask user what to use and what not to" -> SKILL 0d tool menu + 8a Tools row.
+- User asked about cost and doing it natively: motion-design is fully native; self-install needs a video model for the
+  photoreal "moves by itself" look (native = 2.5D cut-outs or 3D rebuild); a realistic AI talking person cannot be made
+  natively. Lead with the native option and state the trade-off.

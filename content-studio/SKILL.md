@@ -154,6 +154,18 @@ If the client says "just do it / you decide", state the theme you chose in one l
   representative job and multiply by the number of jobs + retakes; say "estimate" and show the per-job figure.
   Also list ElevenLabs (TTS characters / music seconds / SFX) and Gemini TTS (free-tier requests) when used.
   If a tool isn't used, say "0 credits". This overrides any skill default that says not to pre-estimate cost.
+- **Tool menu: what to USE and what NOT to use** (user rule, 2026-12-14) — before creating ANYTHING, every project, show
+  the user a short menu and let them tick use / don't use for each line. Never assume; a previous project's answer does
+  not carry over. Recommend one setup and say why, with the cost of each line:
+  1. **Code only (native, free)**: HyperFrames / Remotion / Three.js / Python + ffmpeg, code-built motion, synthesized SFX.
+  2. **Free LOCAL AI models** (no account, runs on this machine, most need a GPU, see §3a): faster-whisper, background
+     removal / RVM matte, Kokoro/Piper TTS, ESRGAN upscale, ACE-Step music, Wan 2.2.
+  3. **Paid AI services** (credits/money): Higgsfield (image/video), ElevenLabs (voice, music, SFX), Gemini TTS, VidLab,
+     Kling, HeyGen. Name the exact model + per-job cost.
+  4. **Real inputs**: the user's own footage / voice / photos / app recordings, licensed stock or music.
+  5. **AI people** (generated presenters, personas, face swaps): OFF unless the user asks; needs AI-content labels.
+  Write the answer into `project.md` ("Tools: use ... / don't use ...") and follow it for the whole project; if a step
+  later needs a tool that was marked "don't use", stop and ask, never swap silently.
 
 ## 1. Intake — ONE round, defaults pre-filled (ask the user; in Claude Code use AskUserQuestion, ≤4 per call)
 Skip anything already answered or remembered (check memory/brand files first).
@@ -166,6 +178,7 @@ Skip anything already answered or remembered (check memory/brand files first).
    **Captions style** (typewriter strip / plain subtitle / brand style / none) + music (theirs,
    generate, none).
 7. **Must-say facts + CTA wording**, and hard "don'ts".
+8. **Tool menu** (§0d): what to use / not use (code only, free local AI, paid AI, real inputs, AI people).
 Then write `project.md` (brief, decisions, checkpoint log) next to the work and restate the brief
 in 4–6 lines. For anything paid or long, wait for an explicit go.
 
@@ -190,7 +203,10 @@ Full beat sheets per type: `references/editing-types.md` (§ numbers below).
 | Motion showreel / capability hype / brand sizzle (music-only beat-cut montage: decode intro, word-per-beat, dot grids, particles, 3D blobs, UI assembly, HUD overlay) | `references/style-motion-showreel.md` (structure, technique names, rules) | Remotion/HyperFrames; WebGL only for 3D blobs |
 | **Depth sandwich** (graphics BEHIND the speaker over the real room; carousels, text behind the head, finger trace; RVM matting) | `references/style-depth-sandwich.md` | HyperFrames registry + RVM |
 | **Thought projection / mind-map** (speaker cut-out with white outline, sketches/equations/charts bursting behind them; user favourite 2026-10) | `references/style-thought-projection.md` | HyperFrames + remove-background |
-| Motion graphics / kinetic type / logo sting (§8) | HyperFrames `motion-graphics` workflow | HyperFrames |
+| Motion graphics / kinetic type / logo sting (§8) | HyperFrames `motion-graphics` workflow + `references/basics-motion-design.md` | HyperFrames |
+| **Product motion film / app launch spot / 3D brand reveal** (one tracked object, one action + consequence, beat table, contact sounds) | `references/basics-motion-design.md` (READ for every code-built video: curves, frame maths, re-parenting, sound sync, audit) | HyperFrames / Three.js / Python, 0 credits |
+| **"Watch it install itself" reel** (job/step photos animate, parts move into place by themselves; any trade, assembly, set-up) | `references/playbook-self-install.md` (Route A paid: Higgsfield Wan 3.0 480p first+last frame ~40-45 cr; Route B native: 2.5D cut-outs or 3D rebuild, 0 cr) | ask route first |
+| **UGC / phone-native talking video, AI creator, reaction hook** | `references/basics-ugc-realism.md` (real-creator numbers, voice direction, pause cuts, dry chain, iPhone look, hook rules; AI personas only on request) | ffmpeg + whisper native; VidLab/ElevenLabs/Kling only if picked |
 | Captions only on existing footage | HyperFrames `embedded-captions` or `scripts` ASS burn | ffmpeg |
 | Deck/slides → video | HyperFrames `slideshow` | HyperFrames |
 | Character-led comedy product tour (long 16:9 narrated tour, ~30 hard scene changes) | `references/style-character-product-tour.md` | Remotion/HyperFrames |
@@ -215,6 +231,9 @@ default engine), `video-studio` (Remotion pipeline + LEARNINGS), `motion-broll` 
 morphing B-roll for talking heads).
 
 ## 3. Tool selection (open-source first)
+The user's §0d tool menu answer OVERRIDES these defaults (a tool marked "don't use" is never used).
+Basics learned 2026-12-14 (read before planning): `references/basics-motion-design.md` (motion + sound + render QA, all
+native), `references/basics-ugc-realism.md` (talking-video realism numbers), `references/playbook-self-install.md`.
 Defaults (details + commands: `references/tools-opensource.md`; paid APIs: `references/tools-ai-apis.md`):
 - `references/tools-craft-suite.md` — FilmCraft / LightCraft / PhotoCraft (headless CLI + MCP: grading, ducking, captions, covers, PSD templates) and ArtCraft 3D-blocking → image-to-video technique.
 - **Compose**: HyperFrames (HTML+GSAP, Apache-2.0, `npx hyperframes`) → Remotion if a Remotion
@@ -337,6 +356,8 @@ machine). If the lesson changes a standing rule, update its §8a row too. Don't 
 - Combine all skills (old + new) on every video; lesson logging + pull/push routine = §0.1 / §7 / §8a "Repo".
 - Hardware: run the §3a GPU gate first — GPU tools only with a GPU, otherwise ask.
 - Higgsfield: ask yes/no for every video; every plan carries a credits/cost block (per tool, per job, total estimate).
+- Tools (2026-12-14): before creating anything, ALWAYS ask what to use and what NOT to use (§0d tool menu: code only /
+  free local AI / paid AI / real inputs / AI people). Never assume, never carry over, never swap silently.
 
 ## 8a. CURRENT RULES — single source of truth (de-duplicated 2026-12-10)
 Lessons were logged many times over months, and older lines in `production-lessons.md`, other references, reel-maker and
@@ -357,6 +378,7 @@ changes one of these, edit THIS row (with the date) — don't only append a new 
 | Resolution | Ask. Current practice: personal 9:16 reels **1440×2560 @60**; product promos **4K60**; 1080×1920@30 only when asked or for fast turnarounds. Never upscale the user's footage; sharpen the final; check 100 % crops. |
 | Motion | §0m Motion law; the 2026-09 calm-motion rules are retired everywhere (incl. video-studio's craft bar). Launch/hype: bass + explosion FX on hits. |
 | Questions | Full intake once (AskUserQuestion); on revisions don't over-ask — pick a direction, say it in one line, build. |
+| Tools | **Ask what to use and what NOT to use before creating anything, every project** (2026-12-14): §0d tool menu (code only / free local AI / paid AI / real inputs / AI people). Recommend + cost per line; record in `project.md`; never carry over, never swap silently. Basics: `basics-motion-design.md`, `basics-ugc-realism.md`, `playbook-self-install.md`. |
 | Repo | Edit only this repo (never `~/.claude/skills`), run `sync-skills.ps1`, pull before every job, commit + push after every lesson. |
 
 ## 9. Setting up on a new device
