@@ -1052,3 +1052,12 @@ Cost points (check these on every story reel):
 - **fill_green gotcha:** the leftover-green fill (secondary screens -> navy) also eats GREEN UI elements (check marks, "Done" text). Use teal/orange UI accents or fill only outside the tracked quad.
 - **Credit the real tools on screen when the cut VO drops them** (Higgsfield shown as a task-list step) - the user asked for Higgsfield to be mentioned.
 - Thumbnails of the reel inside chat cards: run fill_green on them too, or they show raw green screens.
+## 2026-12-15 — krish.dothings v6 "Reel banti hai khud" (rebuilt after v5 "bad, boring, screen errors")
+- **Fix for "boring + screen errors":** no generated devices with green screens at all. UI built full-frame in code (terminal, timeline, IG comments); AI footage only of OBJECTS doing the job by themselves (typewriter, brush, record player, projector, mic, CRT, giant Enter key), all from one shared look string (cream studio + one accent colour). 9 Nano Banana Pro keyframes (2 cr each) + 7 Kling 4.0 3–5 s clips + 1 Seedance 2.5 720p clip, ALL in parallel Start-Job: ~140 credits total.
+- **Each spoken task word = a full-screen clip + 3D extruded label with a check** (script / captions / music / render), cut on the word time from words.json. Reads as "work being done" without any fake screen.
+- **Find the hit frame of an AI clip with frame-difference (cv2 absdiff argmax)** and set data-media-start so the impact lands on the spoken word (Enter key at 1.2 s → 15.15 s).
+- **Waveform from the real VO**: precompute RMS at 30 Hz to rms.js and drive bars from a proxy tween's onUpdate (seek-safe).
+- **MK.rewrite keeps text on one line** → long replacements overflow. For a two-line swap use a second element + crunch.
+- **MK.drop on a nested element snapped wrong in snapshots**; a plain fromTo with immediateRender:false was reliable.
+- **Hook frame 0 must already show a word**: don't autoAlpha-hide the first word of a typed headline at t=0.
+- **Prompt typing = near-still 2 s window** in motion_qa: add idle float + slow scale on the typed box.
