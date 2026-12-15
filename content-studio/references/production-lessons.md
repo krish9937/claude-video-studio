@@ -1032,3 +1032,11 @@ Cost points (check these on every story reel):
 - motion gate caught a 1.5 s dead zone while the comment box waited for the spoken keyword → every hold needs a push on the
   panel + a pulsing CTA element, even when idle() runs on the parent rig.
 - PowerShell Out-File -Encoding utf8 writes a BOM that crashes caption.py (cp1252) → write with UTF8Encoding($false).
+
+## 2026-12-15 — "bad visuals for ~15 reels, only Higgsfield ones were good" → Visuals law §0v
+- Diagnosis: one flat HTML/CSS grammar for every reel (cards, colour fields, stickers, stamps, word-pop captions); only the
+  setting and colours changed. Gates (qa/motion_qa) all PASSED while the user rejected the look: the gates measure motion,
+  not taste. "Office look" was approved in words and never seen as a frame. "Real images allowed" was ignored.
+- Fix (now SKILL.md §0v + §8a "Visuals"): 2–3 real style frames in different mediums, picked by the user before any build;
+  code-only flat vector is the last resort; real/AI pixels carry the world; start from a visual idea, not the motion kit;
+  compare against approved benchmarks before delivering.

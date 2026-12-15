@@ -49,6 +49,26 @@ Exception: **glossary reels use ONLY the glossary page's own featured-art theme 
 10. **Motion law (§0m) is non-negotiable.** Every plan carries a named beat-by-beat motion spec; the
    hardest beats are checked as stills / an 18-frame review sheet before the full render (no rendered motion test unless the
    user asks — §8a, 2026-12-09); `motion_qa.py` must pass on the final.
+11. **Visuals law (§0v) comes BEFORE the motion law.** Motion can't rescue flat pictures. No build starts until the user has
+   picked one of 2–3 real **style frames**.
+
+## 0v. Visuals law (user 2026-12-15: "are you making bad visuals from like past 15 reels… you only made good video while using
+higgsfield… you are stuck in the skill and can't think out of the box")
+What went wrong: roughly 15 personal reels in a row were built from the same flat HTML/CSS grammar (white rounded cards, flat
+colour fields, Inter Tight + mono labels, stickers, stamps, word-pop captions). Only the setting and the colours changed. Every
+one passed qa.py + motion_qa.py and the user still rejected the look. The approved videos (momo-truck comic, GTA crew, thig
+explainer, Scan-for-support) all had **rich generated or real pixels**: characters, light, texture, depth.
+1. **Style frames first.** Before any script-to-scene build, make 2–3 real full-resolution style frames in DIFFERENT visual
+   mediums (e.g. Higgsfield/AI image world, real photo/stock composite, 3D-render look, real screen capture on a filmed
+   device). Use real images, not code mock-ups. The user picks one or rejects all. Approving a theme in words is NOT approval.
+2. **Code-only flat vector is the LAST resort, never the default.** If the user says "no Higgsfield / code only", say plainly
+   that code-only visuals look flat and offer real photos/stock/real captures as the visual layer. Code = captions, UI,
+   overlays, compositing.
+3. **When the user allows real images or AI, use them for the world itself**, not just one inserted frame.
+4. **Don't start from the motion kit.** Start from a visual idea or a reference worth watching. The kit is for executing a
+   design, not choosing one. Never reuse the previous reel's medium.
+5. **A QA PASS is the minimum, not proof of quality.** The gates measure motion, not taste. Before delivery, compare a frame
+   side by side with the user's approved benchmarks. If it's not in their league, say so instead of delivering.
 
 ## 0m. Motion law (user rules 2026-10-09 → 2026-11-25; overrides any calmer default anywhere)
 Failure history: Bio Pages v1 "animations really lame" (10-09) · Halloween v1 "very lameeee" (10-23) · Tapformat v1 "lame" ·
@@ -366,6 +386,7 @@ changes one of these, edit THIS row (with the date) — don't only append a new 
 
 | Topic | Current rule (date of the deciding feedback) |
 |---|---|
+| Visuals | **§0v (2026-12-15): 2–3 real style frames, picked by the user, before any build.** Code-only flat CSS is the last resort (rejected across ~15 reels). Real/AI pixels carry the world; code = captions/UI. A QA PASS ≠ good. |
 | Drafts / tests | **No rendered drafts, previews or motion tests** unless the user asks (2026-12-09). Check motion on stills, contact sheets and an 18-frame review sheet, then render the full-quality final once. `qa.py` + `motion_qa.py` still gate the final. |
 | Covers | **No fixed cover type** (user 2026-12-10: "dont be stuck in one loop… if you think a particular type will be best, go with that"). Each reel: pick the archetype that best sells THIS story — user's cut-out from a reel frame + story props, one hero object close-up, chart cliff, real reel frame + marker circle, big number, artifact (receipt/document) — and never repeat the previous reel's type. Faces are allowed (old no-face rule retired 2026-12-09). Decide yourself, don't ask. ~2–5 words, inside y 300–1600, no real brand logos (use generic marks). **9:16 cover only**; YouTube 1280×720 only if asked. **New design every reel** (no series template). Checklist: `production-lessons.md` thumbnail section. |
 | Voice | **Ask which voice/provider** (the user may hand over a key: Cartesia sonic-3 via `scripts/cartesia_tts.py`, no speed param, Whisper-check 2-4 takes, 2026-12-14). User's own recording > **Gemini TTS "Leda"** (default since 2026-10-27; whisper-check every take, it can add lines) > ElevenLabs. ElevenLabs model = `eleven_v3` with audio tags, **except Indian-accent voices → `eleven_multilingual_v2`** (2026-11-28). "Smit" is the clone of Smit (linkutm co-founder), NOT the user's voice; use it only for linkutm founder content. **Expressive / story / multi-character VO → run the voice-casting process** (`references/voice-casting.md`, user: "really liked the narration… better than last time", 2026-12-10): one voice per role, auditioned on the REAL lines, v3 stability 0 + per-sentence emotion tags, numeric pre-check, user picks by ear. |
