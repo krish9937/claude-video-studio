@@ -1042,3 +1042,13 @@ Cost points (check these on every story reel):
   compare against approved benchmarks before delivering.
 
 - 2026-12-15 follow-up: Blender Cycles style frames (phone product shot, clay 3D type, phone row) = 'very ai-ish'. Clean CG is the AI look. Native, non-AI options are real captures (screen recording, phone-filmed screen, stock footage), not prettier renders.
+
+## 2026-12-15 — krish.dothings v5 "Claude ne banaya" (paper cut-out stop-motion, user's own voice)
+- **Style path that worked after "too realistic" + "AI-ish":** generate realistic room keyframes once (Nano Banana Pro, one master room as `--image` reference), then RESTYLE each into the chosen look (here handmade paper cut-out diorama) with Nano Banana Pro + the realistic frame as reference (2 cr each). Composition, props and green screens survive the restyle. Offer style options (motion comic / lofi anime / paper cut-out / stylised 3D) as a restyle, not a restart.
+- **User records the VO first, then plan shots from it.** Let them improvise; transcribe, propose cuts (only removals), time every shot to the cut VO, then show the exact credit total before generating. They asked for this order.
+- **Run Kling jobs IN PARALLEL** (PowerShell `Start-Job` per clip, or several `generate create --wait` at once). Sequential = ~6 min per Kling 4.0 clip; 7 clips took 40 min and the user asked "why is this taking this long". If you must stop a sequential script, recover the in-flight job with `higgsfield generate list --json` / `generate wait <id>`; never resubmit it (double charge).
+- **Cheap "na... na... na" flashes:** 1-second beats = paper STILLS with seeded stop-motion jitter (±6 px, ±0.35°) instead of Kling clips. Saved ~34 credits and reads more handmade.
+- **Stop-motion look for free:** sample Kling frames on twos (`int(t*24)//2*2` = 12 fps) and cache the composited frame per 1/12 s step: ~5x faster render, screens track on the real source frame (no interpolation jitter).
+- **fill_green gotcha:** the leftover-green fill (secondary screens -> navy) also eats GREEN UI elements (check marks, "Done" text). Use teal/orange UI accents or fill only outside the tracked quad.
+- **Credit the real tools on screen when the cut VO drops them** (Higgsfield shown as a task-list step) - the user asked for Higgsfield to be mentioned.
+- Thumbnails of the reel inside chat cards: run fill_green on them too, or they show raw green screens.
