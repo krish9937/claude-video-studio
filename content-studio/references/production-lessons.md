@@ -1040,3 +1040,5 @@ Cost points (check these on every story reel):
 - Fix (now SKILL.md §0v + §8a "Visuals"): 2–3 real style frames in different mediums, picked by the user before any build;
   code-only flat vector is the last resort; real/AI pixels carry the world; start from a visual idea, not the motion kit;
   compare against approved benchmarks before delivering.
+
+- 2026-12-15 follow-up: Blender Cycles style frames (phone product shot, clay 3D type, phone row) = 'very ai-ish'. Clean CG is the AI look. Native, non-AI options are real captures (screen recording, phone-filmed screen, stock footage), not prettier renders.
