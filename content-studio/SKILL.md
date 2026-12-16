@@ -310,8 +310,8 @@ Run once at the start: `nvidia-smi --query-gpu=name,memory.total --format=csv` (
    moves is still REQUIRED (§0m.4; the kit's `motionBlur()` is cheap: one SVG filter on the moving layer only).
 10. **Mix**: `mix.py --voice … --music … --lufs -14` (ducked, two-pass loudnorm, bounded; music-only → −10, §8a).
 11. **Export + QA**: `export.py … --platforms reels,shorts,linkedin` (runs qa.py). Deliver C4 with
-    the gate report, captions per platform (`references/platforms.md` §captions/limits), SRT,
-    and the cover (§8a).
+    the gate report, SRT and the cover (§8a). Then ASK which copy they want (IG caption / YouTube
+    description / X / LinkedIn) and research + write only those (§6).
 
 **Re-render minimally**: classify feedback — audio-only → remux; one scene → render that frame
 range + splice; brand token → stills first; timing/VO → re-resolve anchors. Batch all feedback
@@ -338,8 +338,17 @@ into one pass. Vague feedback ("not good") → ask WHAT (opening/middle/text/aud
   grid crops to 3:4 → cover title inside the centre 1080×1080. YouTube Shorts: links not
   clickable; use "Related video". LinkedIn/X: link in the first comment/reply. SRT for YT/LinkedIn/X/FB.
 - Disclose realistic AI voice/likeness via platform toggles.
-- Write captions for each platform the user posts to (IG, X, YouTube title/description/tags/
-  pinned comment, LinkedIn long-form) and note anything unverified.
+- **ASK FIRST, then research, then write (user rule 2026-12-16).** Never auto-write captions/descriptions.
+  After the video (or any content) is delivered, ask ONE question: which copy do they want? Options, multi-select:
+  **Instagram caption · YouTube title + description · X (Twitter) post · LinkedIn post** (or none). Write only what
+  they pick. Before writing, **research for that exact content**: verify every fact/number in the video, look up
+  what people actually search for the topic on each picked platform (search terms, current hashtags, how top
+  posts on that topic open), and check the platform's current rules (`references/platforms.md`). Then draft per
+  platform in its own native shape (IG = Job A caption via `ig-caption`; YouTube = title + description + #shorts
+  via `caption-writer-sms`; X = short punchy post/thread via `post-writer-sms`/`thread-writer-sms`; LinkedIn =
+  long-form story post via `post-writer-sms`), run `ig-human` on all of it, and deliver in the user's format
+  (body + [keywords] + hashtags, plain ASCII) as one .txt per platform in the reel's Desktop folder.
+  **Why:** copy written by default was often unused; every piece must be researched for the content.
 - Copy around the video (5–7 labelled hook variants, caption hook→payoff→CTA, carousel cut-down,
   Part 1–N series, repurposing plan, post-mortem analytics): `references/social-copy-playbook.md`
   (from the BlackTwist social-media-skills pack in the repo's `social-media-skills/`).
@@ -353,7 +362,7 @@ them into `~/.claude/skills/`, then commit + **push** (user rule 2026-11-25; an 
 machine). If the lesson changes a standing rule, update its §8a row too. Don't wait to be asked.
 
 ### Delivery hygiene + default polish (user rule, 2026)
-- Deliver into ONE Desktop folder: `Desktop\Reels\<Reel-name>\` (mp4 + cover jpg + description/instagram .txt), one subfolder per reel (user 2026-12-10), replaced in place on revisions. Work files go to `E:\video studio and claude work\work\<project>\` (was `D:\codes\work` on the old laptop) — never Desktop folders, never extra docs unless asked.
+- Deliver into ONE Desktop folder: `Desktop\Reels\<Reel-name>\` (mp4 + cover jpg; copy .txt only for the platforms the user picked when asked, §6), one subfolder per reel (user 2026-12-10), replaced in place on revisions. Work files go to `E:\video studio and claude work\work\<project>\` (was `D:\codes\work` on the old laptop) — never Desktop folders, never extra docs unless asked.
 - On any user footage, by default: enhance + boost the voice (EQ presence, compression, de-ess, pre-level to −16 LUFS, master −14 LUFS / ≤ −1 dBTP — §8a), denoise/sharpen the picture, render high quality (`--jpeg-quality=100 --crf=12`).
 - Motion defaults: fast entrances (0.12–0.3 s), punch-ins on key words (not on the user's own footage — §8a); check every number/label stays inside its card (no edge clipping).
 
