@@ -14,6 +14,11 @@ Read this when picking a direction; each row points to the deep reference + the 
 | 7 | Heinz reel (user's own footage) | talking head + whiteboard | `playbook-talking-head.md` | `HeinzReel.tsx` |
 | 8 | "Motion Designing is cooked" (Cevox) | **3D Bauhaus showreel**: numbered-chapter HUD, colour-per-section, travelling red-dot motif, shape match-cuts, word-does-what-it-says, primitive swarm | `references/style-motion-showreel.md` (2nd ref), `D:\codes\work
 ef-reels\DeF8z3XoLdh\VISUAL-NOTES.md` | — |
+| 9 | Dec 15 batch: 5 "edit with Claude" tutorial reels (ref1 cards above head, ref2 red-room screen recordings + Step tabs, ref4 Claude Cooked filmed laptop) | **cards above head / screen-rec steps / filmed screen** | `work\krish-dothings-ai-reel\refs\notes.md` + sheets | — |
+| 10 | DfjvaKBRf1z (@thisatharv for Claude) | **cinematic essay**: real stock + archive beat montage, typed micro-words, act cards, word wall, porthole, museum scan, collage stack | `references/style-cinematic-essay.md`, `work\ref-reels-dec16\notes.md` | — |
+| 11 | De7B1SHMWO9 / De4Xt3boguv | **AI story film** (anime short; 3D fan film): Higgsfield only; reusable: diagonal split panels, ECU reaction punch-in, whirlpool transition | `style-cinematic-essay.md` (last section) | — |
+
+Style families + rotation rule: `references/style-log.md`. Research cadence: `references/trend-research-log.md` (SKILL §0r).
 
 ## B. Formats built and their verdicts
 | Style | When | Key techniques | Comp | Verdict |

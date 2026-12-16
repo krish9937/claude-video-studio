@@ -70,6 +70,19 @@ explainer, Scan-for-support) all had **rich generated or real pixels**: characte
 5. **A QA PASS is the minimum, not proof of quality.** The gates measure motion, not taste. Before delivery, compare a frame
    side by side with the user's approved benchmarks. If it's not in their league, say so instead of delivering.
 
+## 0r. Reference-first, style rotation, 14-day trend research (user 2026-12-16)
+User: "you are making one type of reel everytime… the ideas that i am giving i want you to learn… research every 2 weeks by
+yourself, you can also ask." The rut: Dec 2026 reels were all **PW (prop world around the head + themed caption strip)**.
+1. **Trend check at the start of EVERY job:** open `references/trend-research-log.md`. If NEXT DUE has passed, run a research
+   pass (ask the user for 3–5 current reels they like + WebSearch/`ig-viral`, study in Chrome without downloading, write named
+   techniques into a `style-*.md`) BEFORE planning. Don't wait to be told.
+2. **Style rotation:** read `references/style-log.md`. The new reel's family must differ from the last 3 rows. Log the row at delivery.
+3. **Plans start from references, not the motion kit:** offer 2–3 directions, each tied to a NAMED reference reel the user sent
+   (IG id + technique names from its style file) and a different family. When the user sends references, learn them into the
+   skill the same day (style file + catalog row + family), unasked.
+4. "The reels I told you to study" = the user's reference batches: Dec 15 (`work\krish-dothings-ai-reel\refs\`), Dec 16
+   (`work\ref-reels-dec16\`, `style-cinematic-essay.md`), Oct (style-catalog §A).
+
 ## 0m. Motion law (user rules 2026-10-09 → 2026-11-25; overrides any calmer default anywhere)
 Failure history: Bio Pages v1 "animations really lame" (10-09) · Halloween v1 "very lameeee" (10-23) · Tapformat v1 "lame" ·
 Bio Pages 16:9 v1 "looks like a PPT" (11-25) · shopfront 4K "motion graphics completely dead" (11-25). The same pattern every time:

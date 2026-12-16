@@ -1,0 +1,28 @@
+# Style log: which style FAMILY each delivered reel used (newest first)
+
+Rule (SKILL §0r): the next reel's style family must not be one of the last 3 rows. Every plan names its family and the reference
+reel (IG id) it learns from. Add a row at delivery.
+
+## Families
+| Code | Family | Reference |
+|---|---|---|
+| PW | **Prop world around the head**: themed objects + themed caption strip (receipt, ring, price tags, index cards, ticker) | own reels Dec 2026 = the RUT |
+| CE | **Cinematic essay**: real stock/archive beat montage, act cards, word wall, porthole, museum scan | DfjvaKBRf1z, `style-cinematic-essay.md` |
+| CA | **Cards above head tutorial**: one clean app window per beat, step bar, serif headline, one-word serif captions | Dec 15 ref1, `krish-dothings-ai-reel\refs` |
+| SR | **Full-screen screen recordings + step tabs** | Dec 15 ref2 |
+| FS | **Filmed screen**: phone films a laptop playing motion graphics | Dec 15 ref4 / "Claude Cooked", `style-filmed-screen-promo.md` |
+| MS | **Motion showreel / chapter HUD**: shape morphs, travelling dot, giant type, 3D toy shapes | DdwCXaQIHNU, DeF8z3XoLdh, `style-motion-showreel.md` |
+| AF | **AI story film** (anime / 3D / comic characters); Higgsfield only | De7B1SHMWO9, De4Xt3boguv, momo truck |
+| BU | **Brand-UI case study**: captions + scenes dressed as the brand's own app, real posts | Duolingo reel |
+| DS | **Depth sandwich / thought projection**: cut-out with graphics behind | `style-depth-sandwich.md` |
+
+## Log
+| Date | Reel | Family | Notes |
+|---|---|---|---|
+| 2026-12-15 | krish.dothings v6 | AF + MS | Higgsfield objects, 3D type |
+| 2026-12-11 | Cyber Monday | PW | 24-hour ring, LCD captions |
+| 2026-12-09 | AI Black Friday | PW | agent cursor, price-tag captions |
+| 2026-12-08 | Shopify minute | PW | receipt world |
+| 2026-12-08 | Vibe-coding | PW | index cards, chat-box captions |
+| 2026-12-07 | Nvidia | PW/BU | real chart, ticker captions |
+| 2026-12-04 | Blendtec | PW | receipt behind head |
