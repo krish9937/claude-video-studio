@@ -1061,3 +1061,10 @@ Cost points (check these on every story reel):
 - **MK.drop on a nested element snapped wrong in snapshots**; a plain fromTo with immediateRender:false was reliable.
 - **Hook frame 0 must already show a word**: don't autoAlpha-hide the first word of a typed headline at t=0.
 - **Prompt typing = near-still 2 s window** in motion_qa: add idle float + slow scale on the typed box.
+## 2026-12-16 Canva AI-bill reel (cinematic essay, first CE build)
+- **Subtitle rotation inside one job:** the user approved the stills but asked to change the subtitle style before the render. Gradient-outline captions (Canva teal to purple) read as "sticker". The replacement was a brand-native UI metaphor: white words rising in, with the spoken word inside the brand's own **selection box** (purple frame + 4 white handles). Numbers keep the brand gradient. On light paper scenes, switch captions to dark ink (toggle a class on `#cap` per full-screen window).
+- **Captions as per-word inline-blocks** need `margin-left` spacing, not leading spaces (spaces collapse inside inline-block spans).
+- **Real-page captures:** crop the empty right side and stray caret/cursor bars before use (Fortune and Canva newsroom both had them).
+- **Stock without downloads tools:** Pexels slug page, then regex `videos.pexels.com/video-files/<id>/…mp4`, then Invoke-WebRequest. Cut inserts on the music beat grid (period 60/BPM, phase from onset analysis). A single-clip montage must advance the source offset on every cut, or every cut restarts at the same frame.
+- **HyperFrames lint:** never tween letterSpacing/top/width. Use scale, y and scaleX with transform-origin left.
+- **Cover archetype:** real headline + marker underline + big claim with the brand selection box. A circle around one line of a multi-line headline crosses the neighbouring lines; underline instead.

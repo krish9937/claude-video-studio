@@ -19,6 +19,7 @@ reel (IG id) it learns from. Add a row at delivery.
 ## Log
 | Date | Reel | Family | Notes |
 |---|---|---|---|
+| 2026-12-16 | Canva AI bill | CE | 3 acts, Pexels montages on Mixkit-180 beat grid, Fortune scan + chart, Canva selection-box captions (white words, spoken word framed in Canva purple handles; dark on paper scenes), headline+underline cover |
 | 2026-12-15 | krish.dothings v6 | AF + MS | Higgsfield objects, 3D type |
 | 2026-12-11 | Cyber Monday | PW | 24-hour ring, LCD captions |
 | 2026-12-09 | AI Black Friday | PW | agent cursor, price-tag captions |
