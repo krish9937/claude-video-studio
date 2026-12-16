@@ -61,6 +61,13 @@ explainer, Scan-for-support) all had **rich generated or real pixels**: characte
 1. **Style frames first.** Before any script-to-scene build, make 2–3 real full-resolution style frames in DIFFERENT visual
    mediums (e.g. Higgsfield/AI image world, real photo/stock composite, 3D-render look, real screen capture on a filmed
    device). Use real images, not code mock-ups. The user picks one or rejects all. Approving a theme in words is NOT approval.
+   **Pick the mediums from `references/animation-styles.md`** (~70 looks: anime/sakuga, painterly 3D, clay/stop-motion,
+   art media, photoreal/VFX, motion graphics; each with AI route + code route + pitfalls; (P) = untested practice,
+   (V) = vendor-only claim, so test before trusting). Two hard rules from it:
+   - **Frame cadence matches the look.** RIFE/interpolation ONLY on photoreal, 3D and product shots. Hand-made looks
+     (anime, clay, paper, painted, pixel, cut-out) stay stepped on 2s/3s (`fps=12,fps=24`); never RIFE them.
+   - **No studio/artist names in AI prompts** (Ghibli, Pixar, Shinkai...): Higgsfield rejects them as `ip_detected`
+     and it's IP-copying. Describe the traits instead ("hand-drawn 2D, flat cel shading, painted background, held poses").
 2. **Code-only flat vector is the LAST resort, never the default.** If the user says "no Higgsfield / code only", say plainly
    that code-only visuals look flat and offer real photos/stock/real captures as the visual layer. Code = captions, UI,
    overlays, compositing.

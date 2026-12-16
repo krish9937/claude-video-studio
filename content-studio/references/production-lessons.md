@@ -1068,3 +1068,6 @@ Cost points (check these on every story reel):
 - **Stock without downloads tools:** Pexels slug page, then regex `videos.pexels.com/video-files/<id>/…mp4`, then Invoke-WebRequest. Cut inserts on the music beat grid (period 60/BPM, phase from onset analysis). A single-clip montage must advance the source offset on every cut, or every cut restarts at the same frame.
 - **HyperFrames lint:** never tween letterSpacing/top/width. Use scale, y and scaleX with transform-origin left.
 - **Cover archetype:** real headline + marker underline + big claim with the brand selection box. A circle around one line of a multi-line headline crosses the neighbouring lines; underline instead.
+## Animation style catalogue (2026-12-16)
+- Deep research on every animation style/effect + Higgsfield/AI/code routes -> `references/animation-styles.md` (used for §0v style frames).
+- Rules from it: RIFE only on photoreal/3D/product shots; stylised looks stay stepped on 2s/3s. No studio names in prompts (`ip_detected`). Higgsfield's ~65 camera moves / ~100 VFX / 45 viral presets are WEB-ONLY; from the CLI write camera moves in the prompt.
