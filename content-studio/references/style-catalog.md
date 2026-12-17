@@ -17,6 +17,7 @@ ef-reels\DeF8z3XoLdh\VISUAL-NOTES.md` | — |
 | 9 | Dec 15 batch: 5 "edit with Claude" tutorial reels (ref1 cards above head, ref2 red-room screen recordings + Step tabs, ref4 Claude Cooked filmed laptop) | **cards above head / screen-rec steps / filmed screen** | `work\krish-dothings-ai-reel\refs\notes.md` + sheets | — |
 | 10 | DfjvaKBRf1z (@thisatharv for Claude) | **cinematic essay**: real stock + archive beat montage, typed micro-words, act cards, word wall, porthole, museum scan, collage stack | `references/style-cinematic-essay.md`, `work\ref-reels-dec16\notes.md` | — |
 | 11 | De7B1SHMWO9 / De4Xt3boguv | **AI story film** (anime short; 3D fan film): Higgsfield only; reusable: diagonal split panels, ECU reaction punch-in, whirlpool transition | `style-cinematic-essay.md` (last section) | — |
+| 12 | YouTube eJ3Y3SSYm7A intro 0:00-0:53 (Varun Mayya) | **boxed-keyword teaser**: stitched best lines, kicker + boxed word + tail, on-twos collage, flicker run, ghost-word cards, colour flood, acted mini-scenes, blackout title | `references/style-boxed-keyword-teaser.md` | `templates/boxed-keyword/` (placeholder demo) |
 
 Style families + rotation rule: `references/style-log.md`. Research cadence: `references/trend-research-log.md` (SKILL §0r).
 

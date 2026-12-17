@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<!-- boxed-keyword demo (9 s, 1920x1080, 25 fps). Placeholders only: swap .ph blocks for real photos / B&W cut-outs and
+     #speaker for the footage <video>. Word times here are fake; real ones come from scripts/transcribe.py. -->
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="boxed-keyword.js"></script>
+    <style>
+      :root { --acc: #2f6bff; --paper: #f8f3ee; } /* set --acc per video; the reference's orange was #f3733f */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      /* speaker shot: person on the right third, empty wall on the left, left side darkened for the type */
+      #speaker { background: linear-gradient(90deg, #a79c93, #cbbfb5); }
+      #speaker .person { position: absolute; right: 150px; bottom: 0; width: 560px; height: 900px; border-radius: 280px 280px 0 0; background: #ece9e4; }
+      .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,20,22,.72) 0%, rgba(20,20,22,.35) 32%, rgba(20,20,22,0) 62%); }
+      /* caption block */
+      .bk-host { position: absolute; left: 130px; top: 300px; width: 984px; font-family: Anton, Impact, sans-serif; color: #fff; text-transform: uppercase; }
+      .bk-block { position: absolute; left: 0; top: 0; width: max-content; }
+      .bk-line { font-size: 78px; line-height: 1.16; letter-spacing: -0.01em; white-space: nowrap; }
+      .bk-tail { text-align: right; }
+      .bk-key { width: max-content; background: var(--acc); padding: 0 32px; margin: 4px 0 8px; }
+      .bk-key-t { width: max-content; white-space: nowrap; line-height: 1.2; letter-spacing: -0.02em; }
+      .bk-flood .bk-key { background: none; padding: 0; }
+      .paper { background: var(--paper); }
+      /* ghost-word cards */
+      .bk-card { position: absolute; left: 96px; top: 54px; width: 1728px; height: 972px; overflow: hidden; }
+      .bk-ghost { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); font-family: Anton, Impact, sans-serif; line-height: 1.15; color: #fff; opacity: .16; white-space: nowrap; text-transform: uppercase; }
+      .bk-cut { position: absolute; right: 180px; bottom: 0; filter: grayscale(1) contrast(1.12); }
+      /* collage */
+      .abs { position: absolute; }
+      .ph { background: linear-gradient(135deg, #222, #9a9a9a); }
+      .fill { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1920" data-height="1080" data-fps="25">
+      <div id="speaker" class="scene"><div class="person"></div><div class="scrim"></div><div id="cap" class="bk-host"></div></div>
+      <div id="collage" class="scene paper">
+        <div class="abs ph sat" style="left:200px;top:430px;width:400px;height:580px"></div>
+        <div class="abs ph sat" style="left:320px;top:170px;width:620px;height:380px"></div>
+        <div class="abs ph sat" style="left:1010px;top:90px;width:640px;height:360px"></div>
+        <div class="abs ph sat" style="left:1190px;top:630px;width:470px;height:380px"></div>
+        <div id="hero" class="abs" style="left:460px;top:320px;width:930px;height:600px">
+          <div class="fill" id="h1" style="background:#b5532a"></div><div class="fill" id="h2" style="background:#7f9b3c"></div><div class="fill" id="h3" style="background:#26407a"></div>
+        </div>
+      </div>
+      <div id="flick" class="scene paper">
+        <div class="abs fk" style="left:510px;top:270px;width:900px;height:540px;background:#c98b4b"></div>
+        <div class="abs fk" style="left:480px;top:280px;width:960px;height:520px;background:#6f8f3f"></div>
+        <div class="abs fk" style="left:420px;top:285px;width:1080px;height:510px;background:#3b3f78"></div>
+        <div class="abs fk" style="left:360px;top:285px;width:1200px;height:510px;background:#111"></div>
+      </div>
+      <div id="cards" class="scene paper">
+        <div class="bk-card" style="background:#db6c3e"><div class="bk-ghost">Sales</div><svg class="bk-cut" width="620" height="760"><circle cx="310" cy="170" r="130" fill="#bbb"/><path d="M0 760Q20 340 310 330Q600 340 620 760Z" fill="#222"/></svg></div>
+        <div class="bk-card" style="background:#999df5"><div class="bk-ghost">Finance</div><svg class="bk-cut" width="620" height="760"><circle cx="310" cy="170" r="130" fill="#bbb"/><path d="M0 760Q20 340 310 330Q600 340 620 760Z" fill="#222"/></svg></div>
+        <div class="bk-card" style="background:#80be91"><div class="bk-ghost">Marketing</div><svg class="bk-cut" width="620" height="760"><circle cx="310" cy="170" r="130" fill="#bbb"/><path d="M0 760Q20 340 310 330Q600 340 620 760Z" fill="#222"/></svg></div>
+      </div>
+      <div id="flood" class="scene" style="background:var(--acc)"><div id="cap2" class="bk-host bk-flood" style="left:190px;width:1540px"></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+      BK.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        BK.init({ fps: 25 });
+        BK.caption(tl, $("#cap"), { start: 0, end: 2, kicker: [["The", 0], ["best", 0.2], ["kind", 0.5], ["of", 0.75]], key: ["People", 0.95], tail: [["who", 1.2], ["run", 1.4], ["companies", 1.6]] });
+        BK.caption(tl, $("#cap"), { start: 2, end: 3, kicker: [["but", 2], ["they're", 2.15]], key: ["Shy", 2.35] });
+        BK.collage(tl, $("#collage"), $("#hero"), $$(".sat"), [[$("#h1"), 3], [$("#h2"), 3.5], [$("#h3"), 4]], 3, 4.8);
+        BK.flicker(tl, $("#flick"), $$(".fk"), 4.8, 5.6);
+        gsap.set("#cards", { opacity: 0 }); tl.set("#cards", { opacity: 1 }, 5.6).set("#cards", { opacity: 0 }, 7.2);
+        const c = $$(".bk-card");
+        BK.card(tl, c[0], 5.6, 6.1); BK.card(tl, c[1], 6.1, 6.6, { fromX: -60 }); BK.card(tl, c[2], 6.6, 7.2);
+        gsap.set("#flood", { opacity: 0 }); tl.set("#flood", { opacity: 1 }, 7.2);
+        BK.caption(tl, $("#cap2"), { start: 7.2, end: 9, kicker: [["Because", 7.2], ["they", 7.5], ["know", 7.65], ["how", 7.8], ["to", 7.9]], key: ["Delegate", 8.05] }, { colW: 1540, maxKey: 420 });
+        tl.to({}, { duration: 0.001 }, 8.999);
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

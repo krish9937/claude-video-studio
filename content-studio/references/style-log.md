@@ -15,6 +15,7 @@ reel (IG id) it learns from. Add a row at delivery.
 | AF | **AI story film** (anime / 3D / comic characters); Higgsfield only | De7B1SHMWO9, De4Xt3boguv, momo truck |
 | BU | **Brand-UI case study**: captions + scenes dressed as the brand's own app, real posts | Duolingo reel |
 | DS | **Depth sandwich / thought projection**: cut-out with graphics behind | `style-depth-sandwich.md` |
+| BK | **Boxed-keyword teaser**: giant boxed word per phrase, B&W collage on twos, ghost-word cards | YouTube eJ3Y3SSYm7A, `style-boxed-keyword-teaser.md` |
 
 ## Log
 | Date | Reel | Family | Notes |

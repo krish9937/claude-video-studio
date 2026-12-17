@@ -13,5 +13,6 @@ NEXT DUE: 2026-12-30
 4. Update the dates above and add an entry below. Commit + push.
 
 ## Entries
+- 2026-12-17: one user reference (YouTube eJ3Y3SSYm7A, intro only) -> `style-boxed-keyword-teaser.md` + `templates/boxed-keyword/`. Not a full research pass; next due date unchanged.
 - 2026-12-16: user batch (DfjvaKBRf1z cinematic essay, De7B1SHMWO9 AI anime, De4Xt3boguv AI 3D film, DdwCXaQIHNU + DeF8z3XoLdh
   showreels) → `style-cinematic-essay.md`. Dec 15 batch (5 Claude-tutorial reels) → `krish-dothings-ai-reel\refs\notes.md`.

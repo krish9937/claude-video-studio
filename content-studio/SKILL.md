@@ -251,6 +251,7 @@ Full beat sheets per type: `references/editing-types.md` (§ numbers below).
 | Deck/slides → video | HyperFrames `slideshow` | HyperFrames |
 | Character-led comedy product tour (long 16:9 narrated tour, ~30 hard scene changes) | `references/style-character-product-tour.md` | Remotion/HyperFrames |
 | Editorial explainer reel (one continuous "page", paper + one accent red, avatar VO) | `references/editorial-explainer-reel-study.md` | HyperFrames |
+| **Boxed-keyword teaser** (cold-open intro for a talk / podcast / long YouTube video: best lines stitched, one giant boxed word per phrase, B&W collage on twos, ghost-word cards, acted mini-scenes) | `references/style-boxed-keyword-teaser.md` + `templates/boxed-keyword/` | HyperFrames + whisper word times |
 | Brand anthem / era montage (~0.7 s cuts, era ladder → product as the next step) | `references/brand-anthem-era-montage-study.md` | ffmpeg + HyperFrames |
 
 Pipeline speed design (templates, gates, re-render minimally): `references/speed-pipelines.md` — its "draft render" stage is
