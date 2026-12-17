@@ -1081,3 +1081,4 @@ Cost points (check these on every story reel):
 - Render at the clips' native 24 fps (`render -f 24`, root data-fps="24"). Also add an explicit `window.__timelines["main"] = tl` (check fails if only MK.finish registers it).
 - Big words/stamps: check every snapshot against the character's face; move to sky or below the subject.
 - **No bass 'boom' after every line (user 2026-12-17):** impact-bass-1/2 and whoosh-cinematic were on nearly every reel and the user noticed. Default accents = light whooshes, clicks, pops, risers or real foley (Higgsfield mirelo_text_to_audio, 0.75 credits, ask first). At most one big low hit per reel.
+- **Custom SFX = ElevenLabs API directly** (POST /v1/sound-generation, key from the work .env), NOT ElevenLabs inside Higgsfield (user 2026-12-17). Run volumedetect on every result: one of 6 came back at -47 dB peak and had to be regenerated with a clearer prompt.
