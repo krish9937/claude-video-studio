@@ -1080,3 +1080,4 @@ Cost points (check these on every story reel):
 - Picture track: trim each Kling clip to its voice window, chain with varied ffmpeg xfade types (zoomin, smoothup, slideleft, wipedown, circleopen, circlecrop, hblur, slideright, fadewhite); slow <=8% instead of freezing; log them with MK.note for motion_qa.
 - Render at the clips' native 24 fps (`render -f 24`, root data-fps="24"). Also add an explicit `window.__timelines["main"] = tl` (check fails if only MK.finish registers it).
 - Big words/stamps: check every snapshot against the character's face; move to sky or below the subject.
+- **No bass 'boom' after every line (user 2026-12-17):** impact-bass-1/2 and whoosh-cinematic were on nearly every reel and the user noticed. Default accents = light whooshes, clicks, pops, risers or real foley (Higgsfield mirelo_text_to_audio, 0.75 credits, ask first). At most one big low hit per reel.
