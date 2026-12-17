@@ -1071,3 +1071,12 @@ Cost points (check these on every story reel):
 ## Animation style catalogue (2026-12-16)
 - Deep research on every animation style/effect + Higgsfield/AI/code routes -> `references/animation-styles.md` (used for §0v style frames).
 - Rules from it: RIFE only on photoreal/3D/product shots; stylised looks stay stepped on 2s/3s. No studio names in prompts (`ip_detected`). Higgsfield's ~65 camera moves / ~100 VFX / 45 viral presets are WEB-ONLY; from the CLI write camera moves in the prompt.
+
+## 2026-12-17 Edge of the Earth (Higgsfield 3D CGI reel, user voice)
+- **Ask before ANY generation** (user: "dont create anything without asking"), even a 0.75-credit test. A brief file that says "create the stills" = approval for the stills only.
+- PowerShell 5.1: `$F` and `$f` are the SAME variable (case-insensitive). Use distinct names for folder vs file.
+- Higgsfield CLI via the .ps1 shim: pass prompts from files ([IO.File]::ReadAllText) into a helper; build file lists with arrays, not an [ordered] dict indexer (it wrote empty prompt files -> "Too many positional args").
+- Intone = character image + audio -> talking video (price only after uploads). ElevenLabs Music v2.5 is available inside Higgsfield (~7.3 credits / 50 s) when no ElevenLabs key.
+- Picture track: trim each Kling clip to its voice window, chain with varied ffmpeg xfade types (zoomin, smoothup, slideleft, wipedown, circleopen, circlecrop, hblur, slideright, fadewhite); slow <=8% instead of freezing; log them with MK.note for motion_qa.
+- Render at the clips' native 24 fps (`render -f 24`, root data-fps="24"). Also add an explicit `window.__timelines["main"] = tl` (check fails if only MK.finish registers it).
+- Big words/stamps: check every snapshot against the character's face; move to sky or below the subject.
