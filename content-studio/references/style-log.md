@@ -20,6 +20,7 @@ reel (IG id) it learns from. Add a row at delivery.
 ## Log
 | Date | Reel | Family | Notes |
 |---|---|---|---|
+| 2026-12-18 | AI label (Nano Banana 3 + IG rule) | PL | product-label world: label-sticker captions that print word by word, sticker tags above head, 4-version shoot, feed sink, AI-label toggle, 10s/1s split; cover = die-cut sticker of user on red |
 | 2026-12-17 | Edge of the Earth | AF | Higgsfield 3D CGI (Pip), user voice, chunky 3D words, bottom-band captions, xfade transitions |
 | 2026-12-16 | Canva AI bill | CE | 3 acts, Pexels montages on Mixkit-180 beat grid, Fortune scan + chart, Canva selection-box captions (white words, spoken word framed in Canva purple handles; dark on paper scenes), headline+underline cover |
 | 2026-12-15 | krish.dothings v6 | AF + MS | Higgsfield objects, 3D type |

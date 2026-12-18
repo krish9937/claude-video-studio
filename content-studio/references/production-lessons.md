@@ -1082,3 +1082,9 @@ Cost points (check these on every story reel):
 - Big words/stamps: check every snapshot against the character's face; move to sky or below the subject.
 - **No bass 'boom' after every line (user 2026-12-17):** impact-bass-1/2 and whoosh-cinematic were on nearly every reel and the user noticed. Default accents = light whooshes, clicks, pops, risers or real foley (Higgsfield mirelo_text_to_audio, 0.75 credits, ask first). At most one big low hit per reel.
 - **Custom SFX = ElevenLabs API directly** (POST /v1/sound-generation, key from the work .env), NOT ElevenLabs inside Higgsfield (user 2026-12-17). Run volumedetect on every result: one of 6 came back at -47 dB peak and had to be regenerated with a clearer prompt.
+
+## 2026-12-18 AI-label reel (user footage, product-label world)
+- **iPhone footage is HDR (HLG, bt2020, 10-bit).** HyperFrames then takes an HDR path (30 GB raw pre-extraction) and the overlays DID NOT render at all. Fix: convert the cut to SDR first with a plain matrix conversion (scale=in_color_matrix=bt2020:out_color_matrix=bt709, format=yuv420p, tag bt709) and render with `--sdr`. Do NOT tonemap with hable: it turned skin orange (yellow-tint ban). Always ffprobe color_transfer on user footage.
+- whisper gives almost no punctuation on fast speech: hand-set caption groups (list of group sizes, assert sum == word count) beat the auto splitter.
+- PowerShell: building a replacement string with 'a'+"`n"+'b' inside @(@(...)) silently dropped text; use the Edit tool for multi-line CSS changes.
+- ElevenLabs SFX under ~0.6 s often come back silent; ask for >= 1.0 s and volumedetect every file.
