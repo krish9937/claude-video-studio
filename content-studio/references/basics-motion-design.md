@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-14 ttl=180 topic=basics-motion-design -->
 # Motion design basics (learned 2026-12-14 from the `motion-design-studio` skill)
 
 Source: `Downloads\motion-design-studio.zip` (SKILL.md + render.py / sculpture.py / audit.py, pure Python + numpy + ffmpeg).

@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-26 ttl=365 topic=snapcn-lessons -->
 # snapcn — what we took from it (studied 2026-10-26)
 
 Source: `Downloads\snapcn-main` = github.com/snapcndev/snapcn (snapcn.dev, by Sri Nath, MIT). A shadcn-style

@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-28 ttl=60 topic=brand-thig -->
 # Brand: THIG (thig.ai) — "Your AI Marketing Team"
 
 Studied from the live site 2026-10-28 (home, /agents, /pricing, /about). Use this instead of re-researching

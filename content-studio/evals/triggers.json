@@ -1,0 +1,29 @@
+{
+  "skill": "content-studio",
+  "note": "Trigger regression set (Anthropic skill-creator style). Re-run after any description change or new model: each should_trigger query must load content-studio (or a skill that routes into it: reel-maker, shorts-from-long); should_not_trigger must not.",
+  "should_trigger": [
+    "make a 30 second reel from this talking head footage",
+    "cut my podcast into 5 vertical clips with captions",
+    "write a script for a youtube short about our new feature",
+    "plan 6 UGC ad concepts for our skincare launch on meta",
+    "edit this screen recording into a product demo video",
+    "make an instagram carousel about link tracking mistakes",
+    "turn this blog post into a faceless explainer video",
+    "what should I post this week on instagram and linkedin",
+    "add subtitles to my video in hinglish",
+    "make a launch teaser with bass and explosion effects",
+    "write a youtube video script for a 12 minute essay",
+    "repurpose this webinar into shorts, a thread and a newsletter",
+    "make a promo video for my saas from the website url",
+    "why did my last reel flop, here are the insights",
+    "create a creator-style ad with 3 hook variants"
+  ],
+  "should_not_trigger": [
+    "fix the failing unit test in my react app",
+    "summarize this pdf contract",
+    "what's the weather in mumbai",
+    "write a sql query for monthly revenue",
+    "set up a python virtual environment",
+    "translate this email into french"
+  ]
+}

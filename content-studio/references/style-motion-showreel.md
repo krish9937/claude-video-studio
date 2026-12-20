@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=style-motion-showreel -->
 # Style: "Motion showreel / capability hype" (music-only, beat-cut kinetic montage)
 
 Studied 2026 from a viral reel (@grafigator, ~8.5k likes, caption "Claude Opus 5.5 just cooked motion

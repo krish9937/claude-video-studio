@@ -1,3 +1,6 @@
+<!-- freshness: verified=2026-10-01 ttl=60 topic=tools-ai-apis superseded_by=tools-ai-2026-update.md -->
+> **2026-12-20:** model/price/availability facts in `tools-ai-2026-update.md` WIN over this file (Sora API shut down 2026-09-24, new Kling/Seedance/Nano Banana/ElevenLabs versions, 12 GB local list).
+
 # 04 — AI Generation Tools & APIs for Autonomous Video Production (state as of Oct 2026)
 
 Purpose: give a video-producing agent a reliable map of **which paid AI tools to call when the user has access, how to call them, what they cost, and what open-source fallback to use otherwise**. Prices move monthly; treat every number as "verify on the official pricing page before a large spend" and log the price you actually used. Figures marked (3p) came from third-party trackers rather than the vendor page.

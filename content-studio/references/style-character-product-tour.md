@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-29 ttl=365 topic=style-character-product-tour -->
 # Style: character-led product tour (studied 2026-10-29 from "tour-1080" — Verifox "The whole tour")
 
 3:57, 1920x1080 60 fps, ~31 hard scene changes, narrated comedy. Reference file: Downloads\tour-1080.h264.mp4 (98 % decodable).

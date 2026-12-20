@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-11-24 ttl=60 topic=brand-linkutm-bio -->
 # linkutm Link in Bio (Bio Pages): product facts for videos
 
 Source of truth: the frontend repo the user supplied on 2026-11-24 (`linkutm-frontend-staging.zip`,

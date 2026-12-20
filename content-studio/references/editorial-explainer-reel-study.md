@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-26 ttl=365 topic=editorial-explainer-reel-study -->
 # Study: "editorial explainer" avatar reel (IG @adilet.fndr, reel De4byPBoLWT, studied 2026-10-26)
 66 s, 9:16 720x1280, ElevenLabs-style VO, one continuous "page". Technique notes in our own words — do not copy the words/avatar.
 

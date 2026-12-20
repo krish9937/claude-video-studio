@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-09 ttl=180 topic=speed-pipelines -->
 # 06 — Speed + Quality Pipeline Design (Remotion / HyperFrames / ffmpeg / whisper)
 
 Goal: an agent goes from a brief to a deliverable in minutes. To get there: ask few questions, start from templates, check stills before rendering video, run cheap automated gates, and re-render only what changed.

@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-08 ttl=365 topic=style-depth-sandwich -->
 # Style: "Depth sandwich" — graphics BEHIND the speaker (learned 2026-10-08 from a reference reel the user sent)
 Reference: IG reel DeAH3yjJN25 (a HyperFrames demo: stop-motion, carousel and finger-trace effects; text behind the head; UI behind the shoulders; "Comment X" CTA behind the head).
 

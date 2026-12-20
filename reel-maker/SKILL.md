@@ -11,6 +11,8 @@ description: Make one high-quality vertical reel / short / TikTok fast — found
 explicit approval of the brief AND the theme/look (2–3 concrete directions + your recommendation, §0c).
 Only transcribing, planning and contact sheets of their own footage are allowed before that.
 
+**What works now (2026-12-20):** read `content-studio/references/now.md` first: originality and AI-label enforcement, stacked hooks, pacing lanes, which captions are in or out, and length defaults (Reels 45–60 s, ≤ 3:00 for non-follower reach). The owner's §8a rules still win.
+
 A focused entry into the **content-studio** skill. Load and follow:
 1. `~/.claude/skills/content-studio/SKILL.md` — non-negotiables, ONE-round intake, pipeline, QA
 2. the playbook for the type:

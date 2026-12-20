@@ -12,6 +12,18 @@ Agent skills (`SKILL.md` format) for making videos with AI coding agents such as
 | [`hyperframes/`](hyperframes/) | 28 HyperFrames skills: entry router, core/CLI/animation/audio/keyframes, workflows (product launch, faceless explainer, talking-head recut, embedded captions, music-to-video, slideshow, PR-to-video, Figma import) and ready-made effect blocks. | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + GSAP) | © HeyGen, [Apache-2.0](hyperframes/LICENSE), see [ATTRIBUTION](hyperframes/ATTRIBUTION.md) |
 | [`social-media-skills/`](social-media-skills/) | 14 text skills for the copy around a video (suffix `-sms`): voice/context profile, content strategy, calendar, platform strategy, hook writer (9 patterns), post, thread/series, carousel, caption (IG/TikTok/YouTube/Pinterest/FB), repurposer, and analytics (performance, audience growth, content patterns, optimization). Distilled for our workflow in `content-studio/references/social-copy-playbook.md`. | Text only (optional BlackTwist MCP) | © BlackTwist, [MIT](social-media-skills/LICENSE), see [ATTRIBUTION](social-media-skills/ATTRIBUTION.md) |
 
+## Any agent, self-updating
+
+- **Start at [`AGENTS.md`](AGENTS.md)**: one brief for Claude Code, Codex, Gemini CLI, Cursor, Copilot and others (`CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` point to it).
+- **What works now:** `content-studio/references/now.md` is a dated digest covering platform rules, UGC and creator ads, editing, writing and AI tools. Every knowledge file carries a freshness tag (`verified=` + `ttl=`).
+- **It keeps itself current:**
+  - `python content-studio/scripts/freshness.py` lists stale knowledge.
+  - `AGENTS.md` §4 is the update protocol.
+  - `knowledge/lessons/inbox/` + `tools/merge_lessons.py` record lessons from any agent.
+  - `tools/lint_skills.py` gates commits.
+  - `.github/workflows/maintain.yml` runs a weekly agent that opens a draft PR. Add a `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` secret to enable it.
+- **Install for every local agent:** `powershell -File tools/sync-skills.ps1` copies the skills into `~/.claude/skills` and `~/.agents/skills`.
+
 ## Install
 
 **With the `skills` CLI** (installs into every supported agent):

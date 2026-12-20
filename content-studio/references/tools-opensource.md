@@ -1,3 +1,6 @@
+<!-- freshness: verified=2026-10-01 ttl=60 topic=tools-opensource superseded_by=tools-ai-2026-update.md -->
+> **2026-12-20:** model/price/availability facts in `tools-ai-2026-update.md` WIN over this file (Sora API shut down 2026-09-24, new Kling/Seedance/Nano Banana/ElevenLabs versions, 12 GB local list).
+
 # 03 — Open-Source / Free Tools for Agent-Driven Programmatic Video
 
 Research date: 2026-10-01. Audience: an AI coding agent (Claude Code / Codex) that must build, render, edit and deliver videos itself, on Windows first. Facts marked (verify) were not re-confirmed against a primary source during this pass.

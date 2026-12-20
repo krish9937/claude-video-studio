@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-23 ttl=365 topic=prompt-motion-lessons -->
 # Prompt Motion lessons (prompt-motion.com — gallery of ~230 Claude-made motion videos + their prompts; studied 2026-10-23)
 
 ## Default BAN LIST (pair each with a positive alternative; show it in the plan)

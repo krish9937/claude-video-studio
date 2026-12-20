@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-10 ttl=120 topic=voice-casting -->
 # Voice casting: how to get expressive voices the user loves (2026-12-10)
 
 Source: linkutm "Scan for support" reel. The user had complained before about flat narration ("no emotion", "why no

@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=playbook-generated -->
 # Playbook: generated content (explainer, value reel, promo, ad, faceless)
 
 ## Order of work (VO drives timing)

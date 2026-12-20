@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-11-26 ttl=120 topic=script-craft -->
 # Script craft: how a script is BUILT and CHECKED (learned 2026-11-26)
 
 Source: the "Script Writing" skill in github.com/Serennity007/awesome-video-creation (`skills/creative-planning/script-writing.md`,

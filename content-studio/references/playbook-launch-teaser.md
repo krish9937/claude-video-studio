@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=playbook-launch-teaser -->
 # Playbook: launch / coming-soon / product teaser — for ANY business
 
 Benchmark: linkutm mobile "Coming soon" v3 (2026) — the user's "best video by far". Built in Remotion

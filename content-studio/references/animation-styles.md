@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=180 topic=animation-styles -->
 # Decode every animation look into working recipes
 
 Almost every animation style is controlled by three things you can set on purpose. The first is **cadence**: how long each drawing or pose is held (on ones, twos or threes). The second is **medium marks**: line, texture, paper, halftone, fingerprints and grain. The third is **reference**: a locked style frame or character sheet that the video model animates instead of inventing. AI video models are weak on the first two. Left alone they produce smooth, glossy, slightly 3D motion. They are strong on reference-driven motion, organic physics and photoreal plates. The reliable 2026 recipe for almost any stylised look has four steps:

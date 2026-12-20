@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=playbook-clipping -->
 # Playbook: long recording → shorts (podcast, webinar, interview, livestream)
 
 Target: a 60-min source → 8–12 ranked clip candidates in ~10–15 min; each finished clip 30–40 s

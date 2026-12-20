@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-11-30 ttl=365 topic=playbook-story-motion-comic -->
 # Playbook: story-led AI motion comic with real product UI (BENCHMARK, approved 2026-11-30)
 
 **The user called this "one of the best and the most amazing videos you have created".** Reference build: linkutm Link in Bio

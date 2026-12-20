@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=playbook-talking-head -->
 # Playbook: talking-head / founder reel (own recording)
 
 ## Capture advice to give the user (if they will record)

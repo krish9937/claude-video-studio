@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-14 ttl=120 topic=basics-ugc-realism -->
 # UGC realism basics (learned 2026-12-14 from the `ai-ugc` skill)
 
 Source: `Downloads\ai-ugc-skill.zip`. Their goal: AI people who look and sound like real creators filming themselves on a

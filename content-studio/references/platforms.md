@@ -1,3 +1,6 @@
+<!-- freshness: verified=2026-10-01 ttl=90 topic=platforms -->
+> **2026-12-20:** newer facts in `platforms-2026-update.md` WIN over this file (originality + AI-label enforcement, lengths, safe zones, view counting).
+
 # 05 — Platform Delivery Specs + Algorithm-Relevant Packaging (researched 2026-10-01)
 
 Scope: Instagram Reels, TikTok, YouTube Shorts, YouTube long-form, LinkedIn video, X video, Facebook Reels.

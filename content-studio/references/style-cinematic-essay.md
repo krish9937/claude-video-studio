@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-16 ttl=365 topic=style-cinematic-essay -->
 # Style: Cinematic essay (real stock + archive montage)
 
 Source: IG reel DfjvaKBRf1z ("a @thisatharv special for @claudeai", 74 s, 16:9, music only, house track), studied 2026-12-16.

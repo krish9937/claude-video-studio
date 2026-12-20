@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=style-filmed-screen-promo -->
 # Style: "Filmed-screen promo" (screen-in-camera + illustrated motion story)
 
 Studied 2026 from a viral SaaS reel (53 s, ~5k likes, ~2.6k comments): a phone films a laptop in a

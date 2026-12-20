@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-22 ttl=120 topic=setup-windows-gpu -->
 # Windows + NVIDIA setup (tested 2026-10-22, RTX 3060 Laptop 6 GB, driver 617, no winget, no admin)
 
 Everything portable under one root (`E:\video studio and claude work\tools\`); only Claude itself lives on C:.

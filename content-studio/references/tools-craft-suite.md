@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-09 ttl=90 topic=tools-craft-suite -->
 # ArtCraft "Craft" suite — open-source creative apps an agent can drive (studied 2026-10-09)
 
 Source: user shared repos in `Desktop\tools` (artcraft, artcraftx, filmcraft, lightcraft, photocraft). All by the ArtCraft

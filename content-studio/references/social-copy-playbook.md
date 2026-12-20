@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-11-18 ttl=90 topic=social-copy-playbook -->
 # Social copy playbook (from BlackTwist social-media-skills, 2026-11-18)
 
 Distilled from the 14 `*-sms` skills in `../../social-media-skills/` (MIT). Use it for everything

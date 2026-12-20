@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-09 ttl=120 topic=research-and-topics -->
 # Research and topics: how to search ANY content, verify it, and turn it into reel ideas (2026-12-09)
 
 Use this before writing any topical / news / "what should I post" script. It decides WHAT is true and current;

@@ -1,3 +1,6 @@
+<!-- freshness: verified=2026-10-01 ttl=90 topic=craft-shortform -->
+> **2026-12-20:** newer pacing/caption/sound numbers in `editing-trends-2026.md`; the user rules in SKILL 8a still win over both.
+
 # The Craft of Short-Form Editing (Reels / TikTok / Shorts / LinkedIn) — Research Brief
 
 Researched 2026-10-01. Sources at the end. **A note on how much to trust the numbers:** official platform statements (Mosseri, YouTube's Todd Sherman, TikTok Ads Help Center, DCMP captioning standards) are the most reliable. Many specific percentages come from vendor blogs (Opus, quso, Blitzcut, etc.) and are directional heuristics, not peer-reviewed. The rules below put **conservative, editor-consensus values** first and flag shaky numbers with "(vendor data)".

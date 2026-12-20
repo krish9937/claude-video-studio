@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-28 ttl=365 topic=openmontage-lessons -->
 # OpenMontage lessons (studied 2026-10-28)
 
 Source: **OpenMontage, AGPLv3, github.com/calesthio/OpenMontage**. Studied from a local copy, which was deleted

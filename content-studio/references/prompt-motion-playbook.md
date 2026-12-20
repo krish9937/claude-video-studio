@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-23 ttl=180 topic=prompt-motion-playbook -->
 # Prompt Motion playbook — distilled from all 229 prompts + 5 skills on prompt-motion.com (studied 2026-10-23)
 
 Written in our own words. The prompts belong to their creators — open the linked originals for exact wording.

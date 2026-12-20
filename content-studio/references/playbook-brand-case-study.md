@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-27 ttl=365 topic=playbook-brand-case-study -->
 # Playbook: brand case-study reel from the user's own footage (APPROVED benchmark, 2026-10-27)
 
 The user's verdict on the Duolingo "Duo died" reel: **"very good… the content you created using the real statistics"**.

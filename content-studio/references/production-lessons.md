@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-10 ttl=365 topic=production-lessons -->
 
 # Production lessons (consolidated, current rules)
 

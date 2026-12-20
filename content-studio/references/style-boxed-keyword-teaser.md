@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-17 ttl=365 topic=style-boxed-keyword-teaser -->
 # Style: Boxed-keyword teaser (cold-open intro for a talk / podcast / long YouTube video)
 
 Source: YouTube eJ3Y3SSYm7A, "How I Delegate Across Multiple Companies" (Varun Mayya, 2026-12), intro chapter 0:00-0:53,

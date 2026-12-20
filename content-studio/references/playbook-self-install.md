@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-14 ttl=365 topic=playbook-self-install -->
 # Playbook: "watch it install itself" reel (learned 2026-12-14 from the `self-install-reel` skill)
 
 Source: `Downloads\self-install-reel-skill.zip`. Reference post: an electrician's reel "How to install / A bathroom fan"

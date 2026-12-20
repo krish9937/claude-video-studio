@@ -1,3 +1,6 @@
+<!-- freshness: verified=2026-10-01 ttl=90 topic=editing-types -->
+> **2026-12-20:** newer pacing/caption/sound numbers in `editing-trends-2026.md`; the user rules in SKILL 8a still win over both.
+
 # 02 — Every Video Type / Format and How a Pro Edits Each
 
 Research compiled 2026-10-01 for an autonomous video-production skill. Sources are mostly 2024–2026 platform documentation, agency playbooks, creator-tool documentation and editor guides (full list at the end). Numbers are working defaults, not laws. Where sources disagree, the more conservative value is given.

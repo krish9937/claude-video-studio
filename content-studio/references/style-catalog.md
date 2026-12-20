@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=style-catalog -->
 # Style catalog — every edit type this user has shown, asked for or approved (index)
 
 Read this when picking a direction; each row points to the deep reference + the Remotion comp that implements it

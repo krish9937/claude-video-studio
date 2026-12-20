@@ -1,6 +1,6 @@
 ---
 name: content-studio
-description: The ultimate end-to-end content/video skill — any video, reel, short, clip, promo, explainer, demo, ad, podcast/webinar clip, talking-head edit or long-form YouTube, made by the AI itself. Open-source first (HyperFrames, Remotion, ffmpeg, faster-whisper), paid AI tools (ElevenLabs, Higgsfield, HeyGen, Veo, Kling, OpusClip…) only when the user has them. Fast: ask once, text-first planning, stills → contact sheet → final (no draft renders), silent render + audio mux, automated QA (decode, loudness, safe zones). Includes tested scripts for transcription, auto silence/filler cuts, frame-exact edit lists, lip-synced face tracks, ducked/normalized mixing, platform export and QA. Use for ANY request to make, edit, cut, caption, clip, repurpose or deliver video content for Instagram, TikTok, YouTube, LinkedIn, X or ads.
+description: The ultimate end-to-end content skill — plan, write, make, edit and deliver ANY content: video, reel, short, clip, UGC/creator ad, promo, explainer, demo, podcast/webinar clip, talking-head edit, long-form YouTube, plus carousels, posts, threads, newsletters and content plans. Keeps a dated "what works now" digest (platform rules, UGC/ad trends, editing, writing, AI tools) and refreshes itself. Open-source first (HyperFrames, Remotion, ffmpeg, faster-whisper); paid AI (ElevenLabs, Higgsfield, HeyGen, Veo, Kling, Seedance…) only when the user has it. Ask once, text-first planning, stills → contact sheet → final, silent render + audio mux, automated QA (decode, loudness, safe zones, motion). Tested scripts: transcription, silence/filler cuts, edit lists, lip-synced face tracks, ducked mixing, platform export. Use for ANY request to plan, script, make, edit, caption, clip, repurpose or deliver content for Instagram, TikTok, YouTube, LinkedIn, X or ads.
 ---
 
 # content-studio — make great content fast, on your own
@@ -23,6 +23,10 @@ Exception: **glossary reels use ONLY the glossary page's own featured-art theme 
    ahead or behind (a diverged repo kept the 2026-11-25 motion lessons off the GPU machine). Then run the sync script and
    read **§8a (current rules)** and `references/production-lessons.md`: real client feedback that overrides generic advice
    (where an older lesson conflicts with §8a, §8a wins). After every lesson: update §8a if a rule changed, commit + **push**.
+   **Then the freshness gate (2026-12-20):** run `python $CS/scripts/freshness.py` and read `references/now.md` (the
+   "what works now" digest: originality + AI-label enforcement, hooks, pacing lanes, captions in/out, UGC/ad concepts,
+   tool changes). If a row is STALE or the trend pass is due, refresh it per `/AGENTS.md` §4 before planning (or tell the
+   user it's stale). Research files say what works in general; §8a says what THIS user approved, and §8a wins.
 2. **Hook at frame 0, spoken.** Voice ≤0.1 s in, motion on screen, and the **first frame already
    shows the hook text** (it's the feed thumbnail). No logo/music/text-only openings.
 3. **Not AI-*looking* (visual bans only):** real faces/voices/footage where possible; speaker's own words + real UI labels on
@@ -246,6 +250,9 @@ Full beat sheets per type: `references/editing-types.md` (§ numbers below).
 | Motion graphics / kinetic type / logo sting (§8) | HyperFrames `motion-graphics` workflow + `references/basics-motion-design.md` | HyperFrames |
 | **Product motion film / app launch spot / 3D brand reveal** (one tracked object, one action + consequence, beat table, contact sounds) | `references/basics-motion-design.md` (READ for every code-built video: curves, frame maths, re-parenting, sound sync, audit) | HyperFrames / Three.js / Python, 0 credits |
 | **"Watch it install itself" reel** (job/step photos animate, parts move into place by themselves; any trade, assembly, set-up) | `references/playbook-self-install.md` (Route A paid: Higgsfield Wan 3.0 480p first+last frame ~40-45 cr; Route B native: 2.5D cut-outs or 3D rebuild, 0 cr) | ask route first |
+| **UGC / creator ad / paid social batch** (concepts not variants, stacked hooks, hook/hold benchmarks, refresh cadence, AI-presenter risk) | `references/ugc-creator-ads-2026.md` (+ `basics-ugc-realism.md` for the realism numbers) | real footage + ffmpeg; one file per concept × 3 hooks, tagged |
+| **Non-video content: carousel, static post, LinkedIn/X post or thread, newsletter, podcast plan/show notes, launch sequence, content calendar, post-mortem** | `references/writing-any-format.md` (templates §7, checklists §8) → then the matching `ig-*` / `*-sms` skill for platform copy | text + HyperFrames/PIL for slides (1080×1350) |
+| **Long-form YouTube edit/script** | `references/writing-any-format.md` §1.2 + skeleton D, `references/editing-trends-2026.md` §3 (TV-era pacing, thumbnails) | ffmpeg + overlays |
 | **UGC / phone-native talking video, AI creator, reaction hook** | `references/basics-ugc-realism.md` (real-creator numbers, voice direction, pause cuts, dry chain, iPhone look, hook rules; AI personas only on request) | ffmpeg + whisper native; VidLab/ElevenLabs/Kling only if picked |
 | Captions only on existing footage | HyperFrames `embedded-captions` or `scripts` ASS burn | ffmpeg |
 | Deck/slides → video | HyperFrames `slideshow` | HyperFrames |
@@ -292,8 +299,10 @@ Defaults (details + commands: `references/tools-opensource.md`; paid APIs: `refe
   Kokoro (Apache, local).
 - **Music**: user-licensed > ElevenLabs Music (exact length) > YouTube Audio Library/Pixabay/Mixkit
   > ACE-Step (MIT). Bar-align cuts; land the drop on the payoff.
-- **Generated video/images** (only on access, after a 5 s test): Higgsfield/fal/Replicate
-  aggregators, Veo/Kling/Sora/Runway; free: Wan 2.2 (GPU). Prefer real footage — it reads human.
+- **Generated video/images** (only on access, after the user OKs the cost): Higgsfield/fal/Replicate
+  aggregators, Seedance/Kling/Muse/Veo/Runway (**Sora API shut down 2026-09-24: never route to it**); free: Wan 2.2 (GPU).
+  Current pick-a-tool table + 12 GB local list: `references/tools-ai-2026-update.md` (wins over the Oct tool files).
+  Prefer real footage — it reads human.
 
 ## 3a. GPU gate — detect hardware FIRST, every project (user rule, 2026-10-09)
 Run once at the start: `nvidia-smi --query-gpu=name,memory.total --format=csv` (NVIDIA), else
@@ -381,6 +390,9 @@ After every delivery or feedback round, append the lesson to `references/product
 (since 2026-10-22). Edit lessons there, then run `E:\video studio and claude work\sync-skills.ps1` to copy
 them into `~/.claude/skills/`, then commit + **push** (user rule 2026-11-25; an unpushed lesson never reaches the other
 machine). If the lesson changes a standing rule, update its §8a row too. Don't wait to be asked.
+Any agent (not only Claude) can also drop a lesson file in `knowledge/lessons/inbox/` and run `tools/merge_lessons.py`;
+`tools/sync-skills.ps1` installs into `~/.claude/skills` AND `~/.agents/skills`; `tools/lint_skills.py` gates commits.
+Full self-update protocol (freshness tags, research refresh, weekly agent PR): `/AGENTS.md` §4.
 
 ### Delivery hygiene + default polish (user rule, 2026)
 - Deliver into ONE Desktop folder: `Desktop\Reels\<Reel-name>\` (mp4 + cover jpg; copy .txt only for the platforms the user picked when asked, §6), one subfolder per reel (user 2026-12-10), replaced in place on revisions. Work files go to `E:\video studio and claude work\work\<project>\` (was `D:\codes\work` on the old laptop) — never Desktop folders, never extra docs unless asked.
@@ -431,6 +443,8 @@ changes one of these, edit THIS row (with the date) — don't only append a new 
 | Questions | Full intake once (AskUserQuestion); on revisions don't over-ask — pick a direction, say it in one line, build. |
 | Tools | **Ask what to use and what NOT to use before creating anything, every project** (2026-12-14): §0d tool menu (code only / free local AI / paid AI / real inputs / AI people). Recommend + cost per line; record in `project.md`; never carry over, never swap silently. Basics: `basics-motion-design.md`, `basics-ugc-realism.md`, `playbook-self-install.md`. |
 | Repo | Edit only this repo (never `~/.claude/skills`), run `sync-skills.ps1`, pull before every job, commit + push after every lesson. |
+| Research vs owner | (2026-12-20) `references/now.md` + the `*-2026*.md` research files are the general "what works now" layer; where they disagree with a row in this table (zoom, captions, music level, AI people, resolution), **this table wins**. Refresh research per `/AGENTS.md` §4; never overwrite owner rules from research. |
+| AI labels / originality | (2026-12-20, platform rules) Realistic AI people/voices/scenes → the delivery .txt reminds the user to turn ON the platform AI label (Meta won't show unlabelled realistic AI to non-followers since 2026-12-02). Never deliver reposts, other apps' watermarks or template-identical batches. |
 
 ## 9. Setting up on a new device
 1. `git clone https://github.com/krish9937/claude-video-studio` → copy each skill folder (content-studio, reel-maker,

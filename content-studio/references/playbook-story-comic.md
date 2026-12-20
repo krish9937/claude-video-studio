@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-11-30 ttl=365 topic=playbook-story-comic -->
 # Playbook: animated STORY promo (motion comic). Benchmark = linkutm "momo truck" (2026-11-30)
 
 User verdict on the final: **"this video is amazing and even the style is amazing, story, hook everything is amazing."**

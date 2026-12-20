@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=playbook-demo -->
 # Playbook: SaaS / product demo and screen recordings
 
 ## Decide the source of the screens

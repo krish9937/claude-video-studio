@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-12-20 ttl=365 topic=style-log -->
 # Style log: which style FAMILY each delivered reel used (newest first)
 
 Rule (SKILL §0r): the next reel's style family must not be one of the last 3 rows. Every plan names its family and the reference

@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-11-17 ttl=365 topic=brand-anthem-era-montage-study -->
 # Study: "brand anthem" era montage (IG @thisatharv, post DfjvaKBRf1z, fan film for Claude, studied 2026-11-17)
 74 s, 16:9 1276x718, 24 fps, ~110 cuts (~0.7 s each). Caption: "Every era has its invention. This one is ours."
 Model the technique only — never reuse its footage, words or the real people's voices.

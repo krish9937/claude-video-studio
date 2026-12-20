@@ -1,3 +1,4 @@
+<!-- freshness: verified=2026-10-08 ttl=365 topic=style-thought-projection -->
 # Style: "Visualized thought projection" / mind-map presentation (user-requested 2026-10-08)
 
 **Look:** the real speaker, background removed, with a clean thick **white sticker outline** (8–14 px at 1080w,
