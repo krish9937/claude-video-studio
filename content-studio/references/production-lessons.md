@@ -1089,3 +1089,13 @@ Cost points (check these on every story reel):
 - whisper gives almost no punctuation on fast speech: hand-set caption groups (list of group sizes, assert sum == word count) beat the auto splitter.
 - PowerShell: building a replacement string with 'a'+"`n"+'b' inside @(@(...)) silently dropped text; use the Edit tool for multi-line CSS changes.
 - ElevenLabs SFX under ~0.6 s often come back silent; ask for >= 1.0 s and volumedetect every file.
+
+## 2026-12-22 Temu/Shein ads reel (user footage, KT kinetic depth type, first full KT build)
+- **RVM weights are not on the new machine** (rvm_mobilenetv3_fp32.onnx missing). Use rembg's isnet-general-use ONNX per frame on the GPU (`work\reel-dec22\build\matte_isnet.py`, ~0.15 s/f at 576x1024, temporal blend 0.65/0.35, largest component). onnxruntime's CUDA provider only loads if `import torch` runs FIRST (torch ships the cuDNN DLLs); otherwise it silently falls back to CPU.
+- Speaker layer = alphamerge(cut_sdr, alpha) -> VP9 yuva420p webm in 4 parallel chunks + concat (`make_person.py`); the speaker sits on z20 between the back type layer and the front type layer. CSS z-index layering works as expected in HyperFrames.
+- **Route every type block by position**: anything placed on the tee (y > 900 in 1080 space) must go in the FRONT layer. A default of "back" hid NOPE/NEVER NEED IT behind the body; check every phrase in the snapshot sheet for occlusion.
+- `background-clip:text` gradients on per-letter inline-block spans render the WRONG glyphs in HyperFrames (LEFT -> EEFT). Use solid colour + stacked drop-shadow extrusion for hero words.
+- A full-screen white `#wflash` div left visible = an all-white snapshot sheet. Hide every fx element at t=0.
+- iPhone selfie takes often open with the speaker still sitting down while already speaking: never trim spoken words; cover 0 to ~1.1 s with a full-screen hook card (real logos slamming on their spoken words) that lifts like a curtain.
+- Fact discipline: the user's "14% more" was unsourced; spoken line cut and the on-screen number became "~+12%" with an explicit estimate note and source (Smarter Ecommerce). Unverified claims (AliExpress) are cut, not reworded.
+- qa.py flags a data board held 11 s as "nearly still" even with bar drops: give long full-screens a push + rotation, idle float on rows and a blinking live dot.
