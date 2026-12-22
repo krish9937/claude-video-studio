@@ -28,6 +28,7 @@ reel (IG id) it learns from. Add a row at delivery.
 | 2026-12-15 | krish.dothings v6 | AF + MS | Higgsfield objects, 3D type |
 | 2026-12-11 | Cyber Monday | PW | 24-hour ring, LCD captions |
 | 2026-12-09 | AI Black Friday | PW | agent cursor, price-tag captions |
+| 2026-12-22 | Disney Doomsday | CW (new: cinema world) | velvet curtains, gold tickets + padlocks, end-credits roll captions |
 | 2026-12-08 | Shopify minute | PW | receipt world |
 | 2026-12-08 | Vibe-coding | PW | index cards, chat-box captions |
 | 2026-12-07 | Nvidia | PW/BU | real chart, ticker captions |
