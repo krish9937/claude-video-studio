@@ -22,6 +22,7 @@ ef-reels\DeF8z3XoLdh\VISUAL-NOTES.md` | — |
 
 Style families + rotation rule: `references/style-log.md`. Research cadence: `references/trend-research-log.md` (SKILL §0r).
 
+| 13 | IG DhNBZDsSfpk (@hypervisuals.in agency promo) — USER FAVOURITE 2026-12-22 | **kinetic depth type**: no subtitle band, every phrase a designed type layout; giant condensed accent word behind the head / in front of the body, tiny support words, text on arcs and circles, 3D plane words, foreground fly-past, selection box, dot-beam, face-tile shuffle, logo tiles + cursor, whip/glitch/mosaic transitions, DM-US CTA stack | `references/style-kinetic-depth-type.md` | — |
 ## B. Formats built and their verdicts
 | Style | When | Key techniques | Comp | Verdict |
 |---|---|---|---|---|
