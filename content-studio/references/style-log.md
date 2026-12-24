@@ -21,6 +21,8 @@ reel (IG id) it learns from. Add a row at delivery.
 ## Log
 | Date | Reel | Family | Notes |
 |---|---|---|---|
+| 2026-12-24 | AI agents wedding (OpenAI EIM1) | TS (new: CGI toy studio) | user as formal vinyl-toy CGI (Kling 3.0 Motion Control driven by own footage, own voice), toy tech studio set, wall-screen explainer scenes with camera push-ins, 3 toy hero shots (still/Kling clip/still), toy-block captions (white/blue/red pills w/ 3D edge), 3 rule cards, invite-card ending |
+| 2026-12-23 | Birthday scrapbook | SB (new: paper scrapbook) | no text; taped prints, torn eye strips, sticker cut-outs, photo-booth strip, stop on the music gap, thrown-chappal smash into the full-bleed photos, cake finale; free tools only |
 | 2026-12-22 | Temu/Shein ads (EU auction data) | KT | kinetic depth type: green Anton hero words behind head (isnet matte), white words on the tee in front, auction board w/ real Temu/Shein logos, swinging price tags, stacked own-blocks, halo-arc text, hook card over sit-down |
 | 2026-12-18 | AI label (Nano Banana 3 + IG rule) | PL | product-label world: label-sticker captions that print word by word, sticker tags above head, 4-version shoot, feed sink, AI-label toggle, 10s/1s split; cover = die-cut sticker of user on red |
 | 2026-12-17 | Edge of the Earth | AF | Higgsfield 3D CGI (Pip), user voice, chunky 3D words, bottom-band captions, xfade transitions |
