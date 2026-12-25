@@ -1122,3 +1122,12 @@ Cost points (check these on every story reel):
 - Kling 4.0 i2v action timing: inspect a 2 fps strip, then shift data-start so the action (lever pull) lands on the spoken word.
 - ElevenLabs music ignores timed instructions (asked for a drop at 43 s, got none, and 85 s long): make drops with a volume expression in the mix.
 - "More normal" music then "a little energetic": steady one-groove beds, no themed sections; a single music drop on the key moment.
+
+## 2026-12-25 Cybercab telestrator reel (TB)
+- Hiding a HyperFrames panel with `visibility:hidden` does NOT hide children that GSAP set `visibility:visible` (labels leaked onto later scenes). Toggle panels with `display:none/block` instead.
+- Source clips often open with ~0.8 s of phone set-up (black/blur). Check source frames 0-30; if bad, cover with a 0.6-0.9 s cold-open hero photo + hook headline shown with NO wipe-in (a frame-0 fromTo starts at inset 100% = invisible hook).
+- matte_isnet.py outputs at SOURCE resolution (1440x2560); scale the alpha to 1080x1920 before alphamerge (make_person.py + still cut-outs), else ffmpeg exit -22.
+- HLG iPhone source: plain `scale=...:in_color_matrix=bt2020:out_color_matrix=bt709` gave natural skin; the zscale tonemap chain earlier gave a yellow/magenta cast. Always eyeball one converted frame.
+- Real images: Wikimedia Commons API (build/commons.py) had fresh Cybercab + MKBHD photos with CC licences; X post image via platform.twitter.com/embed/Tweet.html?id=... img src (pbs.twimg.com ...?name=large). Chrome JS results containing URLs get blocked: pull ids/paths only.
+- ElevenLabs music came ~71 s for a 75 s ask: atempo=0.95 stretched it to fit without a pitch change.
+- Never draw telestrator ink across the speaker's face; props go beside the head (behind layer) and ink stays on photos/screens.
