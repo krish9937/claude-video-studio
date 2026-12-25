@@ -1113,3 +1113,12 @@ Cost points (check these on every story reel):
 - Skip generating footage under full-screen hero shots (saved a ~5 s chunk).
 - Higgsfield `video_upscale` (2 credits) sat queued >1 h; don't block on it. Shown at ~700 px wide, the 720p character is near native. `--wait-timeout` expiring does NOT cancel/refund the job.
 - Layout: character ≤700 px wide with head below the wall screen; captions on the chest band (y≈1600) so neither covers screen graphics.
+
+## 2026-12-25 - Game-world redesign (AI agents wedding v2)
+- User rejected v1 "CGI toy studio" visuals entirely: a static studio with graphics on one wall screen reads flat even with push-ins. What replaced it: a story WORLD the camera travels through (one big isometric map image, levels = story beats, dive+iris into full-screen level art). Tie the world to the story's own fact (the agents "turned the wedding into a game").
+- Per-scene panel HUD (quest log / toasts / cards / stat / boss / health bar) over full-screen art beats small screen-in-a-screen graphics.
+- HyperFrames gotcha: a <video class="clip"> is set visible by the runtime, so hiding its PARENT does not hide it (CSS visibility inherits only by default). End the clip with data-duration instead.
+- Map camera: clamp translate so a scaled map never reveals its edge (x in [1080-1080s, 0]).
+- Kling 4.0 i2v action timing: inspect a 2 fps strip, then shift data-start so the action (lever pull) lands on the spoken word.
+- ElevenLabs music ignores timed instructions (asked for a drop at 43 s, got none, and 85 s long): make drops with a volume expression in the mix.
+- "More normal" music then "a little energetic": steady one-groove beds, no themed sections; a single music drop on the key moment.
