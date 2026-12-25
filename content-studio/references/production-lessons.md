@@ -1132,3 +1132,5 @@ Cost points (check these on every story reel):
 - ElevenLabs music came ~71 s for a 75 s ask: atempo=0.95 stretched it to fit without a pitch change.
 - Never draw telestrator ink across the speaker's face; props go beside the head (behind layer) and ink stays on photos/screens.
 - (Cybercab v2) 'Visuals are bad' fix that worked: replace clip-art icons and boxed 'desk' layouts with REAL photos + camera moves on the photo (push, tilt, whip) + glowing dashed GHOST outlines of the missing thing + red X; real news photo as a tilted BREAKING card on its own blurred copy; product facts as a working app UI (toggle, counters). Voice 'muffled': measure band spectrum, cut the 100-400 Hz boom hard; ElevenLabs Voice Isolator first.
+
+- (Cybercab v3) Broadcast/news theme on a talking-head reel read as 'very boring' even with good photos. Action-comic overlay (panel border + halftone + sound-word star bursts + radial speed lines + speech-bubble captions) gave energy without CGI. Keep bursts off the face; switch bubble->narration box on full-screen photo scenes.
