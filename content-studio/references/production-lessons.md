@@ -1163,3 +1163,9 @@ Cost points (check these on every story reel):
 - Stacked chat-bubble captions: drive every move with explicit fromTo (enter / shift up / leave), never plain .to, or bubbles pile up when chunks are quick.
 - Skin retouch for face cameos: double bilateral blended ~70% + shadow-lift curves + 7% screen glow, after libplacebo; check a crop A/B first.
 - Each phone mic differs: this one was +22 dB at 100 Hz vs 1 kHz. Tune EQ with vspec.py to ~+4..+5 dB body every time.
+
+## 2026-12-29 — Influencers call reel (text-only KT over own footage)
+- "Text animations and nothing else + very small music" = KT only: no SFX, no b-roll; music bed ~24 dB under the voice.
+- rvm_fast.py's ONNX model is missing on the RTX 3060 machine: use `scripts/rvm_torch.py` (PyTorch weights in tools\rvm, CUDA, 0.04 s/f full-res, clean hair edges). Then alphamerge to VP9 yuva420p webm.
+- Behind-head hero words: top ~430–480 px at 1080x1920 so the letter tops clear the frame and the head covers the middle; support words at y 250 (above) and 1330–1600 (chest).
+- Earbud-like voice: raw spectrum +18 dB at 280–400 Hz and −12..−16 dB above 2 kHz; narrow cuts at 330/440 Hz + highshelf 2 kHz +20 dB lands near flat.
