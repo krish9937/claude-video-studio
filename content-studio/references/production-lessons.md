@@ -1148,3 +1148,8 @@ Cost points (check these on every story reel):
 - Paper-strip captions: support words on cream strips, accent word on its own coloured strip (gold key, red bad news, ink neutral); strips unfold with rotateX from the top. Only support words reveal on their spoken time; the accent strip must show its word immediately (an empty coloured strip looked broken).
 - motion-graphics skill = <10 s unnarrated graphics; for a narrated reel use content-studio as the pipeline and borrow its category patterns (stat count-up, tweet card) for hero beats.
 - Lint: gold text on cream fails contrast; use a darker gold (#8E6A1E) for text, keep bright gold for fills.
+
+## 2026-12-29 · iPhone Fold v2: "voice very thin" + "use real models"
+- Voice: over-cutting room boom made it thin (100-200 Hz at -4 dB vs 1 kHz). Measure with vspec.py and aim for about +4..+6 dB at 100-200 Hz, cut only the box (about 400 Hz) and boom below 95 Hz. Check the spectrum every time instead of reusing the previous reel's EQ.
+- "Real models" = the actual product, accurate. Code-drawn phones get rejected. Source first: Apple Newsroom article pages list press-kit .zip downloads (hi-res jpg + mp4 clips: opening, hinge, multitasking); Samsung Newsroom posts link S3 images.zip press kits. Use clips as <video class="clip" data-start data-duration [data-media-start]> inside untimed scene divs; credit "Images: Apple" per scene.
+- PowerShell variables are case-insensitive: $a and $A are the same variable (it wiped an SVG string).
