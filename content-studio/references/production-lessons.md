@@ -1153,3 +1153,13 @@ Cost points (check these on every story reel):
 - Voice: over-cutting room boom made it thin (100-200 Hz at -4 dB vs 1 kHz). Measure with vspec.py and aim for about +4..+6 dB at 100-200 Hz, cut only the box (about 400 Hz) and boom below 95 Hz. Check the spectrum every time instead of reusing the previous reel's EQ.
 - "Real models" = the actual product, accurate. Code-drawn phones get rejected. Source first: Apple Newsroom article pages list press-kit .zip downloads (hi-res jpg + mp4 clips: opening, hinge, multitasking); Samsung Newsroom posts link S3 images.zip press kits. Use clips as <video class="clip" data-start data-duration [data-media-start]> inside untimed scene divs; credit "Images: Apple" per scene.
 - PowerShell variables are case-insensitive: $a and $A are the same variable (it wiped an SVG string).
+
+## 2026-12-29 · WhatsApp SIM-binding reel (rebuilt app world + chat-bubble captions)
+- Rebuilt-app reels: a notification STACK (iOS overlapping banners) fails content_overlap lint; a lock screen with a spaced notification LIST under the clock is a cleaner frame-0 hook.
+- Overlay pages (lock screen, push-in page) must hide what's under them (display:none after the slide) or the overlap lint fires on every frame.
+- Lint contrast ignores CSS gradients: put a solid background-color under any gradient that has text on it.
+- Emoji: declare Noto Color Emoji via Google Fonts; "Segoe UI Emoji" is a lint error (no @font-face).
+- Elements attached to a 3D-rotating phone (SIM tray) show through the screen: keep them opacity 0 outside their moment.
+- Stacked chat-bubble captions: drive every move with explicit fromTo (enter / shift up / leave), never plain .to, or bubbles pile up when chunks are quick.
+- Skin retouch for face cameos: double bilateral blended ~70% + shadow-lift curves + 7% screen glow, after libplacebo; check a crop A/B first.
+- Each phone mic differs: this one was +22 dB at 100 Hz vs 1 kHz. Tune EQ with vspec.py to ~+4..+5 dB body every time.
