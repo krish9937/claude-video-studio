@@ -1142,3 +1142,9 @@ Cost points (check these on every story reel):
 - Turn abstract story beats into UI objects: "AI bots vote" = terminal cards that type, show vote counters and fire vote chips; "banned again" = account status pill flipping; "built on Qwen" = Ajax card tears open to reveal the Qwen card.
 - Verify press-image provenance before crediting. A "PewDiePie AI council" image from a news article was actually promo art for the game "The Council". Reverse-check any image that looks like a thumbnail or key art.
 - HyperFrames lint: low-contrast decorative background text fails (text_not_painted / contrast <3:1), even as SVG; drop it or make it a real image. fromTo on elements hidden by opacity must put opacity:1 in the TO vars (cold-seek rule).
+
+## 2026-12-29 · iPhone Duo x MKBHD: "Fold" paper world (faceless)
+- Theme = the joke made physical: every scene enters with a different fold (book page, fold down, pop-up, page-from-right, gate-fold clip, crumple-open); outgoing scene sinks back under it (no gap). Warm paper texture (PIL noise) instead of dark backgrounds.
+- Paper-strip captions: support words on cream strips, accent word on its own coloured strip (gold key, red bad news, ink neutral); strips unfold with rotateX from the top. Only support words reveal on their spoken time; the accent strip must show its word immediately (an empty coloured strip looked broken).
+- motion-graphics skill = <10 s unnarrated graphics; for a narrated reel use content-studio as the pipeline and borrow its category patterns (stat count-up, tweet card) for hero beats.
+- Lint: gold text on cream fails contrast; use a darker gold (#8E6A1E) for text, keep bright gold for fills.
